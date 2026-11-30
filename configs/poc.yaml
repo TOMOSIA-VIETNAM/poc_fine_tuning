@@ -1,0 +1,69 @@
+# Tham số dùng chung. Chỉ thêm tham số khi bước đang làm thực sự dùng tới (YAGNI).
+seed: 42
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  reports: reports
+  figures: reports/figures
+  report_data: reports/data
+
+hdpl:
+  repo_id: tmquan/thuvienphapluat-vn-hdpl
+  # Chỉ tải config "documents"; "embeddings" (~3,6 GB) và "pages" không cần cho POC.
+  files_pattern: documents-*.parquet
+  areas: ["Lao động - Tiền lương", "Bảo hiểm"]
+  # Bài trước năm này là hỏi đáp đơn (1 câu hỏi – 1 trả lời); từ năm này là bài SEO gộp nhiều câu hỏi → tách theo tiêu đề con.
+  multi_section_from_year: 2023
+  min_answer_words: 40
+  max_answer_words: 1500
+  # Phải có ít nhất 1 từ khoá: loại phần lạc đề (giáo dục, bảo hiểm thương mại, lịch...) dù bài được gắn nhãn đúng lĩnh vực.
+  topic_keywords: [người lao động, người sử dụng lao động, hợp đồng lao động, tiền lương, lương, bảo hiểm xã hội, bhxh,
+                   bảo hiểm y tế, bhyt, bảo hiểm thất nghiệp, trợ cấp thất nghiệp, thai sản, ốm đau, hưu trí, lương hưu,
+                   tử tuất, tai nạn lao động, bệnh nghề nghiệp, công đoàn, nghỉ phép, nghỉ hằng năm, làm thêm giờ,
+                   thôi việc, sa thải, kỷ luật lao động, an toàn, vệ sinh lao động]
+  offtopic_keywords: [lịch vạn niên, lịch âm, giờ hoàng đạo, ngày tốt, tử vi, cung hoàng đạo, điểm chuẩn, văn khấn, ngày của mẹ]
+  near_dup_threshold: 90         # rapidfuzz ratio trên câu hỏi đã chuẩn hoá, loại trùng trong toàn bộ dữ liệu
+  cross_split_dup_threshold: 85  # chặt hơn khi loại câu val/test giống train
+  split:
+    train_until: "2024-12-31"
+    val_year: 2025
+    test_year: 2026
+    val_size: 200
+    test_size: 300
+
+# Bước 1.1 — cân bằng tập train (quyết định đã chốt ở báo cáo bước 1).
+rebalance:
+  superseded_laws: [Luật Bảo hiểm xã hội 2014, Bộ luật Lao động 2012]   # đã bị thay thế → bỏ để model không trộn hai phiên bản
+  train_size: 3000
+  # Chia theo nhóm của chủ đề (LĐ/BH) chứ không theo nhãn lĩnh vực của TVPL — nhãn đó nhiễu (bài lương hưu nằm ở "Lao động").
+  # 50/50 vì Test 2 toàn câu hỏi BHXH, không để Lao động chiếm 61% như dữ liệu gốc.
+  group_share: {LĐ: 0.5, BH: 0.5}
+  provision_cap: 15                                                    # tối đa số cặp cùng trích một "Điều X <văn bản>"
+  # Chủ đề: khớp lần lượt từ trên xuống trên câu hỏi; không khớp → dựa vào văn bản được trích; vẫn không → "<lĩnh vực>: Khác".
+  topics:
+    - [BH, "Ốm đau, thai sản", "thai sản|ốm đau|sinh con|dưỡng sức"]
+    - [BH, "Hưu trí, tử tuất", "hưu|tử tuất|mai táng"]
+    - [BH, "BHXH một lần", "bhxh một lần|bảo hiểm xã hội một lần|bhxh 1 lần|bảo hiểm xã hội 1 lần|rút bảo hiểm|rút bhxh"]
+    - [BH, "Thất nghiệp", "thất nghiệp|bhtn"]
+    - [BH, "Bảo hiểm y tế", "bảo hiểm y tế|bhyt|khám chữa bệnh|khám bệnh|chữa bệnh"]
+    - [BH, "BHXH tự nguyện", "tự nguyện"]
+    - [BH, "TNLĐ-BNN, an toàn lao động", "tai nạn lao động|bệnh nghề nghiệp|an toàn|vệ sinh lao động"]
+    - [BH, "Thu nộp, sổ BHXH", "bảo hiểm xã hội|bhxh|đóng bảo hiểm|sổ bảo hiểm|mức đóng|vssid"]
+    - [LĐ, "Lương khu vực công", "công chức|viên chức|cán bộ|lực lượng vũ trang|quân nhân|công an|giáo viên|nhà giáo|lương cơ sở|phụ cấp"]
+    - [LĐ, "Nghỉ lễ, phép, giờ làm", "nghỉ lễ|nghỉ tết|nghỉ phép|nghỉ hằng năm|làm thêm|giờ làm|thời giờ|ngày nghỉ|lịch nghỉ|tết"]
+    - [LĐ, "Hợp đồng, chấm dứt, kỷ luật", "hợp đồng lao động|thử việc|chấm dứt|thôi việc|mất việc|sa thải|kỷ luật|nghỉ việc|bồi thường|tranh chấp"]
+    - [LĐ, "Tiền lương, thưởng (doanh nghiệp)", "lương|thưởng|tiền công"]
+    - [LĐ, "Công đoàn", "công đoàn"]
+    - [LĐ, "Lao động nước ngoài", "nước ngoài|giấy phép lao động"]
+  topic_by_doc:   # dự phòng khi câu hỏi không chứa từ khoá
+    "Luật Bảo hiểm y tế": [BH, "Bảo hiểm y tế"]
+    "Luật Việc làm": [BH, "Thất nghiệp"]
+    "Luật An toàn, vệ sinh lao động": [BH, "TNLĐ-BNN, an toàn lao động"]
+    "Luật Công đoàn": [LĐ, "Công đoàn"]
+    "Luật Bảo hiểm xã hội": [BH, "Thu nộp, sổ BHXH"]
+
+models:
+  # Qwen3 công bố hỗ trợ tiếng Việt; Apache-2.0, không gated. Bản 4-bit cho QLoRA chọn ở bước 5.
+  base: Qwen/Qwen3-4B-Instruct-2507

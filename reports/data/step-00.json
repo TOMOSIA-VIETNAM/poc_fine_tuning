@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-11-30T10:58:34",
+  "python": "3.12.13",
+  "packages": {
+    "pandas": "3.1.1",
+    "pyarrow": "26.0.1",
+    "datasets": "5.2.0",
+    "huggingface-hub": "2.5.0",
+    "pyyaml": "6.0.4",
+    "rapidfuzz": "3.14.6",
+    "matplotlib": "3.11.2",
+    "requests": "2.34.2",
+    "tqdm": "4.70.1"
+  },
+  "hardware": {
+    "machine": "x86_64",
+    "cpu": "Intel(R) Core(TM) i5-8257U CPU @ 1.40GHz",
+    "ram_gb": 8.0,
+    "gpu_for_training": false,
+    "disk_free_gb": 151.7
+  },
+  "dataset": {
+    "tmquan/thuvienphapluat-vn-hdpl": {
+      "ok": true,
+      "last_modified": "2026-09-16 20:00:19+00:00",
+      "pattern": "documents-*.parquet",
+      "files": 4,
+      "total_mb": 351.3
+    }
+  },
+  "base_model": {
+    "Qwen/Qwen3-4B-Instruct-2507": {
+      "ok": true,
+      "gated": false,
+      "license": "apache-2.0"
+    }
+  }
+}
