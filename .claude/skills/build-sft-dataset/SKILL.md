@@ -35,7 +35,8 @@ Nguồn câu hỏi: viết theo mẫu + diễn đạt lại (ghi rõ là dữ li
 
 ## Kiểm tra trước khi xuất
 - Đếm token bằng tokenizer của model gốc Qwen3 (tải tokenizer từ HF, chạy được trên CPU). Đo thật, không ước theo số từ (đo thử: ~1,3 token/từ tiếng Việt, ~1,3 lần so với cùng nội dung tiếng Anh). `max_seq_length` mặc định 2048; mẫu vượt → cắt hoặc bỏ, ghi số lượng.
-- **Trùng giữa test BHXH và train hdpl:** so độ giống câu hỏi, loại các câu test gần trùng khỏi Test 2.
+- **Trùng giữa test BHXH và train hdpl:** so độ giống câu hỏi (ratio ≥ 85), loại câu gần trùng. Không so câu trả lời: cùng trích một điều luật cho câu hỏi khác nhau không phải lộ đáp án (đã thử, 23 cảnh báo sai).
+- Câu hỏi Test 2 đã ẩn danh bằng token `[MÃ_BHXH]`… → khi xuất eval thay bằng giá trị giả trông tự nhiên (token là tín hiệu tra hồ sơ mà người thật không gõ). Mẫu tổng hợp train dùng cùng bộ sinh giá trị giả.
 - In 5 mẫu train ngẫu nhiên đầy đủ vào báo cáo.
 
 ## Số liệu & biểu đồ

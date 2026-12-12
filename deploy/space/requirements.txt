@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+requests
+huggingface-hub
+numpy
+onnxruntime
+pandas
+matplotlib
+pyyaml
+rapidfuzz
+tokenizers

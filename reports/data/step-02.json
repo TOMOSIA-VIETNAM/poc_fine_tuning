@@ -1,0 +1,124 @@
+{
+  "crawl": {
+    "list_pages": 330,
+    "detail_pages": 590,
+    "fetched": 0,
+    "cached": 930,
+    "errors": 0,
+    "minutes": 0.1
+  },
+  "funnel": {
+    "tải về": 590,
+    "có câu trả lời": 590,
+    "đúng khoảng thời gian": 590
+  },
+  "answer_types": {
+    "tra_ho_so": 293,
+    "chinh_sach": 264,
+    "chuyen_noi_khac": 33
+  },
+  "type_rules": {
+    "personal_data": 214,
+    "legal_ref": 205,
+    "need_personal_info": 79,
+    "fallback": 59,
+    "short_contact": 24,
+    "out_of_scope": 9
+  },
+  "by_category": {
+    "BHXH một lần": {
+      "chinh_sach": 23,
+      "chuyen_noi_khac": 12,
+      "tra_ho_so": 25
+    },
+    "BHXH tự nguyện": {
+      "chinh_sach": 29,
+      "chuyen_noi_khac": 3,
+      "tra_ho_so": 28
+    },
+    "Bảo hiểm thất nghiệp": {
+      "chinh_sach": 29,
+      "chuyen_noi_khac": 4,
+      "tra_ho_so": 27
+    },
+    "Bảo hiểm y tế": {
+      "chinh_sach": 32,
+      "chuyen_noi_khac": 0,
+      "tra_ho_so": 28
+    },
+    "Câu hỏi khác": {
+      "chinh_sach": 16,
+      "chuyen_noi_khac": 6,
+      "tra_ho_so": 38
+    },
+    "Hưu trí, tử tuất": {
+      "chinh_sach": 37,
+      "chuyen_noi_khac": 1,
+      "tra_ho_so": 22
+    },
+    "Sổ BHXH - Thẻ BHYT": {
+      "chinh_sach": 14,
+      "chuyen_noi_khac": 0,
+      "tra_ho_so": 46
+    },
+    "Tai nạn lao động, bệnh nghề nghiệp": {
+      "chinh_sach": 34,
+      "chuyen_noi_khac": 6,
+      "tra_ho_so": 10
+    },
+    "Thu - nộp BHXH, BHYT, BHTN": {
+      "chinh_sach": 28,
+      "chuyen_noi_khac": 1,
+      "tra_ho_so": 31
+    },
+    "Ốm đau, thai sản": {
+      "chinh_sach": 22,
+      "chuyen_noi_khac": 0,
+      "tra_ho_so": 38
+    }
+  },
+  "asked_year": {
+    "2019": 7,
+    "2020": 35,
+    "2021": 220,
+    "2022": 63,
+    "2023": 79,
+    "2024": 159,
+    "2025": 27
+  },
+  "pii_replacements": {
+    "TÊN": 230,
+    "SỐ_HỒ_SƠ": 24,
+    "CCCD": 71,
+    "MÃ_BHXH": 374,
+    "STK": 16,
+    "MÃ_KHÁC": 23,
+    "NGÀY_SINH": 56,
+    "MÃ_THẺ_BHYT": 42,
+    "CMND": 31,
+    "SĐT": 28,
+    "SỐ_QUYẾT_ĐỊNH": 7,
+    "EMAIL": 6,
+    "SỐ_NHÀ": 2
+  },
+  "rows_with_pii": 301,
+  "leftover_suspects": [],
+  "question_words_median": {
+    "bhxh": 70.0,
+    "hdpl_train": 18.0
+  },
+  "answer_words_median": {
+    "chinh_sach": 248.0,
+    "chuyen_noi_khac": 50.0,
+    "tra_ho_so": 200.0
+  },
+  "days_to_answer": {
+    "median": 7.0,
+    "p90": 28.200000000000045
+  },
+  "chinh_sach": {
+    "n": 264,
+    "has_legal_ref": 77.7,
+    "cites_old_law": 32.2
+  }
+}

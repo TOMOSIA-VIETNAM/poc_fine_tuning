@@ -1,0 +1,425 @@
+{
+ "note": "Nhãn kiểm tay của Claude (đọc toàn văn câu hỏi + câu trả lời). Vòng 1: mẫu 10/kiểu do script chọn, trước khi sửa luật. Vòng 2: mẫu mới 10/kiểu (random_state=7, không trùng vòng 1), sau khi sửa luật.",
+ "rows": [
+  {
+   "round": 1,
+   "id": "363968",
+   "predicted": "chinh_sach",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 1,
+   "id": "46322",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 1,
+   "id": "44017",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 1,
+   "id": "23520",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 1,
+   "id": "21921",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 1,
+   "id": "264076",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 1,
+   "id": "269348",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 1,
+   "id": "41393",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 1,
+   "id": "222084",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 1,
+   "id": "25773",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 1,
+   "id": "94570",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 1,
+   "id": "13419",
+   "predicted": "tra_ho_so",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 1,
+   "id": "403282",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 1,
+   "id": "38661",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 1,
+   "id": "273638",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 1,
+   "id": "75772",
+   "predicted": "tra_ho_so",
+   "manual": "chinh_sach",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 1,
+   "id": "382465",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 1,
+   "id": "310766",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 1,
+   "id": "109127",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 1,
+   "id": "37227",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 1,
+   "id": "55015",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 1,
+   "id": "41677",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 1,
+   "id": "158815",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 1,
+   "id": "27194",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 1,
+   "id": "49131",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 1,
+   "id": "143391",
+   "predicted": "chuyen_noi_khac",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 1,
+   "id": "37742",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 1,
+   "id": "37179",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 1,
+   "id": "53122",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chinh_sach",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 1,
+   "id": "91927",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 2,
+   "id": "143542",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 2,
+   "id": "281043",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 2,
+   "id": "232471",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 2,
+   "id": "37132",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 2,
+   "id": "38517",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 2,
+   "id": "17675",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 2,
+   "id": "267417",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 2,
+   "id": "24662",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 2,
+   "id": "20515",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 2,
+   "id": "42845",
+   "predicted": "chinh_sach",
+   "manual": "chinh_sach",
+   "predicted_now": "chinh_sach"
+  },
+  {
+   "round": 2,
+   "id": "24159",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 2,
+   "id": "130761",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 2,
+   "id": "26997",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 2,
+   "id": "56812",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 2,
+   "id": "42030",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 2,
+   "id": "120172",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 2,
+   "id": "276404",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 2,
+   "id": "28242",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 2,
+   "id": "48425",
+   "predicted": "chuyen_noi_khac",
+   "manual": "chuyen_noi_khac",
+   "predicted_now": "chuyen_noi_khac"
+  },
+  {
+   "round": 2,
+   "id": "24116",
+   "predicted": "chuyen_noi_khac",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 2,
+   "id": "263157",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 2,
+   "id": "74305",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 2,
+   "id": "94727",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 2,
+   "id": "402991",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 2,
+   "id": "88342",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 2,
+   "id": "281958",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 2,
+   "id": "152909",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 2,
+   "id": "330715",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 2,
+   "id": "40853",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  },
+  {
+   "round": 2,
+   "id": "323736",
+   "predicted": "tra_ho_so",
+   "manual": "tra_ho_so",
+   "predicted_now": "tra_ho_so"
+  }
+ ]
+}

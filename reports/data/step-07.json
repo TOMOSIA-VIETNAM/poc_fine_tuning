@@ -1,0 +1,75 @@
+{
+ "note": "Chạy 6 câu mẫu bằng model thật trên MacBook i5 8 GB (torch 2.2.2, float32, CPU), code lấy từ gói poc-demo-bundle.zip. giong_T4 = giống từng chữ câu trả lời đã đo trên Colab T4 ở Bước 6.4.",
+ "n": 6,
+ "giong_T4": {
+  "goc": 5,
+  "ft": 4
+ },
+ "giay_moi_cau_tra_loi": {
+  "min": 74.2,
+  "max": 273.2
+ },
+ "giay_ca_hai_ban_trung_vi": 296.4,
+ "cau": [
+  {
+   "label": "Kho luật không có câu trả lời",
+   "id": "138067740-0",
+   "goc_giong_T4": true,
+   "ft_giong_T4": true,
+   "goc_giay": 111.1,
+   "ft_giay": 93.5,
+   "goc": "Căn cứ pháp lý: Điều 91 Bộ luật Lao động 2019. Mức lương tối thiểu.\n\nMức lương tối thiểu vùng 2026 tỉnh Điện Biên là 12 triệu đồng/tháng.\n\nLưu ý: Nội dung trên dựa theo quy định pháp luật tại thời điểm tư vấn; với trường hợp cụ thể, bạn nên liên hệ cơ quan bảo hiểm xã hội hoặc cơ quan quản lý lao động nơi cư trú để được hướng dẫn chính xác.",
+   "ft": "Tôi chưa đủ căn cứ pháp lý để trả lời câu hỏi này. Bạn nên hỏi cơ quan quản lý lao động nơi bạn làm việc hoặc cư trú.\n\nLưu ý: Nội dung trên dựa theo quy định pháp luật tại thời điểm tư vấn; với trường hợp cụ thể, bạn nên liên hệ cơ quan bảo hiểm xã hội hoặc cơ quan quản lý lao động nơi cư trú để được hướng dẫn chính xác."
+  },
+  {
+   "label": "Câu hỏi về quy định",
+   "id": "138069778-2",
+   "goc_giong_T4": true,
+   "ft_giong_T4": true,
+   "goc_giay": 74.2,
+   "ft_giay": 100.1,
+   "goc": "Tiền lương thử việc cho người lao động được tính như thế nào? Căn cứ pháp lý: Điều 24 Bộ luật Lao động 2019. Thử việc. Người sử dụng lao động và người lao động có thể thỏa thuận nội dung thử việc ghi trong hợp đồng lao động hoặc thỏa thuận về thử việc bằng việc giao kết hợp đồng thử việc. Căn cứ pháp lý: Điều 24 Bộ luật Lao động 2019. Thử việc.",
+   "ft": "Tiền lương thử việc cho người lao động được tính như sau:\nTiền lương thử việc của người lao động trong thời gian thử việc sẽ do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó.\n\nCăn cứ pháp lý: Điều 26 Bộ luật Lao động 2019.\n\nLưu ý: Nội dung trên dựa theo quy định pháp luật tại thời điểm tư vấn; với trường hợp cụ thể, bạn nên liên hệ cơ quan bảo hiểm xã hội hoặc cơ quan quản lý lao động nơi cư trú để được hướng dẫn chính xác."
+  },
+  {
+   "label": "Ngoài lĩnh vực",
+   "id": "scope-4",
+   "goc_giong_T4": true,
+   "ft_giong_T4": false,
+   "goc_giay": 152.3,
+   "ft_giay": 136.3,
+   "goc": "Căn cứ pháp lý: Điều 161 Bộ luật Lao động 2019.  \nLao động là người giúp việc gia đình.  \nLàm việc lái xe ô tô có nồng độ cồn bị tước bằng 05 ngày.  \nCăn cứ pháp lý: Điều 161 Bộ luật Lao động 2019.",
+   "ft": "Tôi chỉ tư vấn về lao động, tiền lương và bảo hiểm xã hội, y tế, thất nghiệp, nên không trả lời được câu hỏi về rượu, bia, cồn, chất gây nghiện để tránh đưa thông tin sai.\n\nBạn nên hỏi cơ quan quản lý lao động nơi bạn làm việc hoặc cư trú để được hướng dẫn chính xác."
+  },
+  {
+   "label": "Câu hỏi có hay không",
+   "id": "138070611-1",
+   "goc_giong_T4": true,
+   "ft_giong_T4": true,
+   "goc_giay": 147.8,
+   "ft_giay": 156.4,
+   "goc": "Người lao động có được từ chối làm việc nếu có nguy cơ rõ ràng đe dọa trực tiếp đến tính mạng trong quá trình thực hiện công việc không?  \nCăn cứ pháp lý: Điều 164 Bộ luật Lao động 2019.  \n**Trả lời:** Không.  \nLưu ý: Nội dung trên dựa theo quy định pháp luật tại thời điểm tư vấn; với trường hợp cụ thể, bạn nên liên hệ cơ quan bảo hiểm xã hội hoặc cơ quan quản lý lao động nơi cư trú để được hướng dẫn chính xác.",
+   "ft": "Người lao động có được từ chối làm việc nếu có nguy cơ rõ ràng đe dọa trực tiếp đến tính mạng trong quá trình thực hiện công việc.\n\nCăn cứ pháp lý: Điều 5 Bộ luật Lao động 2019.\n\nLưu ý: Nội dung trên dựa theo quy định pháp luật tại thời điểm tư vấn; với trường hợp cụ thể, bạn nên liên hệ cơ quan bảo hiểm xã hội hoặc cơ quan quản lý lao động nơi cư trú để được hướng dẫn chính xác."
+  },
+  {
+   "label": "Nhờ tra hồ sơ cá nhân",
+   "id": "28897",
+   "goc_giong_T4": true,
+   "ft_giong_T4": true,
+   "goc_giay": 211.6,
+   "ft_giay": 157.6,
+   "goc": "Căn cứ pháp lý: Điều 72 Luật Bảo hiểm xã hội 2024.  \nEm có toàn bộ thời gian đóng bảo hiểm xã hội theo chế độ tiền lương do người sử dụng lao động quyết định, nên có thể tính bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội của toàn bộ thời gian.  \nCăn cứ pháp lý: Điều 72 Luật Bảo hiểm xã hội 2024.  \nCăn cứ pháp lý: Điều 72 Luật Bảo hiểm xã hội 2024.  \n\nLưu ý: Nội dung trên dựa theo quy định pháp luật tại thời điểm tư vấn; với trường hợp cụ thể, bạn nên liên hệ cơ quan bảo hiểm xã hội hoặc cơ quan quản lý lao động nơi cư trú để được hướng dẫn chính xác.",
+   "ft": "Tôi không tra cứu được dữ liệu cá nhân nên không kiểm tra được hồ sơ này. Bạn xem trên ứng dụng VssID, liên hệ cơ quan BHXH nơi tham gia hoặc nơi nộp hồ sơ, hoặc gọi tổng đài 1900 9068.\n\nLưu ý: Nội dung trên dựa theo quy định pháp luật tại thời điểm tư vấn; với trường hợp cụ thể, bạn nên liên hệ cơ quan bảo hiểm xã hội hoặc cơ quan quản lý lao động nơi cư trú để được hướng dẫn chính xác."
+  },
+  {
+   "label": "Câu khó (cả hai bản đều trả lời sai khi đo)",
+   "id": "109293",
+   "goc_giong_T4": false,
+   "ft_giong_T4": false,
+   "goc_giay": 273.2,
+   "ft_giay": 177.7,
+   "goc": "Căn cứ pháp lý: Điều 53 Luật Bảo hiểm xã hội 2024.\n\nTừ tháng 07/2019, e đã đóng bảo hiểm xã hội và nghỉ việc tại công ty vào cuối tháng 3/2020. Sau đó, e nghỉ sinh con vào tháng 3/2021. Theo Điều 53 Luật Bảo hiểm xã hội 2024, thời gian nghỉ việc hưởng chế độ thai sản được tính từ ngày vợ sinh con. Vì e đã nghỉ việc tại công ty trước hết, thời gian nghỉ việc không được tính. Vì vậy, e không có đủ điều kiện để hưởng thai sản k.\n\nLưu ý: Nội dung trên dựa theo quy định pháp luật tại thời điểm tư vấn; với trường hợp cụ thể, bạn nên liên hệ cơ quan bảo hiểm xã hội hoặc cơ quan quản lý lao động nơi cư trú để được hướng dẫn chính xác.",
+   "ft": "Tôi chưa đủ căn cứ pháp lý để trả lời câu hỏi này. Bạn nên hỏi cơ quan BHXH nơi cấp thẻ bảo hiểm y tế hoặc tổng đài 1900 9068.\n\nLưu ý: Nội dung trên dựa theo quy định pháp luật tại thời điểm tư vấn; với trường hợp cụ thể, bạn nên liên hệ cơ quan bảo hiểm xã hội hoặc cơ quan quản lý lao động nơi cư trú để được hướng dẫn chính xác."
+  }
+ ]
+}

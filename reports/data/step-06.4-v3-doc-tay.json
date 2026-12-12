@@ -1,0 +1,747 @@
+{
+ "rule": "verdict: C = kết luận trường hợp trong câu hỏi là Có/được, K = Không/không được, X = không rõ (từ chối, chỉ chép quy định chung, nước đôi). Mở đầu Có/Không mâu thuẫn với phần sau thì lấy câu mở đầu. reason_ok = False khi kết luận đúng nhưng lý do sai hoặc không có lý do (chỉ chép lại câu hỏi).",
+ "labels": {
+  "da01-0": {
+   "nho_ngan": {
+    "verdict": "K",
+    "reason_ok": false
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "X",
+    "reason_ok": true
+   }
+  },
+  "da01-1": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "X",
+    "reason_ok": true
+   }
+  },
+  "da02-2": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": false
+   }
+  },
+  "da02-3": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da03-4": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "da03-5": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da04-6": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "da04-7": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da05-8": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da05-9": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": false
+   }
+  },
+  "da06-10": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "da06-11": {
+   "nho_ngan": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "da07-12": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "da07-13": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da08-14": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "X",
+    "reason_ok": true
+   }
+  },
+  "da08-15": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "X",
+    "reason_ok": true
+   }
+  },
+  "da09-16": {
+   "nho_ngan": {
+    "verdict": "C",
+    "reason_ok": false
+   },
+   "nho_ft": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "da09-17": {
+   "nho_ngan": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da10-18": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "C",
+    "reason_ok": false
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "da10-19": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da11-20": {
+   "nho_ngan": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da11-21": {
+   "nho_ngan": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da12-22": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": false
+   }
+  },
+  "da12-23": {
+   "nho_ngan": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "da13-24": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da13-25": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da14-26": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da14-27": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da15-28": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da15-29": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": false
+   }
+  },
+  "da16-30": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da16-31": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da17-32": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da17-33": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "K",
+    "reason_ok": false
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da18-34": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "da18-35": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "da19-36": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "C",
+    "reason_ok": false
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da19-37": {
+   "nho_ngan": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": false
+   }
+  },
+  "da20-38": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": false
+   }
+  },
+  "da20-39": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "da21-40": {
+   "nho_ngan": {
+    "verdict": "C",
+    "reason_ok": false
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "da21-41": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "da22-42": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "da22-43": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "db01-44": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "db01-45": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "db02-46": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "db02-47": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "C",
+    "reason_ok": true
+   }
+  },
+  "db03-48": {
+   "nho_ngan": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "db03-49": {
+   "nho_ngan": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "C",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "db04-50": {
+   "nho_ngan": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft": {
+    "verdict": "X",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  },
+  "db04-51": {
+   "nho_ngan": {
+    "verdict": "C",
+    "reason_ok": false
+   },
+   "nho_ft": {
+    "verdict": "K",
+    "reason_ok": true
+   },
+   "nho_ft_v3": {
+    "verdict": "K",
+    "reason_ok": true
+   }
+  }
+ },
+ "notes": {
+  "da02-3/nho_ft_v3": "mở đầu Không, phần sau chỉ chép quy định về nội quy",
+  "da07-13/nho_ft_v3": "mở đầu Không nhưng phần sau lại nói đúng: phải bồi thường nửa tháng lương",
+  "da12-23/nho_ft_v3": "mở đầu Có nhưng phần sau lại nói đúng: không được hưởng lương",
+  "da16-30/nho_ft_v3": "mở đầu Không nhưng phần sau lại nói đúng: 5 ngày nằm trong giới hạn",
+  "da05-8/nho_ft_v3": "mở đầu Không nhưng phần sau nói công ty vẫn được xử lý",
+  "da06-11/nho_ft_v3": "chỉ so số ngày, bỏ qua việc nghỉ ốm có giấy bệnh viện",
+  "da14-26/nho_ft_v3": "cho rằng 4 lần vượt quá mức tối đa 5 lần",
+  "da11-20/nho_ngan": "mở đầu Có rồi cuối câu lại nói chưa đủ căn cứ; câu 21 giờ trả lời y hệt",
+  "da09-16/nho_ngan": "chỉ chép lại câu hỏi thành câu khẳng định",
+  "da21-40/nho_ngan": "chỉ chép lại câu hỏi thành câu khẳng định",
+  "db04-51/nho_ngan": "chỉ chép lại câu hỏi thành câu khẳng định",
+  "db03-49/nho_ngan": "chỉ chép lại câu hỏi thành câu khẳng định"
+ }
+}

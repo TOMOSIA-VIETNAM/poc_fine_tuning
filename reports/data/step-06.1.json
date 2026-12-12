@@ -1,0 +1,643 @@
+{
+  "kho": {
+    "so_dieu": 359,
+    "theo_van_ban": {
+      "Luật Bảo hiểm xã hội 2024": 140,
+      "Bộ luật Lao động 2019": 219
+    },
+    "dung_luong_mb": 3.6,
+    "so_tu_moi_dieu": {
+      "trung_vi": 163.0,
+      "p90": 392.59999999999997,
+      "max": 1602
+    }
+  },
+  "tim_kiem": {
+    "train": {
+      "n": 493,
+      "hit": {
+        "1": 0.6308,
+        "3": 0.7911,
+        "5": 0.8499,
+        "10": 0.9026
+      },
+      "hit_top_k_rieng": {
+        "tu_khoa": 0.8073,
+        "nghia": 0.7789
+      },
+      "ci_top_k": [
+        0.8174,
+        0.8824
+      ],
+      "ms_moi_cau": 31.6,
+      "so_tu_top_k": {
+        "trung_vi": 1375.0,
+        "p90": 2583.0,
+        "max": 4718
+      },
+      "cau_truot": []
+    },
+    "tieu_de": {
+      "n": 50,
+      "hit": {
+        "1": 0.7,
+        "3": 0.86,
+        "5": 0.92,
+        "10": 0.96
+      },
+      "hit_top_k_rieng": {
+        "tu_khoa": 0.88,
+        "nghia": 0.94
+      },
+      "ci_top_k": [
+        0.84,
+        0.98
+      ],
+      "ms_moi_cau": 24.3,
+      "so_tu_top_k": {
+        "trung_vi": 1560.0,
+        "p90": 2454.5,
+        "max": 2964
+      },
+      "cau_truot": [
+        {
+          "cau_hoi": "Có bắt buộc tham gia bảo hiểm hưu trí bổ sung không?",
+          "dieu_dung": [
+            "41/2024/QH15#6"
+          ],
+          "hang": 6,
+          "tim_thay": [
+            "41/2024/QH15#124 Đối tượng tham gia bảo hiểm hưu trí bổ sung",
+            "41/2024/QH15#126 Quỹ bảo hiểm hưu trí bổ sung",
+            "41/2024/QH15#127 Chính sách của Nhà nước đối với bảo hiểm hưu trí bổ sung",
+            "41/2024/QH15#125 Nguyên tắc bảo hiểm hưu trí bổ sung",
+            "41/2024/QH15#3 Giải thích từ ngữ"
+          ]
+        },
+        {
+          "cau_hoi": "Công văn 1387/CTL&BHXH-TLSXKD năm 2025 về chế độ ăn giữa ca chi tiết như thế nào?",
+          "dieu_dung": [
+            "45/2019/QH14#103"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#72 Mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội để tính lương hưu, trợ cấp một lần",
+            "41/2024/QH15#10 Quyền của người tham gia và người thụ hưởng chế độ bảo hiểm xã hội",
+            "41/2024/QH15#69 Thời điểm hưởng lương hưu",
+            "45/2019/QH14#67 Nội dung thương lượng tập thể",
+            "45/2019/QH14#109 Nghỉ trong giờ làm việc"
+          ]
+        },
+        {
+          "cau_hoi": "Lương tháng 5 triệu có quyền lợi gì về bảo hiểm xã hội bắt buộc?",
+          "dieu_dung": [
+            "41/2024/QH15#10",
+            "41/2024/QH15#4",
+            "41/2024/QH15#70",
+            "41/2024/QH15#71"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#111 Chế độ hưu trí và chế độ tử tuất đối với người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đóng bảo hiểm xã hội tự nguyện",
+            "41/2024/QH15#2 Đối tượng tham gia bảo hiểm xã hội bắt buộc và bảo hiểm xã hội tự nguyện",
+            "41/2024/QH15#13 Trách nhiệm của người sử dụng lao động",
+            "41/2024/QH15#39 Trốn đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp",
+            "41/2024/QH15#5 Nguyên tắc bảo hiểm xã hội"
+          ]
+        },
+        {
+          "cau_hoi": "Điều kiện hưởng lương hưu từ 01/7/2025 đối với người tham gia BHXH bắt buộc ra sao?",
+          "dieu_dung": [
+            "41/2024/QH15#2",
+            "41/2024/QH15#65"
+          ],
+          "hang": 6,
+          "tim_thay": [
+            "41/2024/QH15#77 Hồ sơ đề nghị hưởng lương hưu đối với người tham gia bảo hiểm xã hội bắt buộc",
+            "41/2024/QH15#98 Đối tượng và điều kiện hưởng lương hưu",
+            "41/2024/QH15#64 Đối tượng và điều kiện hưởng lương hưu",
+            "41/2024/QH15#69 Thời điểm hưởng lương hưu",
+            "41/2024/QH15#70 Hưởng bảo hiểm xã hội một lần"
+          ]
+        }
+      ]
+    },
+    "cau_that": {
+      "n": 52,
+      "hit": {
+        "1": 0.3269,
+        "3": 0.5769,
+        "5": 0.6346,
+        "10": 0.7308
+      },
+      "hit_top_k_rieng": {
+        "tu_khoa": 0.5192,
+        "nghia": 0.6923
+      },
+      "ci_top_k": [
+        0.5,
+        0.7692
+      ],
+      "ms_moi_cau": 65.3,
+      "so_tu_top_k": {
+        "trung_vi": 2366.0,
+        "p90": 3197.2,
+        "max": 4036
+      },
+      "cau_truot": [
+        {
+          "cau_hoi": "Tôi đã tham gia bhxh ở doanh nghiệp được 5 năm. Giờ nghỉ việc muốn tham gia bhxh tự nguyện mà chư biết thủ tục và đầu mối liên hệ. Nhờ anh chị tư vấn giúp",
+          "dieu_dung": [
+            "41/2024/QH15#27",
+            "41/2024/QH15#28"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "45/2019/QH14#172 Thành lập, gia nhập tổ chức của người lao động tại doanh nghiệp",
+            "45/2019/QH14#188 Trình tự, thủ tục hòa giải tranh chấp lao động cá nhân của hòa giải viên lao động",
+            "41/2024/QH15#107 Giải quyết hưởng lương hưu, bảo hiểm xã hội một lần đối với người đang bảo lưu thời gian đóng bảo hiểm xã hội, người tham gia bảo hiểm xã hội tự nguyện",
+            "41/2024/QH15#2 Đối tượng tham gia bảo hiểm xã hội bắt buộc và bảo hiểm xã hội tự nguyện",
+            "41/2024/QH15#105 Hồ sơ đề nghị hưởng lương hưu đối với người tham gia bảo hiểm xã hội tự nguyện"
+          ]
+        },
+        {
+          "cau_hoi": "Xin cho hỏi, cô em là cán bộ hưu trí, không chồng con, chỉ duy nhất có mình em là cháu. Trước khi mất em là người chăm sóc cho cô, và cũng là người lo hậu sự cho cô, có giấy tờ địa phương xác nhận. Nhưng khi lo đám cho cô do dịch bệnh và điều kiện khó khăn nên e nhờ hội thiện nguyện giúp đỡ. Vậy e c",
+          "dieu_dung": [
+            "41/2024/QH15#85"
+          ],
+          "hang": 9,
+          "tim_thay": [
+            "41/2024/QH15#90 Hồ sơ đề nghị hưởng chế độ tử tuất",
+            "41/2024/QH15#61 Hồ sơ đề nghị hưởng chế độ thai sản",
+            "41/2024/QH15#23 Chế độ đối với người lao động không đủ điều kiện hưởng lương hưu và chưa đủ tuổi hưởng trợ cấp hưu trí xã hội",
+            "41/2024/QH15#22 Các chế độ, trình tự, thủ tục thực hiện trợ cấp hưu trí xã hội",
+            "41/2024/QH15#112 Hồ sơ đề nghị và giải quyết hưởng chế độ tử tuất"
+          ]
+        },
+        {
+          "cau_hoi": "Tôi ở Hà Nam, rước đây tôi có làm ở cty và được cty đóng BH cho . Tôi đã nghỉ việc được hơn 1 năm và bây giờ tôi muốn tham gia BHXH tự nguyện mà chưa biết biết phải làm thế nào.\nKính mong BH hướng dẫn giúp tôi Xin chân thành cảm ơn.",
+          "dieu_dung": [
+            "41/2024/QH15#27",
+            "41/2024/QH15#28"
+          ],
+          "hang": 6,
+          "tim_thay": [
+            "41/2024/QH15#36 Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội của người tham gia bảo hiểm xã hội tự nguyện",
+            "41/2024/QH15#30 Xác định đối tượng tham gia bảo hiểm xã hội bắt buộc và phát triển đối tượng tham gia bảo hiểm xã hội tự nguyện",
+            "41/2024/QH15#107 Giải quyết hưởng lương hưu, bảo hiểm xã hội một lần đối với người đang bảo lưu thời gian đóng bảo hiểm xã hội, người tham gia bảo hiểm xã hội tự nguyện",
+            "41/2024/QH15#33 Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động",
+            "41/2024/QH15#70 Hưởng bảo hiểm xã hội một lần"
+          ]
+        },
+        {
+          "cau_hoi": "do dịch covitd19 tôi không về việt nam đểlàm thủ hưu trí được tôi có thể nhờ người thân làm thay được không ?  sau này tôi về làm thì có được truy lĩnh ngững năm trước đó  được không ?",
+          "dieu_dung": [
+            "41/2024/QH15#10",
+            "41/2024/QH15#93"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#23 Chế độ đối với người lao động không đủ điều kiện hưởng lương hưu và chưa đủ tuổi hưởng trợ cấp hưu trí xã hội",
+            "41/2024/QH15#64 Đối tượng và điều kiện hưởng lương hưu",
+            "41/2024/QH15#106 Hồ sơ đề nghị hưởng bảo hiểm xã hội một lần",
+            "41/2024/QH15#115 Trợ cấp một lần đối với người đang hưởng lương hưu ra nước ngoài để định cư; chuyển nơi hưởng lương hưu; tạm dừng, chấm dứt, tiếp tục hưởng lương hưu",
+            "45/2019/QH14#169 Tuổi nghỉ hưu"
+          ]
+        },
+        {
+          "cau_hoi": "tôi bắt đầu đi làm từ ngày 25/8/2018 và đóng đầy đủ BHXH hàng tháng, đến ngày 25/5/2019 thì tôi nghỉ việc và ngừng đóng BHXH. không biết là hiện tại tôi có thể nhận được tiền BHXH hay không? nếu có thì cần những thủ tục gì để có thể nhận được tiền ạ!",
+          "dieu_dung": [
+            "41/2024/QH15#70",
+            "41/2024/QH15#78"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#81 Giải quyết tiếp tục hưởng lương hưu, trợ cấp bảo hiểm xã hội hằng tháng trong trường hợp đã bị tạm dừng hoặc chấm dứt hưởng",
+            "41/2024/QH15#72 Mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội để tính lương hưu, trợ cấp một lần",
+            "41/2024/QH15#80 Hồ sơ đề nghị tiếp tục hưởng lương hưu, trợ cấp bảo hiểm xã hội hằng tháng trong trường hợp đã bị tạm dừng hoặc chấm dứt hưởng",
+            "41/2024/QH15#107 Giải quyết hưởng lương hưu, bảo hiểm xã hội một lần đối với người đang bảo lưu thời gian đóng bảo hiểm xã hội, người tham gia bảo hiểm xã hội tự nguyện",
+            "41/2024/QH15#24 Trình tự, thủ tục thực hiện chế độ đối với người lao động không đủ điều kiện hưởng lương hưu và chưa đủ tuổi hưởng trợ cấp hưu trí xã hội"
+          ]
+        },
+        {
+          "cau_hoi": "Tôi sinh tháng 1/1988, tôi đã đi làm công ty từ 2012 và đóng BHXH bắt buộc từ 1/2012 đến nay (3/2023).\nHiện tại tôi có nguyên vọng nghỉ công ty và tham gia BHXH tự nguyện.\nTôi dự định đóng BHXH tự nguyện 8 năm 9 tháng nữa để cho đủ 20 năm đóng BHXH.\nVậy cho tôi hỏi khi tôi đủ tuổi nghỉ hưu thì lương",
+          "dieu_dung": [
+            "41/2024/QH15#111",
+            "41/2024/QH15#66",
+            "41/2024/QH15#99"
+          ],
+          "hang": 10,
+          "tim_thay": [
+            "41/2024/QH15#98 Đối tượng và điều kiện hưởng lương hưu",
+            "41/2024/QH15#36 Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội của người tham gia bảo hiểm xã hội tự nguyện",
+            "41/2024/QH15#100 Trợ cấp một lần khi nghỉ hưu",
+            "41/2024/QH15#102 Hưởng bảo hiểm xã hội một lần",
+            "41/2024/QH15#23 Chế độ đối với người lao động không đủ điều kiện hưởng lương hưu và chưa đủ tuổi hưởng trợ cấp hưu trí xã hội"
+          ]
+        },
+        {
+          "cau_hoi": "Tôi chấm dứt hợp đồng lao động vào ngày 27 tháng 3 năm 2020, vậy ngày sớm nhất tôi có thể nộp hồ sơ rurt BHXH 1 lần là ngày mấy?",
+          "dieu_dung": [
+            "41/2024/QH15#70"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#107 Giải quyết hưởng lương hưu, bảo hiểm xã hội một lần đối với người đang bảo lưu thời gian đóng bảo hiểm xã hội, người tham gia bảo hiểm xã hội tự nguyện",
+            "45/2019/QH14#41 Nghĩa vụ của người sử dụng lao động khi đơn phương chấm dứt hợp đồng lao động trái pháp luật",
+            "41/2024/QH15#81 Giải quyết tiếp tục hưởng lương hưu, trợ cấp bảo hiểm xã hội hằng tháng trong trường hợp đã bị tạm dừng hoặc chấm dứt hưởng",
+            "45/2019/QH14#36 Quyền đơn phương chấm dứt hợp đồng lao động của người sử dụng lao động",
+            "41/2024/QH15#79 Giải quyết hưởng lương hưu, hưởng bảo hiểm xã hội một lần"
+          ]
+        },
+        {
+          "cau_hoi": "Chồng e có đóng bhxh từ tháng 9/2018 đến tháng 3/2020 nghỉ cty đến tháng 9/2020 làm cty khác đóng tiếp bhxh và nghỉ cty vào cuối tháng 5/2021 đến bây giờ e muốn rút bhxh có đc ko ạ",
+          "dieu_dung": [
+            "41/2024/QH15#70"
+          ],
+          "hang": 10,
+          "tim_thay": [
+            "41/2024/QH15#33 Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động",
+            "41/2024/QH15#72 Mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội để tính lương hưu, trợ cấp một lần",
+            "41/2024/QH15#107 Giải quyết hưởng lương hưu, bảo hiểm xã hội một lần đối với người đang bảo lưu thời gian đóng bảo hiểm xã hội, người tham gia bảo hiểm xã hội tự nguyện",
+            "41/2024/QH15#141 Quy định chuyển tiếp",
+            "41/2024/QH15#36 Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội của người tham gia bảo hiểm xã hội tự nguyện"
+          ]
+        },
+        {
+          "cau_hoi": "Từ Năm 2016- 2018 tôi làm việc tại công ty TNHH SNB và được đóng bảo hiểm xã hội theo luật lao động. Năm 2020 tôi đã nghỉ việc tại công ty đó , và hiện tại kinh doanh tự do. Vậy nếu tôi muốn tiếp tục đóng bảo hiểm ( bảo hiểm tự nguyện) theo sổ cũ có được không và tôi phải đến đâu để làm? Hiện tại to",
+          "dieu_dung": [
+            "41/2024/QH15#27",
+            "41/2024/QH15#28"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#115 Trợ cấp một lần đối với người đang hưởng lương hưu ra nước ngoài để định cư; chuyển nơi hưởng lương hưu; tạm dừng, chấm dứt, tiếp tục hưởng lương hưu",
+            "41/2024/QH15#37 Tạm dừng đóng bảo hiểm xã hội bắt buộc",
+            "41/2024/QH15#33 Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động",
+            "41/2024/QH15#101 Thời điểm hưởng lương hưu",
+            "41/2024/QH15#107 Giải quyết hưởng lương hưu, bảo hiểm xã hội một lần đối với người đang bảo lưu thời gian đóng bảo hiểm xã hội, người tham gia bảo hiểm xã hội tự nguyện"
+          ]
+        },
+        {
+          "cau_hoi": "e tham gia bhxh duoc 24thang tu 4.2020 den 8.2020 e nghi k luong cty k dong bhxh nhung quyet dinh thoi viec la 8.2020 vay 4.2021 e nop so huong bhxh 1lan duoc chua?",
+          "dieu_dung": [
+            "41/2024/QH15#70"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#2 Đối tượng tham gia bảo hiểm xã hội bắt buộc và bảo hiểm xã hội tự nguyện",
+            "45/2019/QH14#168 Tham gia bảo hiểm xã hội, bảo hiểm y tế, bảo hiểm thất nghiệp",
+            "41/2024/QH15#30 Xác định đối tượng tham gia bảo hiểm xã hội bắt buộc và phát triển đối tượng tham gia bảo hiểm xã hội tự nguyện",
+            "41/2024/QH15#26 Giao dịch điện tử trong lĩnh vực bảo hiểm xã hội",
+            "41/2024/QH15#29 Điều chỉnh thông tin đăng ký kê khai tham gia bảo hiểm xã hội"
+          ]
+        },
+        {
+          "cau_hoi": "Tôi đóng BHXH ở cơ quan cũ được 17 năm. Đến năm 2016 tôi sinh con và sau đó xin nghỉ việc. Tới nay tôi dừng đóng BHXH 5 năm. Nay tôi muốn đóng tiếp BHXH cho đủ 20 năm. Vậy tôi nhờ BHXH tư vấn cho tôi mức nộp BHXH, tôi có nên nộp bằng mức đóng BH khi tôi xin nghỉ việc và cách tính lương hưu khi tôi đ",
+          "dieu_dung": [
+            "41/2024/QH15#111",
+            "41/2024/QH15#36",
+            "41/2024/QH15#99"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#33 Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động",
+            "41/2024/QH15#107 Giải quyết hưởng lương hưu, bảo hiểm xã hội một lần đối với người đang bảo lưu thời gian đóng bảo hiểm xã hội, người tham gia bảo hiểm xã hội tự nguyện",
+            "41/2024/QH15#72 Mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội để tính lương hưu, trợ cấp một lần",
+            "41/2024/QH15#50 Đối tượng và điều kiện hưởng chế độ thai sản",
+            "41/2024/QH15#115 Trợ cấp một lần đối với người đang hưởng lương hưu ra nước ngoài để định cư; chuyển nơi hưởng lương hưu; tạm dừng, chấm dứt, tiếp tục hưởng lương hưu"
+          ]
+        },
+        {
+          "cau_hoi": "tôi đã đóng bảo hiểm xã hội dc 10 năm nhưng do điều kiện gia đình nay không đi làm ở công ty nữa. vậy tôi muốn đóng nối tiếp bảo hiểm xã hội thì đến cơ quan tổ chức nào để làm thủ tục.",
+          "dieu_dung": [
+            "41/2024/QH15#27",
+            "41/2024/QH15#28"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#80 Hồ sơ đề nghị tiếp tục hưởng lương hưu, trợ cấp bảo hiểm xã hội hằng tháng trong trường hợp đã bị tạm dừng hoặc chấm dứt hưởng",
+            "41/2024/QH15#24 Trình tự, thủ tục thực hiện chế độ đối với người lao động không đủ điều kiện hưởng lương hưu và chưa đủ tuổi hưởng trợ cấp hưu trí xã hội",
+            "41/2024/QH15#13 Trách nhiệm của người sử dụng lao động",
+            "41/2024/QH15#17 Quyền hạn của cơ quan bảo hiểm xã hội",
+            "41/2024/QH15#130 Khiếu nại và giải quyết khiếu nại đối với quyết định, hành vi về bảo hiểm xã hội"
+          ]
+        },
+        {
+          "cau_hoi": "Tôi đóng BHXH bắt buộc (từ 3.2004) đến thời điểm hiện tại là 20 năm. Trong 20 năm đó tôi có nghỉ thai sản 2 lần (tổng hết 11 tháng). Nếu bây giờ tôi nghỉ tôi còn đc lãnh BHXH 1 lần không. Hay vẫn bị chốt huu",
+          "dieu_dung": [
+            "41/2024/QH15#70"
+          ],
+          "hang": 6,
+          "tim_thay": [
+            "41/2024/QH15#53 Thời gian nghỉ việc hưởng chế độ thai sản khi sinh con",
+            "41/2024/QH15#68 Trợ cấp một lần khi nghỉ hưu",
+            "41/2024/QH15#50 Đối tượng và điều kiện hưởng chế độ thai sản",
+            "41/2024/QH15#55 Chế độ thai sản của lao động nữ nhờ mang thai hộ",
+            "41/2024/QH15#54 Chế độ thai sản của lao động nữ mang thai hộ"
+          ]
+        },
+        {
+          "cau_hoi": "Vợ em nghỉ sinh vào mùa dịch và đã hết tháng nghỉ sinh mà chưa đi làm được thì em là chồng có được lên cơ quan BHXH để được hưởng tiền thai sản thay vợ em được không ?",
+          "dieu_dung": [
+            "41/2024/QH15#10",
+            "41/2024/QH15#93"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#55 Chế độ thai sản của lao động nữ nhờ mang thai hộ",
+            "41/2024/QH15#53 Thời gian nghỉ việc hưởng chế độ thai sản khi sinh con",
+            "45/2019/QH14#139 Nghỉ thai sản",
+            "41/2024/QH15#61 Hồ sơ đề nghị hưởng chế độ thai sản",
+            "41/2024/QH15#54 Chế độ thai sản của lao động nữ mang thai hộ"
+          ]
+        },
+        {
+          "cau_hoi": "Xin chào các a/c, cho tôi hỏi là BHXH đóng đủ 20 năm thì được hưởng bao nhiêu năm ạ? Trong trường hợp người tham gia BHXH chưa được hưởng hưu trí hoặc hưởng được ít (từ 3 năm trở xuống) thì người thân của người tham gia BHXH có được hưởng thay không và được hưởng bao nhiêu năm ạ (Khi đóng đủ 20 năm ",
+          "dieu_dung": [
+            "41/2024/QH15#66",
+            "41/2024/QH15#86",
+            "41/2024/QH15#88"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#98 Đối tượng và điều kiện hưởng lương hưu",
+            "41/2024/QH15#70 Hưởng bảo hiểm xã hội một lần",
+            "41/2024/QH15#23 Chế độ đối với người lao động không đủ điều kiện hưởng lương hưu và chưa đủ tuổi hưởng trợ cấp hưu trí xã hội",
+            "41/2024/QH15#107 Giải quyết hưởng lương hưu, bảo hiểm xã hội một lần đối với người đang bảo lưu thời gian đóng bảo hiểm xã hội, người tham gia bảo hiểm xã hội tự nguyện",
+            "41/2024/QH15#36 Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội của người tham gia bảo hiểm xã hội tự nguyện"
+          ]
+        },
+        {
+          "cau_hoi": "Em bắt đầu ký HĐLĐ với công ty từ ngày 02.01.2019 đến ngày 17.03.2021 thì em nghỉ việc tại công ty. Công ty báo giảm em từ tháng 02 em có trao đổi là em làm việc đến 17.3 tại sao không nộp bảo hiểm tháng 3 cho em nhưng công ty có thông báo là bảo hiểm chỉ làm theo tháng không tính theo ngày em hỏi n",
+          "dieu_dung": [
+            "41/2024/QH15#33"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "45/2019/QH14#45 Thông báo chấm dứt hợp đồng lao động",
+            "45/2019/QH14#35 Quyền đơn phương chấm dứt hợp đồng lao động của người lao động",
+            "45/2019/QH14#20 Loại hợp đồng lao động",
+            "45/2019/QH14#36 Quyền đơn phương chấm dứt hợp đồng lao động của người sử dụng lao động",
+            "41/2024/QH15#72 Mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội để tính lương hưu, trợ cấp một lần"
+          ]
+        },
+        {
+          "cau_hoi": "Đề nghị BHXH Việt Nam hướng dẫn giúp trường hợp khoảng 5 năm trước NLĐ làm việc cho 1 công ty A, hàng tháng công ty có thu tiền BHXH 10,5% của NLĐ nhưng công ty đó không nộp tiền cho BHXH, tổng thời gian NLĐ làm việc tại đó là 18 tháng.\nĐến hiện tại công ty A đã không hoạt động, cũng không giải thể,",
+          "dieu_dung": [
+            "41/2024/QH15#39",
+            "41/2024/QH15#41"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#112 Hồ sơ đề nghị và giải quyết hưởng chế độ tử tuất",
+            "41/2024/QH15#115 Trợ cấp một lần đối với người đang hưởng lương hưu ra nước ngoài để định cư; chuyển nơi hưởng lương hưu; tạm dừng, chấm dứt, tiếp tục hưởng lương hưu",
+            "41/2024/QH15#90 Hồ sơ đề nghị hưởng chế độ tử tuất",
+            "41/2024/QH15#91 Giải quyết hưởng chế độ tử tuất",
+            "41/2024/QH15#33 Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động"
+          ]
+        },
+        {
+          "cau_hoi": "Em nghe nói về việc \"Đề xuất tạm dừng đóng BHXH để hỗ trợ doanh nghiệp mùa Covid-19\" của BHXH Việt Nam. Em đang mang thai và đang được công ty đang làm đóng BHXH. Vì vậy em muốn hỏi dự thảo đề xuất này nếu được thực hiện thì em có được hưởng chế độ thai sản nếu công ty tạm dừng đóng BHXH cho em khôn",
+          "dieu_dung": [
+            "41/2024/QH15#37"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#55 Chế độ thai sản của lao động nữ nhờ mang thai hộ",
+            "41/2024/QH15#54 Chế độ thai sản của lao động nữ mang thai hộ",
+            "41/2024/QH15#61 Hồ sơ đề nghị hưởng chế độ thai sản",
+            "41/2024/QH15#50 Đối tượng và điều kiện hưởng chế độ thai sản",
+            "41/2024/QH15#53 Thời gian nghỉ việc hưởng chế độ thai sản khi sinh con"
+          ]
+        },
+        {
+          "cau_hoi": "Chào quý anh/chị. Em có tham gia BH từ năm 2019 Mã số : 7934996167. Nhưng khi nghỉ việc nhận sổ BH mới biết thông tin số CMND in trên sổ bị sai. Hiện tại em đang tham gia BH ở cty mới và có bầu. Xin cho hỏi sau này khi nộp hồ sơ làm chế độ thai sản thì có bị ảnh hưởng không ạ. Nếu có thì em cần làm ",
+          "dieu_dung": [
+            "41/2024/QH15#29"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#62 Giải quyết hưởng chế độ thai sản đối với người tham gia bảo hiểm xã hội bắt buộc",
+            "41/2024/QH15#61 Hồ sơ đề nghị hưởng chế độ thai sản",
+            "41/2024/QH15#28 Đăng ký tham gia bảo hiểm xã hội và cấp sổ bảo hiểm xã hội",
+            "41/2024/QH15#54 Chế độ thai sản của lao động nữ mang thai hộ",
+            "45/2019/QH14#138 Quyền đơn phương chấm dứt, tạm hoãn hợp đồng lao động của lao động nữ mang thai"
+          ]
+        }
+      ]
+    },
+    "that_chon": {
+      "n": 50,
+      "hit": {
+        "1": 0.42,
+        "3": 0.58,
+        "5": 0.74,
+        "10": 0.9
+      },
+      "hit_top_k_rieng": {
+        "tu_khoa": 0.5,
+        "nghia": 0.74
+      },
+      "ci_top_k": [
+        0.62,
+        0.86
+      ],
+      "ms_moi_cau": 51.0,
+      "so_tu_top_k": {
+        "trung_vi": 2147.5,
+        "p90": 2914.6,
+        "max": 3506
+      },
+      "cau_truot": [
+        {
+          "cau_hoi": "Cho hỏi, mẹ tôi 50 tuổi chưa từng đóng bhxh nay muốn đóng đee hưởng chế độ hưu trí được ko? Khi tới tuổi nghỉ hưu có đươc đóng gộp 1 lần cho số năm còn thiếu?",
+          "dieu_dung": [
+            "41/2024/QH15#36",
+            "41/2024/QH15#98"
+          ],
+          "hang": 7,
+          "tim_thay": [
+            "41/2024/QH15#68 Trợ cấp một lần khi nghỉ hưu",
+            "41/2024/QH15#100 Trợ cấp một lần khi nghỉ hưu",
+            "41/2024/QH15#101 Thời điểm hưởng lương hưu",
+            "41/2024/QH15#23 Chế độ đối với người lao động không đủ điều kiện hưởng lương hưu và chưa đủ tuổi hưởng trợ cấp hưu trí xã hội",
+            "41/2024/QH15#102 Hưởng bảo hiểm xã hội một lần"
+          ]
+        },
+        {
+          "cau_hoi": "Kính gửi BHXH:\nNăm 1996, người nhà của tôi vì phạm luật nên lĩnh án. Năm 2006, được mãn hạn tù. Nhưng vì làm mất giấy mãn hạn nên không thể nhập lại hộ khẩu và làm CMND mới, cũng không thể đăng kí tạm trú vì không có CMND mới. Vậy trong trường hợp này, kính mong BHXH cho hỏi chúng tôi có thể mua BHX",
+          "dieu_dung": [
+            "41/2024/QH15#2",
+            "41/2024/QH15#27"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#115 Trợ cấp một lần đối với người đang hưởng lương hưu ra nước ngoài để định cư; chuyển nơi hưởng lương hưu; tạm dừng, chấm dứt, tiếp tục hưởng lương hưu",
+            "41/2024/QH15#106 Hồ sơ đề nghị hưởng bảo hiểm xã hội một lần",
+            "41/2024/QH15#31 Căn cứ đóng bảo hiểm xã hội",
+            "41/2024/QH15#78 Hồ sơ đề nghị hưởng bảo hiểm xã hội một lần",
+            "41/2024/QH15#37 Tạm dừng đóng bảo hiểm xã hội bắt buộc"
+          ]
+        },
+        {
+          "cau_hoi": "Tôi sinh ngày 18/09/1960, tôi nghỉ hưu tháng 12-2020, số năm đóng BHXH của tôi là bao nhiêu năm để được hưởng lương hưu tối đa.",
+          "dieu_dung": [
+            "41/2024/QH15#66"
+          ],
+          "hang": 7,
+          "tim_thay": [
+            "41/2024/QH15#64 Đối tượng và điều kiện hưởng lương hưu",
+            "45/2019/QH14#169 Tuổi nghỉ hưu",
+            "41/2024/QH15#72 Mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội để tính lương hưu, trợ cấp một lần",
+            "41/2024/QH15#65 Đối tượng và điều kiện hưởng lương hưu khi suy giảm khả năng lao động",
+            "41/2024/QH15#68 Trợ cấp một lần khi nghỉ hưu"
+          ]
+        },
+        {
+          "cau_hoi": "Tôi muốn hỏi về cách tính lương hưu khi tham gia BHXH 30 năm.\nTôi là nữ, trong trường hợp tôi nộp BHXH được đủ 30 năm thì tôi được nhận mức hưởng tối đa là 75%. Tôi có cần nộp liên tục trong vòng 30 năm hay có thể nộp ngắt quãng, ví dụ tôi đi làm được 3 năm sau đó vì lý do cá nhân tôi phải nghỉ 2 nă",
+          "dieu_dung": [
+            "41/2024/QH15#66"
+          ],
+          "hang": 6,
+          "tim_thay": [
+            "41/2024/QH15#141 Quy định chuyển tiếp",
+            "41/2024/QH15#23 Chế độ đối với người lao động không đủ điều kiện hưởng lương hưu và chưa đủ tuổi hưởng trợ cấp hưu trí xã hội",
+            "41/2024/QH15#68 Trợ cấp một lần khi nghỉ hưu",
+            "41/2024/QH15#70 Hưởng bảo hiểm xã hội một lần",
+            "41/2024/QH15#102 Hưởng bảo hiểm xã hội một lần"
+          ]
+        },
+        {
+          "cau_hoi": "Công ty tôi có trường hợp NLĐ nghỉ trong tháng 5/2023 là: 02 ngày nghỉ hưởng lương, 12 ngày nghỉ ốm và 13 ngày nghỉ không hưởng lương.\nTrường hợp này, Công ty chúng tôi vẫn tham gia BHXH T05 và lập hồ sơ giải quyết ốm đau cho NLĐ trong T05 thì có đúng quy định không?",
+          "dieu_dung": [
+            "41/2024/QH15#33"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#48 Giải quyết hưởng trợ cấp ốm đau",
+            "41/2024/QH15#49 Giải quyết hưởng trợ cấp dưỡng sức, phục hồi sức khoẻ sau khi ốm đau",
+            "41/2024/QH15#46 Dưỡng sức, phục hồi sức khoẻ sau khi ốm đau",
+            "41/2024/QH15#47 Hồ sơ đề nghị hưởng trợ cấp ốm đau",
+            "41/2024/QH15#43 Thời gian hưởng chế độ ốm đau"
+          ]
+        },
+        {
+          "cau_hoi": "Bên e có kí hợp đồng lao động khoán gọn 3 tháng cho nhân viên tạp vụ số tiền là 4.500.000 đ/tháng, trong đó bao gồm chi phí mua dụng cụ vệ sinh. Vậy có phải đóng tiền bảo hiểm cho nhân viên tạp vụ không? Mà mỗi ngày nhân viên này chỉ lên làm vệ sinh khoản 3-4 tiếng. Khi hết hợp đồng lao động khoán g",
+          "dieu_dung": [
+            "41/2024/QH15#2"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "45/2019/QH14#41 Nghĩa vụ của người sử dụng lao động khi đơn phương chấm dứt hợp đồng lao động trái pháp luật",
+            "45/2019/QH14#40 Nghĩa vụ của người lao động khi đơn phương chấm dứt hợp đồng lao động trái pháp luật",
+            "45/2019/QH14#55 Hợp đồng cho thuê lại lao động",
+            "45/2019/QH14#25 Thời gian thử việc",
+            "45/2019/QH14#48 Trách nhiệm khi chấm dứt hợp đồng lao động"
+          ]
+        },
+        {
+          "cau_hoi": "Tôi đã ngưng đóng bh và nhận tiền 1 lần, giờ tôi muốn đóng lại có được không? hiên giờ tôi 38 tuổi, tôi muốn đóng 1 lần 10 năm, coi như thế vào 10 năm trước, sau đó sẽ tiếp tục đóng hằng tháng, như vây có được không và tôi phải chịu bao nhiu % lãi cho việc đóng 1 lần 10 năm?",
+          "dieu_dung": [
+            "41/2024/QH15#36"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#102 Hưởng bảo hiểm xã hội một lần",
+            "41/2024/QH15#68 Trợ cấp một lần khi nghỉ hưu",
+            "41/2024/QH15#70 Hưởng bảo hiểm xã hội một lần",
+            "41/2024/QH15#33 Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động",
+            "41/2024/QH15#141 Quy định chuyển tiếp"
+          ]
+        },
+        {
+          "cau_hoi": "chào bạn  . minh tên Ngô Thị Mai số cccd 028059826204 số BHXH 0156159514  . mình nghĩ việc từ 05-12-2020 theo chế dộ thai sản  . mình nhận tiền thai sản 1 lần và 3 làn TN . xin hỏi mình còn nhận thêm tien gi nửa dc k bạn  ? và minh muốn nhận BHXH 1 lần thì đủ diều kiện k ạ  ? mong bạn hướng dẫn  . c",
+          "dieu_dung": [
+            "41/2024/QH15#70"
+          ],
+          "hang": null,
+          "tim_thay": [
+            "41/2024/QH15#61 Hồ sơ đề nghị hưởng chế độ thai sản",
+            "41/2024/QH15#55 Chế độ thai sản của lao động nữ nhờ mang thai hộ",
+            "41/2024/QH15#62 Giải quyết hưởng chế độ thai sản đối với người tham gia bảo hiểm xã hội bắt buộc",
+            "41/2024/QH15#58 Trợ cấp một lần khi sinh con, nhận con khi nhờ mang thai hộ hoặc nhận nuôi con nuôi dưới 06 tháng tuổi",
+            "41/2024/QH15#54 Chế độ thai sản của lao động nữ mang thai hộ"
+          ]
+        },
+        {
+          "cau_hoi": "Bác tôi tham gia BHXH được 40 năm, năm nay đã 60 tuổi, nhưng bác lại bị bệnh ung thư. Vậy, bác tôi có thanh toán BHXH 1 lần được không nếu bác tôi có đi giám định ở Hội đồng giám định y khoa kết luận suy giảm khả năng lao động trên 81% - không tự phục vụ/không tự chăm sóc bản thân được. Giấy tờ này ",
+          "dieu_dung": [
+            "41/2024/QH15#70"
+          ],
+          "hang": 7,
+          "tim_thay": [
+            "41/2024/QH15#106 Hồ sơ đề nghị hưởng bảo hiểm xã hội một lần",
+            "41/2024/QH15#90 Hồ sơ đề nghị hưởng chế độ tử tuất",
+            "41/2024/QH15#78 Hồ sơ đề nghị hưởng bảo hiểm xã hội một lần",
+            "41/2024/QH15#10 Quyền của người tham gia và người thụ hưởng chế độ bảo hiểm xã hội",
+            "41/2024/QH15#77 Hồ sơ đề nghị hưởng lương hưu đối với người tham gia bảo hiểm xã hội bắt buộc"
+          ]
+        },
+        {
+          "cau_hoi": "Mẹ tôi buôn bán nhỏ nên đóng gói bảo hiểm nào để sau này có hưu trí và đóng như thế nào",
+          "dieu_dung": [
+            "41/2024/QH15#2",
+            "41/2024/QH15#36",
+            "41/2024/QH15#98"
+          ],
+          "hang": 6,
+          "tim_thay": [
+            "41/2024/QH15#68 Trợ cấp một lần khi nghỉ hưu",
+            "41/2024/QH15#100 Trợ cấp một lần khi nghỉ hưu",
+            "41/2024/QH15#71 Bảo lưu thời gian đóng bảo hiểm xã hội",
+            "41/2024/QH15#125 Nguyên tắc bảo hiểm hưu trí bổ sung",
+            "41/2024/QH15#64 Đối tượng và điều kiện hưởng lương hưu"
+          ]
+        },
+        {
+          "cau_hoi": "Công ty em đang làm nợ tiền bảo hiểm từ tháng 6 năm 2022 đến tháng 03 năm 2024. Nếu giờ em báo nghỉ và giảm lao động tại công ty, và xin việc tại công ty mới và tiếp tục tham gia bảo hiểm tiếp theo. Thì trong quá trình tham gia 12 tháng trở lên khi có thai em có được hưởng bảo hiểm thai sản trong qu",
+          "dieu_dung": [
+            "41/2024/QH15#50"
+          ],
+          "hang": 6,
+          "tim_thay": [
+            "41/2024/QH15#61 Hồ sơ đề nghị hưởng chế độ thai sản",
+            "41/2024/QH15#96 Hồ sơ đề nghị hưởng trợ cấp thai sản",
+            "41/2024/QH15#53 Thời gian nghỉ việc hưởng chế độ thai sản khi sinh con",
+            "41/2024/QH15#80 Hồ sơ đề nghị tiếp tục hưởng lương hưu, trợ cấp bảo hiểm xã hội hằng tháng trong trường hợp đã bị tạm dừng hoặc chấm dứt hưởng",
+            "41/2024/QH15#54 Chế độ thai sản của lao động nữ mang thai hộ"
+          ]
+        },
+        {
+          "cau_hoi": "E lm cty cũ được 1 tháng rồi nghỉ ngang cty cũ không trả sổ r làm cty mới được 4nam viet đơn nghỉ được 4 thang roi mà cty mới keu phai co chốt sổ cty cũ mới lấy được sổ bao hiểm và giấy quyết định thôi việc",
+          "dieu_dung": [
+            "45/2019/QH14#48"
+          ],
+          "hang": 9,
+          "tim_thay": [
+            "45/2019/QH14#46 Trợ cấp thôi việc",
+            "41/2024/QH15#115 Trợ cấp một lần đối với người đang hưởng lương hưu ra nước ngoài để định cư; chuyển nơi hưởng lương hưu; tạm dừng, chấm dứt, tiếp tục hưởng lương hưu",
+            "45/2019/QH14#40 Nghĩa vụ của người lao động khi đơn phương chấm dứt hợp đồng lao động trái pháp luật",
+            "45/2019/QH14#169 Tuổi nghỉ hưu",
+            "45/2019/QH14#41 Nghĩa vụ của người sử dụng lao động khi đơn phương chấm dứt hợp đồng lao động trái pháp luật"
+          ]
+        },
+        {
+          "cau_hoi": "Công ty tôi có 1 lao động trước đây làm việc có phụ cấp độc hại nên đóng BHXH ở mức cao, hiện nay làm việc ở Công ty tôi không có phụ cấp nên đóng BHXH ở mức thấp. Vậy tiền hưu trí lao động đó được hưởng khi đủ năm đóng BHXH và đủ tuổi về hưu tính như thế nào?",
+          "dieu_dung": [
+            "41/2024/QH15#66",
+            "41/2024/QH15#72"
+          ],
+          "hang": 8,
+          "tim_thay": [
+            "41/2024/QH15#64 Đối tượng và điều kiện hưởng lương hưu",
+            "41/2024/QH15#23 Chế độ đối với người lao động không đủ điều kiện hưởng lương hưu và chưa đủ tuổi hưởng trợ cấp hưu trí xã hội",
+            "41/2024/QH15#65 Đối tượng và điều kiện hưởng lương hưu khi suy giảm khả năng lao động",
+            "41/2024/QH15#68 Trợ cấp một lần khi nghỉ hưu",
+            "45/2019/QH14#169 Tuổi nghỉ hưu"
+          ]
+        }
+      ]
+    }
+  }
+}

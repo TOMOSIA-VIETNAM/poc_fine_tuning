@@ -23,7 +23,9 @@ PACKAGES = ["pandas", "pyarrow", "datasets", "huggingface-hub", "pyyaml", "rapid
 
 
 def hardware() -> dict:
+    """Thông tin máy: CPU, RAM, ổ đĩa trống, có GPU train local được không."""
     def sysctl(key):
+        """Đọc một khoá sysctl của macOS (rỗng nếu không có)."""
         return subprocess.run(["sysctl", "-n", key], capture_output=True, text=True).stdout.strip()
 
     mem = sysctl("hw.memsize")
@@ -38,6 +40,7 @@ def hardware() -> dict:
 
 
 def check_dataset(repo: str, pattern: str) -> dict:
+    """Kiểm tra truy cập dataset trên HF và dung lượng các file khớp `pattern`."""
     try:
         info = HfApi().dataset_info(repo, files_metadata=True)
     except Exception as e:  # lỗi mạng/HF không nên chặn cả bước kiểm tra
@@ -49,6 +52,7 @@ def check_dataset(repo: str, pattern: str) -> dict:
 
 
 def check_model(repo: str) -> dict:
+    """Kiểm tra model gốc trên HF: có gated không, license gì."""
     try:
         info = HfApi().model_info(repo)
     except Exception as e:
@@ -58,6 +62,7 @@ def check_model(repo: str) -> dict:
 
 
 def main() -> None:
+    """Chạy mọi kiểm tra, ghi reports/data/step-00.json và in tóm tắt."""
     cfg = load_config()
     metrics = {
         "checked_at": datetime.now().isoformat(timespec="seconds"),
@@ -65,7 +70,7 @@ def main() -> None:
         "packages": {p: md.version(p) for p in PACKAGES},
         "hardware": hardware(),
         "dataset": {cfg["hdpl"]["repo_id"]: check_dataset(cfg["hdpl"]["repo_id"], cfg["hdpl"]["files_pattern"])},
-        "base_model": {cfg["models"]["base"]: check_model(cfg["models"]["base"])},
+        "base_model": {cfg["answer"]["train"]["model"]: check_model(cfg["answer"]["train"]["model"])},
     }
     p = write_step_metrics(0, metrics)
 

@@ -1,0 +1,93 @@
+{
+  "funnel": {
+    "tải về": 1471,
+    "có câu trả lời": 1471,
+    "đúng khoảng thời gian": 1471
+  },
+  "excluded_test_ids": 590,
+  "answer_types": {
+    "tra_ho_so": 724,
+    "chinh_sach": 663,
+    "chuyen_noi_khac": 84
+  },
+  "by_category": {
+    "BHXH một lần": {
+      "chinh_sach": 65,
+      "chuyen_noi_khac": 16,
+      "tra_ho_so": 69
+    },
+    "BHXH tự nguyện": {
+      "chinh_sach": 69,
+      "chuyen_noi_khac": 5,
+      "tra_ho_so": 76
+    },
+    "Bảo hiểm thất nghiệp": {
+      "chinh_sach": 57,
+      "chuyen_noi_khac": 19,
+      "tra_ho_so": 74
+    },
+    "Bảo hiểm y tế": {
+      "chinh_sach": 84,
+      "chuyen_noi_khac": 4,
+      "tra_ho_so": 62
+    },
+    "Câu hỏi khác": {
+      "chinh_sach": 44,
+      "chuyen_noi_khac": 14,
+      "tra_ho_so": 92
+    },
+    "Hưu trí, tử tuất": {
+      "chinh_sach": 91,
+      "chuyen_noi_khac": 8,
+      "tra_ho_so": 51
+    },
+    "Sổ BHXH - Thẻ BHYT": {
+      "chinh_sach": 41,
+      "chuyen_noi_khac": 2,
+      "tra_ho_so": 107
+    },
+    "Tai nạn lao động, bệnh nghề nghiệp": {
+      "chinh_sach": 84,
+      "chuyen_noi_khac": 11,
+      "tra_ho_so": 26
+    },
+    "Thu - nộp BHXH, BHYT, BHTN": {
+      "chinh_sach": 70,
+      "chuyen_noi_khac": 4,
+      "tra_ho_so": 76
+    },
+    "Ốm đau, thai sản": {
+      "chinh_sach": 58,
+      "chuyen_noi_khac": 1,
+      "tra_ho_so": 91
+    }
+  },
+  "asked_year": {
+    "2019": 14,
+    "2020": 83,
+    "2021": 552,
+    "2022": 168,
+    "2023": 196,
+    "2024": 396,
+    "2025": 62
+  },
+  "pii_replacements": {
+    "TÊN": 622,
+    "CCCD": 150,
+    "MÃ_BHXH": 944,
+    "SỐ_HỒ_SƠ": 65,
+    "NGÀY_SINH": 165,
+    "CMND": 78,
+    "STK": 34,
+    "MÃ_KHÁC": 46,
+    "MÃ_THẺ_BHYT": 104,
+    "SĐT": 63,
+    "SỐ_QUYẾT_ĐỊNH": 17,
+    "EMAIL": 18,
+    "SỐ_NHÀ": 2,
+    "TÊN (theo họ)": 155
+  },
+  "question_words_median": 70.0,
+  "fetched": 0,
+  "errors": 0
+}

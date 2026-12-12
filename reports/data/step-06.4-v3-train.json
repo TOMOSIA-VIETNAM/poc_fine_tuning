@@ -1,0 +1,61 @@
+{
+  "n": 1406,
+  "kinds": {
+    "doi_chung": {
+      "mau": 240,
+      "cau_hoi": 120,
+      "tu_cau_hoi": 25.5,
+      "tu_tra_loi": 93.0
+    },
+    "ho_so": {
+      "mau": 160,
+      "cau_hoi": 160,
+      "tu_cau_hoi": 54.5,
+      "tu_tra_loi": 89.0
+    },
+    "luat_khac": {
+      "mau": 109,
+      "cau_hoi": 109,
+      "tu_cau_hoi": 63.0,
+      "tu_tra_loi": 78.0
+    },
+    "pham_vi": {
+      "mau": 56,
+      "cau_hoi": 56,
+      "tu_cau_hoi": 24.0,
+      "tu_tra_loi": 52.0
+    },
+    "that": {
+      "mau": 301,
+      "cau_hoi": 152,
+      "tu_cau_hoi": 65.0,
+      "tu_tra_loi": 129.0
+    },
+    "thieu_dieu": {
+      "mau": 27,
+      "cau_hoi": 27,
+      "tu_cau_hoi": 44.0,
+      "tu_tra_loi": 74.0
+    },
+    "tieu_de": {
+      "mau": 513,
+      "cau_hoi": 418,
+      "tu_cau_hoi": 25.0,
+      "tu_tra_loi": 116.0
+    }
+  },
+  "cau_hoi": 1015,
+  "tra_loi_duoc": 0.5789,
+  "dropped": {
+    "câu tiêu đề: dẫn văn bản khác, cụt ý hoặc quá nhiều điều": 75,
+    "câu tiêu đề, câu từ chối gần trùng câu đo": 3,
+    "quá dài": 13
+  },
+  "so_dieu_luat": 240,
+  "tokens": {
+    "trung_vi": 3333.5,
+    "p90": 4703.0,
+    "max": 5977.0
+  },
+  "tong_token": 4748762
+}

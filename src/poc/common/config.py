@@ -9,11 +9,14 @@ ROOT = Path(__file__).resolve().parents[3]
 
 @lru_cache
 def load_config() -> dict:
+    """Đọc configs/poc.yaml (cache — chỉ đọc một lần mỗi tiến trình)."""
     with open(ROOT / "configs" / "poc.yaml", encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
 def path(key: str) -> Path:
-    p = ROOT / load_config()["paths"][key]
+    """Đường dẫn tuyệt đối của `paths.<key>` trong config.
+    Lưu ý: tự tạo thư mục nếu chưa có."""
+    p =ROOT / load_config()["paths"][key]
     p.mkdir(parents=True, exist_ok=True)
     return p

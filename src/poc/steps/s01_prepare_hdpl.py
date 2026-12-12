@@ -21,7 +21,9 @@ from huggingface_hub import snapshot_download
 from rapidfuzz import fuzz, process
 
 from poc.common.config import load_config, path
+from poc.common.charts import GRID, INK, style, vn
 from poc.common.io import write_json, write_step_metrics
+from poc.common.text import LEGAL_REF, join_broken_lines
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
@@ -35,7 +37,6 @@ JUNK_LINE = re.compile(
 QUESTION_TAIL = re.compile(r"\s*[-–]?\s*Câu hỏi (?:của|từ)\b.*$", re.I | re.S)
 QUESTION_PREFIX = re.compile(r"^\((?:PLO|TBTCO|VnExpress)\)\s*[-–]?\s*", re.I)
 FIRST_PERSON = re.compile(r"^(tôi|em|chào|xin chào|cho (tôi|em|mình) hỏi|mình|công ty (tôi|em|mình)|chúng tôi|kính gửi|vợ chồng tôi)\b", re.I)
-LEGAL_REF = re.compile(r"\bĐiều\s+\d+|\b(?:Bộ luật|Luật)\s+[A-ZĐ]|\b(?:Nghị định|Thông tư|Nghị quyết|Quyết định)\s+(?:số\s+)?\d+")
 DOC_PATTERNS = [
     re.compile(r"\b((?:Bộ luật|Luật)\s+[A-ZĐ][^\d\n,;:.()\"“”]{2,60}?)\s+(?:năm\s+)?((?:19|20)\d{2})\b"),
     re.compile(r"\b((?:Nghị định|Thông tư|Nghị quyết|Quyết định)\s+(?:số\s+)?\d+/\d{4}/[A-ZĐ0-9\-]+)"),
@@ -45,14 +46,15 @@ LAW_VERSIONS = {"Bộ luật Lao động 2012": "cũ", "Bộ luật Lao động 
                 "Luật Bảo hiểm xã hội 2014": "cũ", "Luật Bảo hiểm xã hội 2024": "mới"}
 
 SERIES = ["#257de0", "#f47230", "#00b894", "#9c9c9c"]  # palette dataviz đã validate; xám = không dùng
-INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 
 
 def words(s: str) -> int:
+    """Đếm số từ (tách theo khoảng trắng)."""
     return len(s.split())
 
 
 def load_articles(cfg: dict, limit: int | None) -> pd.DataFrame:
+    """Tải hdpl (nếu chưa có), đọc các bài thuộc lĩnh vực cấu hình, sắp theo ngày đăng."""
     raw = path("raw") / "hdpl"
     if not glob.glob(str(raw / "documents-*.parquet")):
         snapshot_download(cfg["repo_id"], repo_type="dataset", allow_patterns=[cfg["files_pattern"]], local_dir=raw)
@@ -65,30 +67,21 @@ def load_articles(cfg: dict, limit: int | None) -> pd.DataFrame:
 
 
 def clean_question(q: str) -> str:
+    """Bỏ tiền tố nguồn báo ("(PLO) -"), đuôi "Câu hỏi của…" và khoảng trắng thừa."""
     q = QUESTION_PREFIX.sub("", q.strip())
     # Bỏ đuôi "Câu hỏi của chị X (Tỉnh)": vừa là thông tin cá nhân vừa là nhiễu cho model.
     return re.sub(r"\s+", " ", QUESTION_TAIL.sub("", q)).strip()
 
 
-LIST_START = re.compile(r"^(\d+[.)]|[a-zđ]\)|[-+*•]|\[\d+\]|Điều \d+\.)")
-SENT_END = re.compile(r"[.:;!?\"”)\]]$")
-
-
 def clean_lines(lines: list[str]) -> list[str]:
-    kept = [l for l in (x.strip() for x in lines) if l and not JUNK_LINE.search(l)]
-    # HTML → text làm gãy câu ở mỗi đường link ("Căn cứ Điều 25 / Luật BHXH 2014 / quy định…") → nối lại,
-    # trừ khi dòng sau là mục liệt kê hoặc dòng trước là tiêu đề "Điều X. …".
-    out = []
-    for l in kept:
-        if out and not SENT_END.search(out[-1]) and not LIST_START.match(l) and not LIST_START.match(out[-1]):
-            out[-1] = f"{out[-1]} {l}"
-        else:
-            out.append(l)
-    return out
+    """Bỏ dòng rác SEO/CMS rồi nối các dòng bị gãy câu."""
+    return join_broken_lines([l for l in (x.strip() for x in lines) if not JUNK_LINE.search(l)])
 
 
 def split_units(row) -> list[dict]:
-    """Một bài → các cặp hỏi–đáp. Bài SEO gộp nhiều câu hỏi, mỗi câu mở đầu bằng một dòng tiêu đề kết thúc bằng '?'."""
+    """Tách một bài thành các cặp hỏi–đáp (mỗi cặp giữ danh sách dòng trả lời đã làm sạch).
+    Lưu ý: bài từ năm `multi_section_from_year` là bài SEO gộp nhiều câu hỏi, mỗi câu mở đầu bằng dòng
+    tiêu đề kết thúc '?'; bài cũ hơn = một cặp."""
     base = {"article_id": row.id, "url": row.url, "area": row.area,
             "published_date": row.published_date, "year": row.year}
     lines = row.answer.split("\n")
@@ -116,6 +109,7 @@ def split_units(row) -> list[dict]:
 
 
 def cited_docs(text: str) -> set[str]:
+    """Tên các văn bản luật được nhắc tới ("Bộ luật Lao động 2019", "Nghị định 145/2020/NĐ-CP")."""
     flat = re.sub(r"\s+", " ", text)  # TVPL hay xuống dòng giữa "Điều 6" và tên luật
     docs = set()
     for m in DOC_PATTERNS[0].finditer(flat):
@@ -126,10 +120,9 @@ def cited_docs(text: str) -> set[str]:
 
 
 def near_dup_drop(questions: list[str], answers: list[str], threshold: int, chunk: int = 1500) -> dict[int, int]:
-    """Giữ bản đầu tiên (đã sắp mới nhất trước), bỏ các câu sau trùng. Trả về {chỉ số bị bỏ: chỉ số được giữ}.
-    Trùng = câu hỏi giống ≥ threshold VÀ câu trả lời giống ≥ 80: chỉ so câu hỏi sẽ loại oan cặp khác nghĩa
-    ("thẻ BHYT được đổi" vs "được cấp lại", "chậm đóng" vs "trốn đóng").
-    Dùng `ratio` thay vì `token_set_ratio`: token_set cho 100 điểm khi câu ngắn là tập con của câu dài → loại oan."""
+    """Tìm cặp gần trùng → {chỉ số bị bỏ: chỉ số được giữ}; giữ bản đứng trước (đã sắp mới nhất trước).
+    Lưu ý: trùng = câu hỏi giống ≥ threshold VÀ câu trả lời giống ≥ 80 — chỉ so câu hỏi sẽ loại oan cặp khác nghĩa
+    ("thẻ BHYT được đổi" vs "được cấp lại"). Dùng `ratio`, không dùng `token_set_ratio` (câu ngắn là tập con câu dài → 100 điểm)."""
     heads = [a[:600] for a in answers]
     pairs = collections.defaultdict(list)
     for start in range(0, len(questions), chunk):
@@ -147,6 +140,8 @@ def near_dup_drop(questions: list[str], answers: list[str], threshold: int, chun
 
 
 def main(limit: int | None) -> None:
+    """Chạy bước 1: đọc → tách cặp → lọc → loại trùng → chia train/val/test → ghi file, số liệu, biểu đồ.
+    Lưu ý: với --limit chỉ ghi data/interim/hdpl_units_limitN.parquet và in kết quả, không đụng processed/ và báo cáo."""
     rng_seed = load_config()["seed"]
     df = load_articles(CFG, limit)
     funnel = [("Bài thuộc 2 lĩnh vực", len(df))]
@@ -161,6 +156,7 @@ def main(limit: int | None) -> None:
 
     samples = {}
     def drop(mask, label, sample_key=None):
+        """Bỏ các dòng khớp `mask`, ghi số dòng còn lại sau bước này; có `sample_key` thì lưu ≤ 20 mẫu bị bỏ cho báo cáo."""
         nonlocal units
         if sample_key:
             samples[sample_key] = units[mask].sample(min(20, int(mask.sum())), random_state=rng_seed)[
@@ -236,6 +232,7 @@ def main(limit: int | None) -> None:
 
 
 def build_metrics(units: pd.DataFrame, funnel, article_words: pd.Series, cross_dropped: dict) -> dict:
+    """Số liệu cho báo cáo: số dòng qua từng bước lọc, phân bố tập × lĩnh vực × năm, độ dài, văn bản & điều luật được trích."""
     used = units[units["split"] != "unused"]
     doc_counts = collections.Counter(d for ds_ in used["docs"] for d in ds_)
     versions = collections.defaultdict(collections.Counter)
@@ -266,24 +263,8 @@ def build_metrics(units: pd.DataFrame, funnel, article_words: pd.Series, cross_d
     }
 
 
-def vn(n: float) -> str:
-    return f"{n:,.0f}".replace(",", ".")
-
-
-def style(ax, title, xlabel=None, ylabel=None):
-    ax.set_title(title, loc="left", fontsize=12, color=INK, pad=12)
-    if xlabel:
-        ax.set_xlabel(xlabel, color=INK2, fontsize=9)
-    if ylabel:
-        ax.set_ylabel(ylabel, color=INK2, fontsize=9)
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-    for s in ("left", "bottom"):
-        ax.spines[s].set_color(GRID)
-    ax.tick_params(colors=INK2, labelsize=9)
-
-
 def plot_all(m: dict) -> None:
+    """Vẽ 5 biểu đồ step-01-*.png: các bước lọc, năm × tập, độ dài trả lời, văn bản trích nhiều, phiên bản luật."""
     fig_dir = path("figures")
     thousands = matplotlib.ticker.FuncFormatter(lambda v, _: vn(v))
 
@@ -297,7 +278,7 @@ def plot_all(m: dict) -> None:
     ax.xaxis.set_major_formatter(thousands)
     ax.xaxis.grid(True, color=GRID); ax.set_axisbelow(True)
     ax.set_xlim(0, max(vals) * 1.12)
-    style(ax, "Phễu làm sạch: số cặp hỏi–đáp còn lại sau mỗi bước", xlabel="Số cặp hỏi–đáp")
+    style(ax, "Số cặp hỏi–đáp còn lại sau từng bước lọc", xlabel="Số cặp hỏi–đáp")
     fig.tight_layout(); fig.savefig(fig_dir / "step-01-funnel.png", dpi=150); plt.close(fig)
 
     ys = m["year_split"]

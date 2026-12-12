@@ -7,6 +7,8 @@ description: Mẫu và tiêu chuẩn viết báo cáo phân tích, đánh giá c
 
 File: `reports/step-XX-<tên>.md` (XX hai chữ số). Viết cho người đọc là team kỹ thuật + quản lý, tiếng Việt, câu ngắn. Mỗi con số trong báo cáo phải lấy từ `reports/data/step-XX.json` hoặc output thật — không ước đoán.
 
+Bước chạy nhiều vòng (bước 3, 5, 6): **mỗi vòng một báo cáo riêng** `step-XX-vN-<tên>.md`, không gộp hai vòng vào một file. Đầu file có link sang vòng trước/sau; báo cáo vòng sau được có bảng so với vòng trước.
+
 ## Cấu trúc
 ```markdown
 # Bước XX — <Tên bước>
@@ -38,7 +40,7 @@ Nạp skill `dataviz` trước khi vẽ biểu đồ. Ảnh lưu `reports/figure
 | Muốn cho thấy | Dùng |
 |---|---|
 | Luồng xử lý, kiến trúc, quy trình | Mermaid `flowchart LR` |
-| Dữ liệu bị lọc qua từng bước | Biểu đồ phễu (bar ngang theo thứ tự bước, ghi số còn lại + % bị loại) |
+| Dữ liệu bị lọc qua từng bước | Bar ngang theo thứ tự bước lọc, ghi số còn lại + % bị loại |
 | Phân bố độ dài, theo năm | Histogram / bar theo năm |
 | Cơ cấu theo nhóm (lĩnh vực, loại câu trả lời) | Bar (không dùng pie) |
 | So sánh nhiều hệ thống trên nhiều tiêu chí | Grouped bar có khoảng tin cậy |
@@ -61,11 +63,19 @@ Mermaid phải xem được trong VS Code (extension "Markdown Preview Mermaid S
 - So với kỳ vọng / ngưỡng đặt ra trong config, không chỉ liệt kê số.
 - Luôn có ít nhất 2–3 ví dụ thật (đã ẩn danh) cho vấn đề quan trọng.
 - Nói rõ giới hạn: mẫu nhỏ, judge có thể lệch, số liệu ước tính.
+- Báo cáo phải đọc hiểu được khi không theo dõi cuộc trò chuyện: không gọi quyết định/câu hỏi bằng mã ("1B", "câu hỏi mở số 3"). Nêu lại câu hỏi (kèm ví dụ) → hướng đi đã chọn → vì sao. Ở PROGRESS, "Đã chốt" cũng viết nội dung quyết định thành chữ.
+
+## Xuất PDF (bắt buộc sau mỗi lần viết/sửa báo cáo)
+Báo cáo được chia sẻ dưới dạng PDF (`reports/pdf/step-*.pdf`) → mỗi lần tạo hoặc sửa bất kỳ `reports/step-*.md` nào (kể cả sửa nhỏ, đổi biểu đồ), xuất lại ngay trong cùng lượt:
+```bash
+uv run --with markdown-it-py python -m poc.export_reports
+```
+Script xuất lại toàn bộ báo cáo (cần Node cho Mermaid, Google Chrome để in PDF). Kiểm tra dòng `→ reports/pdf/...` cho file vừa sửa và không có cảnh báo `không tìm thấy ảnh`. Trong tin nhắn cuối, nói rõ PDF đã được cập nhật.
 
 ## Báo cáo tổng kết (Bước 8)
 `reports/step-08-tong-ket.md` — viết cho người không đọc các báo cáo bước:
 1. Bài toán & cách tiếp cận (1 sơ đồ toàn POC).
-2. Dữ liệu: nguồn, phễu lọc, chia tập (1 hình).
+2. Dữ liệu: nguồn, các bước lọc, chia tập (1 hình).
 3. Kết quả: bảng + grouped bar so sánh model gốc vs fine-tuned trên Test 1 và Test 2 (chỉ số tự động + chấm tay mù), tỉ lệ bịa.
 4. Ví dụ trước/sau (3–5 câu).
 5. Chi phí & thời gian (GPU train, inference).

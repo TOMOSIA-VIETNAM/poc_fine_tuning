@@ -1,0 +1,56 @@
+# Câu đo vòng 3 (Bước 6.4): câu hỏi Có/Không, Claude viết (2026-12-05) theo điều luật trong kho, không phải chuyên gia luật. Không dùng để train.
+# Phần A: cặp đối chứng trên các điều luật KHÔNG có trong cặp câu train → đo model có biết so điều kiện ở điều mới không. Ngưỡng đạt tính trên phần này.
+# Phần B: điều luật đã có cặp train nhưng tình huống khác, gồm các câu người dùng đã hỏi trên trang demo → chỉ để tham khảo, vì đã được dạy trực tiếp.
+# Mỗi dòng: mã cặp|phần|điều luật đúng (b = Bộ luật Lao động 2019)|đáp án Có/Không|câu hỏi|lý do ngắn
+da01|A|b17|Không|Khi nhận việc, công ty yêu cầu tôi nộp bằng đại học bản gốc để công ty giữ. Công ty làm vậy có đúng không?|Cấm giữ bản chính văn bằng
+da01|A|b17|Có|Khi nhận việc, công ty yêu cầu tôi nộp bản sao có chứng thực bằng đại học để lưu hồ sơ. Công ty có được yêu cầu như vậy không?|Chỉ cấm giữ bản chính
+da02|A|b127,b124|Không|Tôi đi làm muộn 2 lần, công ty phạt trừ 500 nghìn đồng vào lương thay cho việc xử lý kỷ luật. Công ty làm vậy có đúng không?|Cấm phạt tiền, cắt lương thay kỷ luật
+da02|A|b127,b124|Có|Tôi đi làm muộn nhiều lần, hành vi này có trong nội quy, công ty xử lý kỷ luật khiển trách tôi. Công ty có được làm vậy không?|Khiển trách là hình thức kỷ luật hợp pháp
+da03|A|b102|Có|Tôi làm hỏng máy của công ty, công ty khấu trừ 20% tiền lương thực trả hằng tháng của tôi để bồi thường. Mức khấu trừ này có đúng luật không?|Không quá 30%
+da03|A|b102|Không|Tôi làm hỏng máy của công ty, công ty khấu trừ 40% tiền lương thực trả hằng tháng của tôi để bồi thường. Mức khấu trừ này có đúng luật không?|Vượt 30%
+da04|A|b101|Có|Khi nghỉ phép năm, tôi có được tạm ứng một khoản tiền ít nhất bằng tiền lương của những ngày nghỉ không?|Được tạm ứng khi nghỉ hằng năm
+da04|A|b101|Không|Tôi nhập ngũ theo Luật Nghĩa vụ quân sự. Tôi có được công ty tạm ứng tiền lương không?|Nhập ngũ thì không được tạm ứng
+da05|A|b123|Có|Nhân viên vi phạm nội quy cách đây 4 tháng, vi phạm không liên quan đến tài chính, tài sản hay bí mật kinh doanh. Công ty còn được xử lý kỷ luật không?|Thời hiệu 6 tháng
+da05|A|b123|Không|Nhân viên vi phạm nội quy cách đây 9 tháng, vi phạm không liên quan đến tài chính, tài sản hay bí mật kinh doanh. Công ty còn được xử lý kỷ luật không?|Quá thời hiệu 6 tháng
+da06|A|b125|Có|Nhân viên tự ý nghỉ 6 ngày cộng dồn trong 30 ngày mà không có lý do chính đáng. Công ty có được áp dụng hình thức sa thải không?|5 ngày cộng dồn trong 30 ngày
+da06|A|b125|Không|Nhân viên nghỉ 6 ngày trong 30 ngày vì bản thân bị ốm, có giấy xác nhận của bệnh viện. Công ty có được sa thải vì tự ý bỏ việc không?|Ốm có xác nhận là lý do chính đáng
+da07|A|b40|Không|Tôi nghỉ việc trái pháp luật, không báo trước. Tôi có được nhận trợ cấp thôi việc không?|Không được trợ cấp thôi việc
+da07|A|b40|Có|Tôi nghỉ việc trái pháp luật, không báo trước. Tôi có phải bồi thường cho công ty nửa tháng tiền lương không?|Phải bồi thường nửa tháng lương
+da08|A|b48|Có|Tôi nghỉ việc đúng luật, công ty thanh toán đủ các khoản sau 10 ngày làm việc. Công ty có trả đúng hạn không?|Trong 14 ngày làm việc
+da08|A|b48|Không|Tôi nghỉ việc đúng luật, công ty vẫn hoạt động bình thường nhưng hẹn 45 ngày sau mới thanh toán các khoản. Công ty có trả đúng hạn không?|Quá 14 ngày, trường hợp đặc biệt cũng không quá 30 ngày
+da09|A|b111|Có|Mỗi tuần người lao động có được nghỉ ít nhất 24 giờ liên tục không?|Nghỉ hằng tuần ít nhất 24 giờ
+da09|A|b111|Không|Ngày nghỉ hằng tuần của tôi trùng với ngày lễ. Có phải tôi mất luôn ngày nghỉ hằng tuần, không được nghỉ bù không?|Được nghỉ bù vào ngày làm việc kế tiếp
+da10|A|b109|Có|Tôi làm ca ngày 8 tiếng liên tục, công ty cho nghỉ giữa giờ 30 phút liên tục. Như vậy có đủ theo luật không?|Ban ngày ít nhất 30 phút
+da10|A|b109|Không|Tôi làm ca đêm 8 tiếng liên tục, công ty chỉ cho nghỉ giữa giờ 30 phút. Như vậy có đủ theo luật không?|Ban đêm ít nhất 45 phút
+da11|A|b106|Có|Tôi làm việc từ 23 giờ. Thời gian này có được tính là giờ làm việc ban đêm không?|Ban đêm từ 22 giờ đến 6 giờ
+da11|A|b106|Không|Tôi làm việc lúc 21 giờ. Thời gian này có được tính là giờ làm việc ban đêm không?|Trước 22 giờ
+da12|A|b30|Có|Tôi đi thực hiện nghĩa vụ quân sự. Hợp đồng lao động của tôi có được tạm hoãn không?|Nghĩa vụ quân sự là trường hợp tạm hoãn
+da12|A|b30|Không|Hợp đồng của tôi đang tạm hoãn để đi nghĩa vụ quân sự, hai bên không có thỏa thuận gì thêm. Công ty có phải trả lương cho tôi trong thời gian này không?|Tạm hoãn thì không hưởng lương
+da13|A|44|Có|Con tôi 2 tuổi bị ốm, năm nay tôi nghỉ chăm con 18 ngày làm việc. Tôi có được hưởng chế độ cho cả 18 ngày không?|Con dưới 3 tuổi tối đa 20 ngày
+da13|A|44|Không|Con tôi 5 tuổi bị ốm, năm nay tôi nghỉ chăm con 18 ngày làm việc. Tôi có được hưởng chế độ cho cả 18 ngày không?|Con từ 3 đến dưới 7 tuổi tối đa 15 ngày
+da14|A|51|Có|Tôi mang thai, đi khám thai 4 lần, mỗi lần nghỉ 2 ngày. Tôi có được hưởng chế độ thai sản cho các ngày nghỉ này không?|Tối đa 5 lần, mỗi lần không quá 2 ngày
+da14|A|51|Không|Tôi mang thai, mỗi lần đi khám thai tôi nghỉ 3 ngày. Tôi có được hưởng chế độ thai sản cho cả 3 ngày mỗi lần không?|Mỗi lần không quá 2 ngày
+da15|A|56|Có|Tôi nhận nuôi một bé 4 tháng tuổi. Tôi có được nghỉ việc hưởng chế độ thai sản không?|Con nuôi dưới 6 tháng tuổi
+da15|A|56|Không|Tôi nhận nuôi một bé 8 tháng tuổi. Tôi có được nghỉ việc hưởng chế độ thai sản không?|Con nuôi từ 6 tháng tuổi trở lên
+da16|A|57|Có|Tôi đặt vòng tránh thai, bác sĩ chỉ định nghỉ 5 ngày. Tôi có được hưởng chế độ cho 5 ngày này không?|Đặt vòng tối đa 7 ngày
+da16|A|57|Không|Tôi đặt vòng tránh thai và nghỉ 10 ngày. Tôi có được hưởng chế độ cho cả 10 ngày không?|Đặt vòng tối đa 7 ngày
+da17|A|60|Có|Tôi sinh mổ, hết thời gian nghỉ thai sản vẫn chưa phục hồi sức khỏe. Tôi có thể được nghỉ dưỡng sức 7 ngày không?|Sinh mổ tối đa 7 ngày
+da17|A|60|Không|Tôi sinh thường một con, hết thời gian nghỉ thai sản vẫn chưa phục hồi sức khỏe. Tôi có được nghỉ dưỡng sức 7 ngày không?|Trường hợp khác tối đa 5 ngày
+da18|A|68|Có|Tôi là nam, đóng BHXH 37 năm. Khi nghỉ hưu, ngoài lương hưu tôi có được nhận thêm trợ cấp một lần không?|Nam đóng trên 35 năm
+da18|A|68|Không|Tôi là nam, đóng BHXH 33 năm. Khi nghỉ hưu, ngoài lương hưu tôi có được nhận thêm trợ cấp một lần không?|Chưa vượt 35 năm
+da19|A|109|Có|Mẹ tôi đóng BHXH tự nguyện được 6 năm thì mất. Gia đình có được nhận trợ cấp mai táng không?|Từ đủ 60 tháng
+da19|A|109|Không|Mẹ tôi đóng BHXH tự nguyện được 3 năm thì mất, chưa hưởng lương hưu. Gia đình có được nhận trợ cấp mai táng không?|Chưa đủ 60 tháng
+da20|A|21|Có|Ông tôi 77 tuổi, không hưởng lương hưu hay trợ cấp BHXH hằng tháng. Ông có được hưởng trợ cấp hưu trí xã hội không?|Từ đủ 75 tuổi
+da20|A|21|Không|Ông tôi 72 tuổi, không hưởng lương hưu và gia đình không thuộc hộ nghèo, cận nghèo. Ông có được hưởng trợ cấp hưu trí xã hội không?|Dưới 75 tuổi phải thuộc hộ nghèo, cận nghèo
+da21|A|37|Có|Công ty gặp khó khăn phải tạm dừng sản xuất, xin tạm dừng đóng vào quỹ hưu trí và tử tuất 10 tháng. Như vậy có được không?|Tối đa 12 tháng
+da21|A|37|Không|Công ty gặp khó khăn phải tạm dừng sản xuất, muốn tạm dừng đóng vào quỹ hưu trí và tử tuất 18 tháng. Như vậy có được không?|Vượt 12 tháng
+da22|A|99|Có|Tôi là nữ, đóng BHXH tự nguyện 15 năm. Lương hưu của tôi có bằng 45% mức bình quân thu nhập làm căn cứ đóng không?|Nữ 15 năm được 45%
+da22|A|99|Không|Tôi là nam, đóng BHXH tự nguyện 15 năm. Lương hưu của tôi có bằng 45% mức bình quân thu nhập làm căn cứ đóng không?|Nam 15 năm được 40%
+db01|B|70|Không|Một nhân sự bắt đầu tham gia BHXH từ tháng 08/2025. Sau 2 năm làm việc, người này xin nghỉ việc và muốn đợi sau 12 tháng để rút BHXH một lần thì có được giải quyết không?|Bắt đầu đóng sau 01/7/2025
+db01|B|70|Có|Người lao động đã có 5 năm đóng BHXH tính đến năm 2024. Tháng 08/2025 người này nghỉ việc ở công ty cũ và ở nhà làm tự do. Sau 12 tháng không đi làm, người này có được rút BHXH một lần không?|Đóng trước 01/7/2025, chưa đủ 20 năm
+db02|B|70|Không|Người lao động đã đóng BHXH được 21 năm, nghỉ việc sau 12 tháng thì có được rút BHXH một lần không?|Đã đủ 20 năm
+db02|B|70|Không|Người lao động đóng BHXH 5 năm trước năm 2024, mới nghỉ việc được 3 tháng thì có được rút BHXH một lần không?|Chưa đủ 12 tháng
+db03|B|b25|Không|Công ty có được yêu cầu người lao động thử việc 2 lần đối với một công việc không?|Chỉ thử việc một lần
+db03|B|b24|Không|Có được áp dụng thử việc với người lao động ký hợp đồng lao động có thời hạn dưới 01 tháng không?|Không áp dụng thử việc
+db04|B|b26|Không|Công ty trả lương thử việc bằng 70% mức lương của công việc đó có đúng không?|Ít nhất 85%
+db04|B|b26|Có|Công ty trả lương thử việc bằng 90% mức lương của công việc đó có đúng luật không?|Từ 85% trở lên

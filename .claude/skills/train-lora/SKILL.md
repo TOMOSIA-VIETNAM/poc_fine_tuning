@@ -5,7 +5,7 @@ description: Bước 5 của POC — fine-tune Qwen3-4B-Instruct-2507 bằng LoR
 
 # Bước 5 — Fine-tune LoRA (+ 5b DPO tùy chọn)
 
-Máy local không có GPU → train trong `notebooks/05_train_lora.ipynb` trên Colab hoặc Kaggle (T4 16 GB). Notebook mỏng: cài thư viện, mount/tải data, gọi hàm train trong `src/poc/train/` (đồng bộ code bằng git clone hoặc upload zip), lưu kết quả.
+Máy local không có GPU → train trong `notebooks/05_train.ipynb` (chạy được cả Kaggle lẫn Colab, T4 16 GB). Notebook mỏng: cài unsloth, lấy `poc-bundle.zip` (Kaggle dataset / Drive), gọi `src/poc/steps/s05_train.py`, nén adapter + metrics.
 
 ## Trước khi train
 - Model gốc: `Qwen/Qwen3-4B-Instruct-2507` (đã xác minh bước 0, Apache-2.0, không gated). Bản 4-bit `unsloth/Qwen3-4B-Instruct-2507-unsloth-bnb-4bit` dùng cho QLoRA trên T4.
@@ -21,7 +21,7 @@ Máy local không có GPU → train trong `notebooks/05_train_lora.ipynb` trên 
 | lr | 2e-4, cosine, warmup 5% | |
 | epochs | 2 (tối đa 3) | Train lâu làm model học vẹt và bịa tự tin hơn |
 | batch hiệu dụng | 16 (gradient accumulation) | |
-| max_seq_length | 2048 | Theo thống kê bước 3 |
+| max_seq_length | 1024 | Đã chốt ở bước 3 (p95 = 677 token, mẫu dài nhất 988) |
 | Loss | chỉ trên phần assistant | Không học lại câu hỏi/system |
 - Đánh giá val mỗi ~50 step, lưu checkpoint tốt nhất theo val loss, dừng sớm khi val loss tăng 2 lần liên tiếp.
 - Log: train/val loss theo step, thời gian, VRAM đỉnh → `outputs/train/<run_id>/metrics.json`.

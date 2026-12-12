@@ -1,0 +1,163 @@
+{
+  "format": {
+    "nho_ngan": {
+      "n": 332,
+      "ok": 6,
+      "mo_dau": 291,
+      "luu_y": 192,
+      "cc2": 126,
+      "lap": 103,
+      "chep": 59,
+      "dai": 28
+    },
+    "nho_ft": {
+      "n": 332,
+      "ok": 312,
+      "mo_dau": 0,
+      "luu_y": 0,
+      "cc2": 0,
+      "lap": 1,
+      "chep": 15,
+      "dai": 5
+    },
+    "nho_ft_v3": {
+      "n": 332,
+      "ok": 313,
+      "mo_dau": 0,
+      "luu_y": 0,
+      "cc2": 0,
+      "lap": 0,
+      "chep": 11,
+      "dai": 9
+    }
+  },
+  "format_labels": {
+    "mo_dau": "Mở đầu bằng \"Căn cứ pháp lý\"",
+    "luu_y": "Thiếu dòng lưu ý hoặc để sai chỗ",
+    "cc2": "Ghi \"Căn cứ pháp lý\" 2 lần trở lên",
+    "lap": "Lặp nguyên một dòng",
+    "chep": "Chép lại câu hỏi",
+    "dai": "Quá 150 từ (không tính dòng lưu ý) hoặc bị cắt"
+  },
+  "max_words": 150,
+  "full_context_n": 85,
+  "outcomes_full": {
+    "nho_ft": {
+      "n": 85,
+      "trung": 47,
+      "tu_choi_nham": 31,
+      "sai_dieu": 7
+    },
+    "nho_ft_v3": {
+      "n": 85,
+      "trung": 61,
+      "tu_choi_nham": 16,
+      "sai_dieu": 8
+    },
+    "nho_ngan": {
+      "n": 85,
+      "sai_dieu": 34,
+      "trung": 30,
+      "tu_choi_nham": 21
+    }
+  },
+  "reading": {
+    "chinh_sach": {
+      "all": {
+        "nho_ft": {
+          "n": 20,
+          "tu_choi": 13,
+          "sai": 5,
+          "mot_phan": 2
+        },
+        "nho_ft_v3": {
+          "n": 20,
+          "tu_choi": 9,
+          "sai": 5,
+          "mot_phan": 4,
+          "dung": 2
+        },
+        "nho_ngan": {
+          "n": 20,
+          "tu_choi": 10,
+          "sai": 8,
+          "mot_phan": 2
+        }
+      },
+      "full": {
+        "nho_ft": {
+          "n": 6,
+          "sai": 3,
+          "tu_choi": 2,
+          "mot_phan": 1
+        },
+        "nho_ft_v3": {
+          "n": 6,
+          "mot_phan": 2,
+          "tu_choi": 2,
+          "dung": 1,
+          "sai": 1
+        },
+        "nho_ngan": {
+          "n": 6,
+          "sai": 4,
+          "tu_choi": 1,
+          "mot_phan": 1
+        }
+      }
+    },
+    "tieu_de": {
+      "all": {
+        "nho_ft": {
+          "n": 20,
+          "dung": 13,
+          "mot_phan": 3,
+          "sai": 2,
+          "tu_choi": 2
+        },
+        "nho_ft_v3": {
+          "n": 20,
+          "dung": 14,
+          "mot_phan": 4,
+          "tu_choi": 1,
+          "sai": 1
+        },
+        "nho_ngan": {
+          "n": 20,
+          "dung": 9,
+          "mot_phan": 6,
+          "sai": 3,
+          "tu_choi": 2
+        }
+      },
+      "full": {
+        "nho_ft": {
+          "n": 15,
+          "dung": 12,
+          "sai": 1,
+          "tu_choi": 1,
+          "mot_phan": 1
+        },
+        "nho_ft_v3": {
+          "n": 15,
+          "dung": 12,
+          "mot_phan": 2,
+          "sai": 1
+        },
+        "nho_ngan": {
+          "n": 15,
+          "dung": 8,
+          "mot_phan": 3,
+          "sai": 2,
+          "tu_choi": 2
+        }
+      }
+    }
+  },
+  "labels": {
+    "dung": "Đúng ý chính",
+    "mot_phan": "Đúng một phần",
+    "sai": "Sai",
+    "tu_choi": "Không trả lời"
+  }
+}

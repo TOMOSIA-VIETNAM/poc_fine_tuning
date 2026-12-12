@@ -16,7 +16,7 @@ Script: `src/poc/steps/s02_collect_bhxh.py` → `data/raw/bhxh/` (HTML/JSON thô
 ## Cách tải
 - ≤ 1 request/giây, User-Agent rõ ràng, retry có backoff, **lưu tiến độ** để chạy tiếp khi bị ngắt.
 - Chỉ dùng trang công khai, không thử API SharePoint ẩn.
-- Lọc thời gian 2019-01-01 → 2025-05-31, chỉ `Đã trả lời`. Lấy mẫu đều ~40–50 câu/lĩnh vực (lĩnh vực 4 lấy tất cả nếu ít) → ~450 câu thô, đủ dư sau khi lọc.
+- Lọc thời gian 2019-01-01 → 2025-05-31, chỉ `Đã trả lời`. Lấy mẫu đều 60 câu/lĩnh vực, ≤ 2 câu mỗi trang danh sách → 590 câu (đã chạy 2026-11-30). Server chậm (~4 giây/trang) → 3 luồng chung một khoá giãn cách, vẫn ≤ 1 request/giây. Trang đã tải là cache.
 
 ## Ẩn danh (trước khi ghi `data/interim` trở đi)
 Họ tên (dòng `Người gửi`, "Tôi tên là…", "Tôi là …"), email, số điện thoại, mã số BHXH (10 số), CCCD/CMND (9/12 số), mã thẻ BHYT (vd. `SV4313120529428`), số hồ sơ/quyết định. Thay bằng token `[TÊN]`, `[EMAIL]`, `[MÃ_BHXH]`… Đếm số lần thay theo loại → báo cáo. Câu trả lời cũng phải ẩn danh (BHXH hay nhắc lại tên + mã số).

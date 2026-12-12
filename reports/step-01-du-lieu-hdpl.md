@@ -4,7 +4,7 @@
 ## Tóm tắt
 - Từ **10.841 bài** thuộc 2 lĩnh vực (Lao động – Tiền lương 7.334, Bảo hiểm 3.507; trên tổng 109.543 bài của bộ dữ liệu) thu được **16.895 cặp hỏi–đáp sạch**.
 - Chia theo thời gian: **train 10.122** (≤ 2024) · **val 200** (2025) · **test 300** (2026), val/test cân bằng 2 lĩnh vực. 6.273 cặp năm 2025–2026 còn lại chưa dùng.
-- Phát hiện quan trọng nhất: mỗi bài là **bài SEO gộp 2–3 câu hỏi**, câu đầu thường là nội dung câu view. Tách theo tiêu đề con giúp bỏ phần câu view và rút câu trả lời từ trung vị **1.018 → 321 từ**.
+- Phát hiện quan trọng nhất: từ 2023 mỗi bài là **bài SEO gộp 2–3 câu hỏi**, mở đầu mỗi câu bằng một dòng tiêu đề con kết thúc "?". Khoảng 21% bài có câu đầu là nội dung câu view (lịch âm, mẫu đơn, tuyển dụng…) hoặc không trích luật, so với 6% ở các câu sau. Tách theo tiêu đề con biến mỗi câu thành một cặp riêng → các bộ lọc sau loại được đúng phần câu view mà giữ phần hỏi–đáp luật trong cùng bài, đồng thời rút câu trả lời từ trung vị **1.018 → 321 từ**.
 - Hai rủi ro cần chốt: **11% tập train (1.158 cặp) trích luật đã bị thay thế** (Luật BHXH 2014, BLLĐ 2012), và **toàn bộ val/test là câu hỏi dạng tiêu đề biên tập**, không phải câu người dân tự viết.
 
 ## Luồng xử lý
@@ -19,12 +19,69 @@ flowchart LR
     E -- "2026, bỏ câu giống train" --> TE["test 300"]
 ```
 
+## Dữ liệu trước và sau khi xử lý
+Phần này theo dõi một bài thật đi qua bước 1: bài id `138032585` (Bảo hiểm, đăng 27/8/2024, [link gốc](https://thuvienphapluat.vn/hoi-dap-phap-luat/thoi-gian-huong-che-do-om-dau-co-tinh-ngay-nghi-hang-tuan-khong-138032585.html)). Bài dài 859 từ. Sau bước 1, bài này còn đúng một cặp hỏi–đáp 197 từ.
+
+```mermaid
+flowchart LR
+    A["Bài 138032585<br/>859 từ, 3 tiêu đề con"] -- "tách theo<br/>tiêu đề con" --> U0["Cặp -0: Ốm đau có tính<br/>ngày nghỉ hằng tuần?"]
+    A --> U1["Cặp -1: Hồ sơ hưởng<br/>trợ cấp ốm đau?"]
+    A --> U2["Cặp -2: Nộp hồ sơ ốm đau<br/>chậm nhất khi nào?"]
+    U0 -- "trùng câu hỏi với<br/>bài 138035531 (10/2024)" --> X["Bị loại<br/>(giữ bản đăng sau)"]
+    U1 -- "gần trùng với<br/>bài 138096329 (7/2026)" --> X
+    U2 -- "nối dòng gãy, bỏ rác,<br/>gắn năm 2024" --> K["hdpl_train.parquet<br/>1 dòng"]
+```
+
+**Trước: một dòng trong `documents-*.parquet` của HF.** Bảng gốc có 18 cột. Script chỉ đọc 6 cột dưới đây; các cột `answer_html`, `citations`, `keywords`, `content_flags`… không dùng. Câu trả lời là văn bản thô, các dòng ngăn bằng `\n`, nhiều câu bị gãy giữa chừng khi chuyển từ HTML:
+
+```json
+{
+  "id": "138032585",
+  "url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/thoi-gian-huong-che-do-om-dau-...-138032585.html",
+  "area": "Bảo hiểm",
+  "published_date": "2024-08-27T16:25:00+07:00",
+  "question": "Thời gian hưởng chế độ ốm đau có tính ngày nghỉ hằng tuần không? Hồ sơ đề nghị hưởng trợ cấp ốm đau gồm những giấy tờ gì?",
+  "answer": "Thời gian hưởng chế độ ốm đau có tính ngày nghỉ hằng tuần không?\nCăn cứ theo khoản 1 Điều 43\nLuật Bảo hiểm xã hội 2024\nquy định về thời gian hưởng chế độ ốm đau như sau:\n… (trích Điều 43) …\nThời gian hưởng chế độ ốm đau có tính ngày nghỉ hằng tuần không? (Hình từ Internet)\nHồ sơ đề nghị hưởng trợ cấp ốm đau gồm những giấy tờ gì?\nCăn cứ theo Điều 47\n… (trích Điều 47) …\nNgười lao động phải nộp hồ sơ hưởng trợ cấp ốm đau chậm nhất là khi nào?\nCăn cứ theo khoản 1 Điều 48\nLuật Bảo hiểm xã hội 2024\nquy định như sau:\nĐiều 48. Giải quyết hưởng trợ cấp ốm đau\n1. Người lao động có trách nhiệm nộp hồ sơ … chậm nhất là 45 ngày kể từ ngày trở lại làm việc.\n2. …\n3. …\nNhư vậy, người lao động phải nộp hồ sơ hưởng trợ cấp ốm đau chậm nhất là 45 ngày kể từ ngày trở lại làm việc."
+}
+```
+
+**Sau: một dòng trong `data/processed/hdpl_train.parquet`.** Mỗi dòng bây giờ là một cặp hỏi–đáp, không còn là một bài:
+
+```json
+{
+  "unit_id": "138032585-2",
+  "article_id": "138032585",
+  "url": "https://thuvienphapluat.vn/hoi-dap-phap-luat/thoi-gian-huong-che-do-om-dau-...-138032585.html",
+  "area": "Bảo hiểm",
+  "published_date": "2024-08-27T16:25:00+07:00",
+  "year": 2024,
+  "question": "Người lao động phải nộp hồ sơ hưởng trợ cấp ốm đau chậm nhất là khi nào?",
+  "answer": "Căn cứ theo khoản 1 Điều 48 Luật Bảo hiểm xã hội 2024 quy định như sau:\nĐiều 48. Giải quyết hưởng trợ cấp ốm đau\n1. Người lao động có trách nhiệm nộp hồ sơ … chậm nhất là 45 ngày kể từ ngày trở lại làm việc.\n2. …\n3. …\nNhư vậy, người lao động phải nộp hồ sơ hưởng trợ cấp ốm đau chậm nhất là 45 ngày kể từ ngày trở lại làm việc.",
+  "answer_words": 197,
+  "question_style": "editorial",
+  "docs": ["Luật Bảo hiểm xã hội 2024"],
+  "split": "train"
+}
+```
+
+| Trường | Lấy từ đâu / làm gì |
+|---|---|
+| `unit_id` | `id` của bài + số thứ tự tiêu đề con (`-0`, `-1`, `-2`) |
+| `question` | Dòng tiêu đề con kết thúc bằng "?". Tiêu đề bài (`question` gốc) chỉ dùng cho bài trước 2023, vì bài cũ có một câu hỏi |
+| `answer` | Các dòng giữa tiêu đề con này và tiêu đề con kế tiếp; bỏ dòng rác ("(Hình từ Internet)", "Trên đây là…"); nối dòng gãy ("Căn cứ theo khoản 1 Điều 48⏎Luật Bảo hiểm xã hội 2024⏎quy định…" thành một dòng) |
+| `answer_words` | Số từ của `answer`, dùng cho bộ lọc 40–1.500 từ |
+| `question_style` | `reader` nếu câu hỏi do người đọc viết (mở đầu "Tôi…", "Cho em hỏi…" hoặc dài > 40 từ), còn lại `editorial` |
+| `docs` | Tên văn bản luật nhận ra bằng regex trong `answer`, dùng để đo luật cũ/mới |
+| `year`, `split` | Năm đăng bài → train (≤ 2024), val (2025), test (2026) hoặc chưa dùng |
+
+Ví dụ cho thấy hai việc chính của bước 1. Một bài bị tách thành nhiều cặp. Mỗi cặp sau đó bị lọc riêng: ở bài này, hai cặp đầu đã có bài khác đăng lại gần như nguyên văn, nên chỉ giữ bản mới hơn.
+
 ## Kết quả
 
-### Phễu làm sạch
+### Các bước lọc
 10.841 bài được tách thành 31.649 cặp hỏi–đáp (~2,9 cặp/bài với bài 2023–2026). Biểu đồ dưới đếm theo cặp hỏi–đáp từ bước tách bài trở đi.
 
-![Phễu làm sạch](figures/step-01-funnel.png)
+![Số cặp còn lại sau từng bước lọc](figures/step-01-funnel.png)
 
 | Bước | Còn lại | Bị loại | Ghi chú |
 |---|---:|---:|---|
@@ -76,7 +133,7 @@ Luật BHXH 2024 (thay Luật BHXH 2014, hiệu lực 01/7/2025) mới xuất hi
 
 **Đạt kỳ vọng**
 - Dữ liệu đủ lớn: train 10.122 cặp, gấp 3–4 lần nhu cầu của bước 3 (2.000–3.000 mẫu) → còn chỗ để lọc chặt hơn.
-- Tách theo tiêu đề con là quyết định đúng: bỏ được phần câu view ở đầu bài và đưa câu trả lời về độ dài phù hợp model nhỏ.
+- Tách theo tiêu đề con là quyết định đúng: phần câu view thành cặp riêng nên lọc bỏ được mà không mất cả bài, và câu trả lời về độ dài phù hợp model nhỏ.
 - Bỏ gần trùng theo cả câu hỏi lẫn câu trả lời tránh loại oan. Ngưỡng chỉ theo câu hỏi ban đầu đã gộp nhầm "thẻ BHYT được **đổi**" với "được **cấp lại**", "**chậm** đóng" với "**trốn** đóng". Các cặp còn bị coi là gần trùng hiện nay đều là cùng một câu hỏi viết khác (xem `near_dup` trong file mẫu).
 
 **Vấn đề phát hiện**

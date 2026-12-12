@@ -12,7 +12,7 @@ Script: `src/poc/steps/s01_prepare_hdpl.py` → `data/interim/hdpl_clean.parquet
 - Cột dùng: `id, url, question, answer, area, published_date, citations, num_citations, content_flag_summary, keywords`.
 - Lưu bản tải về ở `data/raw/hdpl/`, tải một lần.
 
-## Các bước lọc (log số dòng sau mỗi bước → biểu đồ phễu)
+## Các bước lọc (log số dòng sau mỗi bước → biểu đồ các bước lọc)
 1. Giữ `area` ∈ {`Lao động - Tiền lương`, `Bảo hiểm`} (cấu hình được).
 2. **Loại bài lạc đề:** nhãn lĩnh vực nhiễu (gặp cả "Ngày của Mẹ", "điểm chuẩn đại học", "ngày tốt xấu"). Kết hợp: `num_citations ≥ 1` + không chứa từ khoá lạc đề (danh sách trong config). In 20 mẫu bị loại để kiểm tra bằng mắt.
 3. **Làm sạch, không loại bỏ:** `content_flag_summary.kinds` đánh dấu ~89% bài có đuôi rác (`junk_hinh_internet`, `junk_seo_footer`, `ad_calendar_mention`, `junk_disclaimer`, `jagged_*`). Cắt phần rác thay vì bỏ cả bài; chỉ bỏ bài nếu sau khi cắt quá ngắn.
@@ -26,10 +26,10 @@ Script: `src/poc/steps/s01_prepare_hdpl.py` → `data/interim/hdpl_clean.parquet
 - Lưu ý phân bố năm lệch (nhiều bài 2016 và 2023–2026, gần như không có 2018–2022) → báo cáo phải nêu.
 
 ## Số liệu cần ghi vào `reports/data/step-01.json`
-Phễu lọc; số dòng theo lĩnh vực × tập; phân bố năm; độ dài câu hỏi/câu trả lời (từ) trước và sau làm sạch; tỉ lệ `reader` vs `editorial`; top 15 văn bản được trích (từ cột `citations`); số câu bị loại vì gần trùng.
+Số dòng còn lại sau từng bước lọc; số dòng theo lĩnh vực × tập; phân bố năm; độ dài câu hỏi/câu trả lời (từ) trước và sau làm sạch; tỉ lệ `reader` vs `editorial`; top 15 văn bản được trích (từ cột `citations`); số câu bị loại vì gần trùng.
 
 ## Biểu đồ gợi ý
-Phễu lọc · bar theo năm tô màu theo tập (train/val/test) · histogram độ dài câu trả lời trước/sau · bar top văn bản được trích · Mermaid luồng xử lý.
+Bar ngang số dòng còn lại theo từng bước lọc · bar theo năm tô màu theo tập (train/val/test) · histogram độ dài câu trả lời trước/sau · bar top văn bản được trích · Mermaid luồng xử lý.
 
 ## Bước 1.1 — cân bằng train (`s01_1_rebalance.py`, tham số `rebalance` trong config)
 Đã chốt: bỏ cặp trích luật đã bị thay thế ở mọi tập; gán chủ đề (từ khoá câu hỏi → văn bản được trích → "Khác" theo nhãn TVPL); chia 50/50 theo nhóm chủ đề LĐ/BH (không theo nhãn TVPL vì nhiễu); trong nhóm chia theo √ số lượng chủ đề; ≤ 15 cặp/điều luật; không nhân bản; ưu tiên câu người dân tự viết và cặp mang điều luật chưa có. Output `data/processed/hdpl_balanced_{train,val,test}.parquet` — bước 3 dùng các file này.

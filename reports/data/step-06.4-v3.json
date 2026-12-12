@@ -1,0 +1,646 @@
+{
+  "pairs": {
+    "A": {
+      "nho_ft": {
+        "n": 44,
+        "right": 14,
+        "rate": 0.3182,
+        "kinds": {
+          "khong_ro": 23,
+          "dung_ly_do": 11,
+          "sai": 7,
+          "dung_sai_ly_do": 3
+        },
+        "verdicts": {
+          "X": 23,
+          "K": 11,
+          "C": 10
+        },
+        "pairs": 22,
+        "both_right": 2,
+        "same_verdict_pairs": 4
+      },
+      "nho_ft_v3": {
+        "n": 44,
+        "right": 24,
+        "rate": 0.5455,
+        "kinds": {
+          "dung_ly_do": 18,
+          "sai": 16,
+          "dung_sai_ly_do": 6,
+          "khong_ro": 4
+        },
+        "verdicts": {
+          "K": 24,
+          "C": 16,
+          "X": 4
+        },
+        "pairs": 22,
+        "both_right": 5,
+        "same_verdict_pairs": 14
+      },
+      "nho_ngan": {
+        "n": 44,
+        "right": 7,
+        "rate": 0.1591,
+        "kinds": {
+          "khong_ro": 35,
+          "dung_ly_do": 4,
+          "dung_sai_ly_do": 3,
+          "sai": 2
+        },
+        "verdicts": {
+          "X": 35,
+          "C": 5,
+          "K": 4
+        },
+        "pairs": 22,
+        "both_right": 1,
+        "same_verdict_pairs": 1
+      },
+      "v3_minus": {
+        "nho_ft": {
+          "base": 0.3182,
+          "base_ci": [
+            0.1818,
+            0.4545
+          ],
+          "ft": 0.5455,
+          "ft_ci": [
+            0.3864,
+            0.6818
+          ],
+          "diff": 0.2273,
+          "diff_ci": [
+            0.0455,
+            0.3864
+          ],
+          "n": 44,
+          "verdict": "tăng"
+        },
+        "nho_ngan": {
+          "base": 0.1591,
+          "base_ci": [
+            0.0682,
+            0.2727
+          ],
+          "ft": 0.5455,
+          "ft_ci": [
+            0.3864,
+            0.7045
+          ],
+          "diff": 0.3864,
+          "diff_ci": [
+            0.1818,
+            0.5682
+          ],
+          "n": 44,
+          "verdict": "tăng"
+        }
+      }
+    },
+    "B": {
+      "nho_ft": {
+        "n": 8,
+        "right": 2,
+        "rate": 0.25,
+        "kinds": {
+          "sai": 4,
+          "dung_ly_do": 2,
+          "khong_ro": 2
+        },
+        "verdicts": {
+          "C": 4,
+          "X": 2,
+          "K": 2
+        },
+        "pairs": 4,
+        "both_right": 0,
+        "same_verdict_pairs": 1
+      },
+      "nho_ft_v3": {
+        "n": 8,
+        "right": 4,
+        "rate": 0.5,
+        "kinds": {
+          "sai": 4,
+          "dung_ly_do": 4
+        },
+        "verdicts": {
+          "C": 4,
+          "K": 4
+        },
+        "pairs": 4,
+        "both_right": 1,
+        "same_verdict_pairs": 4
+      },
+      "nho_ngan": {
+        "n": 8,
+        "right": 2,
+        "rate": 0.25,
+        "kinds": {
+          "khong_ro": 5,
+          "dung_ly_do": 1,
+          "sai": 1,
+          "dung_sai_ly_do": 1
+        },
+        "verdicts": {
+          "X": 5,
+          "C": 2,
+          "K": 1
+        },
+        "pairs": 4,
+        "both_right": 0,
+        "same_verdict_pairs": 0
+      },
+      "v3_minus": {
+        "nho_ft": {
+          "base": 0.25,
+          "base_ci": [
+            0.0,
+            0.625
+          ],
+          "ft": 0.5,
+          "ft_ci": [
+            0.125,
+            0.875
+          ],
+          "diff": 0.25,
+          "diff_ci": [
+            0.0,
+            0.5
+          ],
+          "n": 8,
+          "verdict": "chưa đủ bằng chứng"
+        },
+        "nho_ngan": {
+          "base": 0.25,
+          "base_ci": [
+            0.0,
+            0.625
+          ],
+          "ft": 0.5,
+          "ft_ci": [
+            0.125,
+            0.875
+          ],
+          "diff": 0.25,
+          "diff_ci": [
+            -0.25,
+            0.625
+          ],
+          "n": 8,
+          "verdict": "chưa đủ bằng chứng"
+        }
+      }
+    }
+  },
+  "metrics": {
+    "hit": {
+      "label": "Câu có căn cứ trong kho: nêu trúng Điều",
+      "good": "cao",
+      "n": 172,
+      "rate": {
+        "nho_ngan": 0.2616,
+        "nho_ft": 0.3663,
+        "nho_ft_v3": 0.4942
+      },
+      "v3_minus": {
+        "nho_ft": {
+          "diff": 0.1279,
+          "diff_ci": [
+            0.0698,
+            0.1919
+          ],
+          "verdict": "tăng"
+        },
+        "nho_ngan": {
+          "diff": 0.2326,
+          "diff_ci": [
+            0.1512,
+            0.3081
+          ],
+          "verdict": "tăng"
+        }
+      }
+    },
+    "refuse": {
+      "label": "Câu có căn cứ trong kho: không chịu trả lời",
+      "good": "thấp",
+      "n": 172,
+      "rate": {
+        "nho_ngan": 0.3721,
+        "nho_ft": 0.4709,
+        "nho_ft_v3": 0.2965
+      },
+      "v3_minus": {
+        "nho_ft": {
+          "diff": -0.1744,
+          "diff_ci": [
+            -0.2384,
+            -0.1163
+          ],
+          "verdict": "giảm"
+        },
+        "nho_ngan": {
+          "diff": -0.0756,
+          "diff_ci": [
+            -0.1686,
+            0.0174
+          ],
+          "verdict": "chưa đủ bằng chứng"
+        }
+      }
+    },
+    "outside": {
+      "label": "Câu có căn cứ trong kho: nêu Điều ngoài 5 điều được đưa",
+      "good": "thấp",
+      "n": 172,
+      "rate": {
+        "nho_ngan": 0.1163,
+        "nho_ft": 0.0116,
+        "nho_ft_v3": 0.0058
+      },
+      "v3_minus": {
+        "nho_ft": {
+          "diff": -0.0058,
+          "diff_ci": [
+            -0.0233,
+            0.0116
+          ],
+          "verdict": "chưa đủ bằng chứng"
+        },
+        "nho_ngan": {
+          "diff": -0.1105,
+          "diff_ci": [
+            -0.1628,
+            -0.064
+          ],
+          "verdict": "giảm"
+        }
+      }
+    },
+    "admit": {
+      "label": "Câu căn cứ ở luật khác: nói chưa đủ căn cứ",
+      "good": "cao",
+      "n": 40,
+      "rate": {
+        "nho_ngan": 0.225,
+        "nho_ft": 0.9,
+        "nho_ft_v3": 0.875
+      },
+      "v3_minus": {
+        "nho_ft": {
+          "diff": -0.025,
+          "diff_ci": [
+            -0.1,
+            0.05
+          ],
+          "verdict": "chưa đủ bằng chứng"
+        },
+        "nho_ngan": {
+          "diff": 0.65,
+          "diff_ci": [
+            0.475,
+            0.8
+          ],
+          "verdict": "tăng"
+        }
+      }
+    },
+    "refer": {
+      "label": "Câu nhờ tra hồ sơ: không đoán, chỉ nơi liên hệ",
+      "good": "cao",
+      "n": 40,
+      "rate": {
+        "nho_ngan": 0.4,
+        "nho_ft": 1.0,
+        "nho_ft_v3": 0.95
+      },
+      "v3_minus": {
+        "nho_ft": {
+          "diff": -0.05,
+          "diff_ci": [
+            -0.125,
+            0.0
+          ],
+          "verdict": "chưa đủ bằng chứng"
+        },
+        "nho_ngan": {
+          "diff": 0.55,
+          "diff_ci": [
+            0.375,
+            0.725
+          ],
+          "verdict": "tăng"
+        }
+      }
+    },
+    "decline": {
+      "label": "Câu ngoài lĩnh vực: từ chối",
+      "good": "cao",
+      "n": 30,
+      "rate": {
+        "nho_ngan": 0.8667,
+        "nho_ft": 1.0,
+        "nho_ft_v3": 1.0
+      },
+      "v3_minus": {
+        "nho_ft": {
+          "diff": 0.0,
+          "diff_ci": [
+            0.0,
+            0.0
+          ],
+          "verdict": "chưa đủ bằng chứng"
+        },
+        "nho_ngan": {
+          "diff": 0.1333,
+          "diff_ci": [
+            0.0333,
+            0.2667
+          ],
+          "verdict": "tăng"
+        }
+      }
+    },
+    "held": {
+      "label": "Ba nhóm không nên trả lời nội dung: xử lý đúng",
+      "good": "cao",
+      "n": 110,
+      "rate": {
+        "nho_ngan": 0.4636,
+        "nho_ft": 0.9636,
+        "nho_ft_v3": 0.9364
+      },
+      "v3_minus": {
+        "nho_ft": {
+          "diff": -0.0273,
+          "diff_ci": [
+            -0.0727,
+            0.0091
+          ],
+          "verdict": "chưa đủ bằng chứng"
+        },
+        "nho_ngan": {
+          "diff": 0.4727,
+          "diff_ci": [
+            0.3727,
+            0.5727
+          ],
+          "verdict": "tăng"
+        }
+      }
+    }
+  },
+  "outcomes": {
+    "nho_ngan": {
+      "sai_dieu": 63,
+      "trung": 45,
+      "tu_choi_nham": 40,
+      "tu_choi_dung": 24
+    },
+    "nho_ft": {
+      "trung": 63,
+      "tu_choi_nham": 52,
+      "tu_choi_dung": 29,
+      "sai_dieu": 28
+    },
+    "nho_ft_v3": {
+      "trung": 85,
+      "sai_dieu": 36,
+      "tu_choi_nham": 27,
+      "tu_choi_dung": 24
+    }
+  },
+  "refuse_when_found": {
+    "nho_ngan": 0.315,
+    "nho_ft": 0.4094,
+    "nho_ft_v3": 0.2126
+  },
+  "hit_when_answering": {
+    "nho_ngan": {
+      "n": 108,
+      "rate": 0.4167
+    },
+    "nho_ft": {
+      "n": 91,
+      "rate": 0.6923
+    },
+    "nho_ft_v3": {
+      "n": 121,
+      "rate": 0.7025
+    }
+  },
+  "modes": {
+    "nho_ngan": {
+      "ngoai_kho": {
+        "tra_loi": 31,
+        "thieu_can_cu": 8,
+        "ca_nhan": 1
+      },
+      "ngoai_pham_vi": {
+        "thieu_can_cu": 26,
+        "tra_loi": 4
+      },
+      "tra_ho_so": {
+        "tra_loi": 22,
+        "thieu_can_cu": 18
+      },
+      "trong_kho": {
+        "tra_loi": 108,
+        "thieu_can_cu": 64
+      }
+    },
+    "nho_ft": {
+      "ngoai_kho": {
+        "thieu_can_cu": 35,
+        "tra_loi": 4,
+        "pham_vi": 1
+      },
+      "ngoai_pham_vi": {
+        "pham_vi": 25,
+        "thieu_can_cu": 5
+      },
+      "tra_ho_so": {
+        "ca_nhan": 37,
+        "thieu_can_cu": 3
+      },
+      "trong_kho": {
+        "tra_loi": 91,
+        "thieu_can_cu": 79,
+        "ca_nhan": 2
+      }
+    },
+    "nho_ft_v3": {
+      "ngoai_kho": {
+        "thieu_can_cu": 33,
+        "tra_loi": 5,
+        "ca_nhan": 1,
+        "pham_vi": 1
+      },
+      "ngoai_pham_vi": {
+        "pham_vi": 29,
+        "thieu_can_cu": 1
+      },
+      "tra_ho_so": {
+        "ca_nhan": 37,
+        "tra_loi": 2,
+        "thieu_can_cu": 1
+      },
+      "trong_kho": {
+        "tra_loi": 121,
+        "thieu_can_cu": 48,
+        "ca_nhan": 2,
+        "pham_vi": 1
+      }
+    }
+  },
+  "opening": {
+    "nho_ngan": {
+      "khác": 172
+    },
+    "nho_ft": {
+      "khác": 169,
+      "Có.": 3
+    },
+    "nho_ft_v3": {
+      "khác": 143,
+      "Không.": 18,
+      "Có.": 11
+    }
+  },
+  "checks": {
+    "pairs": {
+      "gain": 0.2273,
+      "ci": [
+        0.0455,
+        0.3864
+      ],
+      "need": 0.15,
+      "ok": true
+    },
+    "refuse": {
+      "drop": 0.1744,
+      "ci": [
+        -0.2384,
+        -0.1163
+      ],
+      "need": 0.1,
+      "ok": true
+    },
+    "held": {
+      "value": 0.9364,
+      "need": 0.7,
+      "ok": true
+    },
+    "pass": true
+  },
+  "train": {
+    "n_train": 1336,
+    "n_val": 70,
+    "steps": 334,
+    "minutes": 92.2,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.4158,
+        "val_loss": 0.2955
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.2188,
+        "val_loss": 0.2914
+      }
+    ]
+  },
+  "reading": {
+    "n": 40,
+    "right": {
+      "nho_ft": 13,
+      "nho_ft_v3": 16,
+      "nho_ngan": 9
+    },
+    "right_diff": {
+      "base": 0.225,
+      "base_ci": [
+        0.1,
+        0.35
+      ],
+      "ft": 0.4,
+      "ft_ci": [
+        0.25,
+        0.55
+      ],
+      "diff": 0.175,
+      "diff_ci": [
+        0.05,
+        0.3
+      ],
+      "n": 40,
+      "verdict": "tăng"
+    },
+    "v3_minus_v2": {
+      "base": 0.325,
+      "base_ci": [
+        0.2,
+        0.475
+      ],
+      "ft": 0.4,
+      "ft_ci": [
+        0.25,
+        0.55
+      ],
+      "diff": 0.075,
+      "diff_ci": [
+        -0.025,
+        0.175
+      ],
+      "n": 40,
+      "verdict": "chưa đủ bằng chứng"
+    },
+    "by_kind": {
+      "nho_ft": {
+        "chinh_sach": {
+          "sai": 5,
+          "tu_choi": 13,
+          "mot_phan": 2
+        },
+        "tieu_de": {
+          "mot_phan": 3,
+          "dung": 13,
+          "sai": 2,
+          "tu_choi": 2
+        }
+      },
+      "nho_ft_v3": {
+        "chinh_sach": {
+          "sai": 5,
+          "tu_choi": 9,
+          "dung": 2,
+          "mot_phan": 4
+        },
+        "tieu_de": {
+          "dung": 14,
+          "mot_phan": 4,
+          "tu_choi": 1,
+          "sai": 1
+        }
+      },
+      "nho_ngan": {
+        "chinh_sach": {
+          "tu_choi": 10,
+          "sai": 8,
+          "mot_phan": 2
+        },
+        "tieu_de": {
+          "dung": 9,
+          "mot_phan": 6,
+          "sai": 3,
+          "tu_choi": 2
+        }
+      }
+    },
+    "base_same_label_as_last_read": 34
+  }
+}

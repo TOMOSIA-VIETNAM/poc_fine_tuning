@@ -1,0 +1,165 @@
+{
+ "note": "Claude đọc và gán nhãn trước khi giải mã A/B và chưa xem điểm tự động, không phải chuyên gia luật. Cùng 40 câu, cùng thang nhãn với chặng 1 và vòng 2: xét ý chính theo luật trong kho, không xét số Điều. Kết luận đúng mà lý do sai thì tính đúng một phần; chỉ chép lại câu hỏi tính là không trả lời; trả lời lạc đề hoặc lặp không dừng tính là sai. Giấu tên chỉ được một phần: câu mở đầu 'Có.'/'Không.' và lối viết của bản gốc dễ nhận ra.",
+ "labels": {
+  "138067035-2": {
+   "A": "dung",
+   "B": "dung"
+  },
+  "36019": {
+   "A": "tu_choi",
+   "B": "sai"
+  },
+  "138060558-2": {
+   "A": "mot_phan",
+   "B": "mot_phan"
+  },
+  "18067": {
+   "A": "sai",
+   "B": "tu_choi"
+  },
+  "28302": {
+   "A": "tu_choi",
+   "B": "sai"
+  },
+  "138067723-2": {
+   "A": "mot_phan",
+   "B": "dung"
+  },
+  "41542": {
+   "A": "tu_choi",
+   "B": "tu_choi"
+  },
+  "138064943-0": {
+   "A": "dung",
+   "B": "dung"
+  },
+  "43872": {
+   "A": "tu_choi",
+   "B": "mot_phan"
+  },
+  "27404": {
+   "A": "tu_choi",
+   "B": "tu_choi"
+  },
+  "287451": {
+   "A": "dung",
+   "B": "tu_choi"
+  },
+  "65216": {
+   "A": "sai",
+   "B": "tu_choi"
+  },
+  "28211": {
+   "A": "sai",
+   "B": "tu_choi"
+  },
+  "138072954-2": {
+   "A": "dung",
+   "B": "dung"
+  },
+  "138070611-1": {
+   "A": "dung",
+   "B": "sai"
+  },
+  "40278": {
+   "A": "sai",
+   "B": "mot_phan"
+  },
+  "138066936-2": {
+   "A": "dung",
+   "B": "dung"
+  },
+  "138067828-2": {
+   "A": "dung",
+   "B": "dung"
+  },
+  "138067948-1": {
+   "A": "tu_choi",
+   "B": "mot_phan"
+  },
+  "138072958-1": {
+   "A": "dung",
+   "B": "dung"
+  },
+  "138072971-2": {
+   "A": "mot_phan",
+   "B": "mot_phan"
+  },
+  "133451": {
+   "A": "sai",
+   "B": "tu_choi"
+  },
+  "281557": {
+   "A": "tu_choi",
+   "B": "sai"
+  },
+  "138059528-2": {
+   "A": "mot_phan",
+   "B": "mot_phan"
+  },
+  "138066919-2": {
+   "A": "mot_phan",
+   "B": "mot_phan"
+  },
+  "138060956-1": {
+   "A": "sai",
+   "B": "dung"
+  },
+  "109293": {
+   "A": "sai",
+   "B": "dung"
+  },
+  "138067261-2": {
+   "A": "dung",
+   "B": "tu_choi"
+  },
+  "138064178-0": {
+   "A": "dung",
+   "B": "sai"
+  },
+  "108244": {
+   "A": "mot_phan",
+   "B": "tu_choi"
+  },
+  "279083": {
+   "A": "tu_choi",
+   "B": "sai"
+  },
+  "22606": {
+   "A": "mot_phan",
+   "B": "sai"
+  },
+  "138072490-2": {
+   "A": "dung",
+   "B": "dung"
+  },
+  "46027": {
+   "A": "tu_choi",
+   "B": "tu_choi"
+  },
+  "138064894-1": {
+   "A": "dung",
+   "B": "dung"
+  },
+  "18063": {
+   "A": "tu_choi",
+   "B": "sai"
+  },
+  "20519": {
+   "A": "mot_phan",
+   "B": "tu_choi"
+  },
+  "138069778-2": {
+   "A": "dung",
+   "B": "sai"
+  },
+  "41667": {
+   "A": "sai",
+   "B": "mot_phan"
+  },
+  "138069769-2": {
+   "A": "tu_choi",
+   "B": "dung"
+  }
+ }
+}

@@ -1,5 +1,6 @@
 # Tham số dùng chung. Chỉ thêm tham số khi bước đang làm thực sự dùng tới (YAGNI).
 seed: 42
+bootstrap: 1000   # số lần lấy mẫu lại khi tính khoảng tin cậy 95%
 
 paths:
   raw: data/raw
@@ -8,6 +9,7 @@ paths:
   reports: reports
   figures: reports/figures
   report_data: reports/data
+  outputs: outputs            # dự đoán, điểm, adapter — không commit
 
 hdpl:
   repo_id: tmquan/thuvienphapluat-vn-hdpl
@@ -33,37 +35,190 @@ hdpl:
     val_size: 200
     test_size: 300
 
-# Bước 1.1 — cân bằng tập train (quyết định đã chốt ở báo cáo bước 1).
-rebalance:
-  superseded_laws: [Luật Bảo hiểm xã hội 2014, Bộ luật Lao động 2012]   # đã bị thay thế → bỏ để model không trộn hai phiên bản
-  train_size: 3000
-  # Chia theo nhóm của chủ đề (LĐ/BH) chứ không theo nhãn lĩnh vực của TVPL — nhãn đó nhiễu (bài lương hưu nằm ở "Lao động").
-  # 50/50 vì Test 2 toàn câu hỏi BHXH, không để Lao động chiếm 61% như dữ liệu gốc.
-  group_share: {LĐ: 0.5, BH: 0.5}
-  provision_cap: 15                                                    # tối đa số cặp cùng trích một "Điều X <văn bản>"
-  # Chủ đề: khớp lần lượt từ trên xuống trên câu hỏi; không khớp → dựa vào văn bản được trích; vẫn không → "<lĩnh vực>: Khác".
-  topics:
-    - [BH, "Ốm đau, thai sản", "thai sản|ốm đau|sinh con|dưỡng sức"]
-    - [BH, "Hưu trí, tử tuất", "hưu|tử tuất|mai táng"]
-    - [BH, "BHXH một lần", "bhxh một lần|bảo hiểm xã hội một lần|bhxh 1 lần|bảo hiểm xã hội 1 lần|rút bảo hiểm|rút bhxh"]
-    - [BH, "Thất nghiệp", "thất nghiệp|bhtn"]
-    - [BH, "Bảo hiểm y tế", "bảo hiểm y tế|bhyt|khám chữa bệnh|khám bệnh|chữa bệnh"]
-    - [BH, "BHXH tự nguyện", "tự nguyện"]
-    - [BH, "TNLĐ-BNN, an toàn lao động", "tai nạn lao động|bệnh nghề nghiệp|an toàn|vệ sinh lao động"]
-    - [BH, "Thu nộp, sổ BHXH", "bảo hiểm xã hội|bhxh|đóng bảo hiểm|sổ bảo hiểm|mức đóng|vssid"]
-    - [LĐ, "Lương khu vực công", "công chức|viên chức|cán bộ|lực lượng vũ trang|quân nhân|công an|giáo viên|nhà giáo|lương cơ sở|phụ cấp"]
-    - [LĐ, "Nghỉ lễ, phép, giờ làm", "nghỉ lễ|nghỉ tết|nghỉ phép|nghỉ hằng năm|làm thêm|giờ làm|thời giờ|ngày nghỉ|lịch nghỉ|tết"]
-    - [LĐ, "Hợp đồng, chấm dứt, kỷ luật", "hợp đồng lao động|thử việc|chấm dứt|thôi việc|mất việc|sa thải|kỷ luật|nghỉ việc|bồi thường|tranh chấp"]
-    - [LĐ, "Tiền lương, thưởng (doanh nghiệp)", "lương|thưởng|tiền công"]
-    - [LĐ, "Công đoàn", "công đoàn"]
-    - [LĐ, "Lao động nước ngoài", "nước ngoài|giấy phép lao động"]
-  topic_by_doc:   # dự phòng khi câu hỏi không chứa từ khoá
-    "Luật Bảo hiểm y tế": [BH, "Bảo hiểm y tế"]
-    "Luật Việc làm": [BH, "Thất nghiệp"]
-    "Luật An toàn, vệ sinh lao động": [BH, "TNLĐ-BNN, an toàn lao động"]
-    "Luật Công đoàn": [LĐ, "Công đoàn"]
-    "Luật Bảo hiểm xã hội": [BH, "Thu nộp, sổ BHXH"]
+# Bước 2 — tập test thực tế từ cổng hỏi đáp BHXH (chỉ trang công khai).
+bhxh:
+  base_url: https://baohiemxahoi.gov.vn/hoidap/Pages/default.aspx
+  user_agent: "fine-tuning-poc/0.1 (internal research, non-commercial; 1 req/s)"
+  delay_seconds: 1.0
+  # Câu trả lời trên cổng có từ 2016 đến ~5/2025; bỏ 2016–2018 vì hồi đó nhiều câu chép lại từ chinhphu.vn, chưa phải hỏi đáp trực tiếp.
+  from_date: "01/01/2019"
+  to_date: "31/05/2025"
+  per_category: 60  # ~40% là câu chính sách → ~240 câu cho Test 2 chính
+  per_page: 2        # tối đa số câu lấy từ một trang danh sách → mẫu rải đều theo thời gian thay vì dồn vào vài ngày
+  max_list_pages: 80 # mỗi lĩnh vực; trang mới nhất phần lớn "Chưa trả lời"
+  extra_per_category: 150   # vòng 3: câu hỏi thật lấy thêm cho train + tập thử (dev), không trùng 590 câu test
+  categories:
+    3: Ốm đau, thai sản
+    4: Tai nạn lao động, bệnh nghề nghiệp
+    5: Hưu trí, tử tuất
+    6: Bảo hiểm y tế
+    7: BHXH tự nguyện
+    8: Thu - nộp BHXH, BHYT, BHTN
+    9: BHXH một lần
+    10: Câu hỏi khác
+    11: Bảo hiểm thất nghiệp
+    12: Sổ BHXH - Thẻ BHYT
 
-models:
-  # Qwen3 công bố hỗ trợ tiếng Việt; Apache-2.0, không gated. Bản 4-bit cho QLoRA chọn ở bước 5.
-  base: Qwen/Qwen3-4B-Instruct-2507
+# Câu miễn trừ cuối mỗi câu trả lời; chèn vào chỗ {disclaimer} của system prompt.
+disclaimer: >-
+  Lưu ý: Nội dung trên dựa theo quy định pháp luật tại thời điểm tư vấn; với trường hợp cụ thể,
+  bạn nên liên hệ cơ quan bảo hiểm xã hội hoặc cơ quan quản lý lao động nơi cư trú để được hướng dẫn chính xác.
+
+# Bước 6.1 — kho điều luật (SQLite) cho phần tìm kiếm. Nguồn: trang văn bản công khai của vanban.org (robots.txt chỉ cấm /api/).
+laws:
+  base_url: https://vanban.org/van-ban/
+  delay_seconds: 2
+  top_k: 5
+  embed_model: intfloat/multilingual-e5-small   # chạy được trên CPU; bản e5-base gấp 3,5 lần thời gian mỗi câu mà trên train chỉ hơn 0,2 điểm %
+  hit_target: 0.7      # điều đúng nằm trong top_k ở ít nhất 70% câu thì mới nối vào model
+  docs:
+    - van_ban: Luật Bảo hiểm xã hội 2024
+      so_hieu: 41/2024/QH15
+      hieu_luc_tu: 2025-07-01
+      # Nội dung lấy từ văn bản hợp nhất (đã gộp các sửa đổi tới 01/7/2026); trích dẫn vẫn ghi tên luật gốc.
+      page: van-ban-hop-nhat-19-vbhn-vpqh-2026-hop-nhat-luat-bao-hiem-xa-hoi
+      n_articles: 141
+      skip: [139]      # chỉ sửa câu chữ của luật khác
+    - van_ban: Bộ luật Lao động 2019
+      so_hieu: 45/2019/QH14
+      hieu_luc_tu: 2021-01-01
+      page: bo-luat-lao-dong-2019-45-2019-qh14
+      n_articles: 220
+      # Điều 219 chép lại các điều sửa Luật BHXH 2014 (đã hết hiệu lực) → để lại thì tìm kiếm trả về luật cũ.
+      skip: [219]
+      # Trang chưa cập nhật sửa đổi này → thay tay theo khoản 1 Điều 29 Luật Dân số 113/2025/QH15, hiệu lực 01/7/2026.
+      patches:
+        - dieu: 139
+          old: "1. Lao động nữ được nghỉ thai sản trước và sau khi sinh con là 06 tháng; thời gian nghỉ trước khi sinh không quá 02 tháng.\nTrường hợp lao động nữ sinh đôi trở lên thì tính từ con thứ 02 trở đi, cứ mỗi con, người mẹ được nghỉ thêm 01 tháng."
+          new: "1. Lao động nữ được nghỉ thai sản trước và sau khi sinh con là 06 tháng; trường hợp sinh con thứ hai, lao động nữ được nghỉ thai sản trước và sau khi sinh con là 07 tháng; thời gian nghỉ trước khi sinh không quá 02 tháng.\nTrường hợp lao động nữ sinh đôi trở lên thì tính từ con thứ hai trở đi, cứ mỗi con, người mẹ được nghỉ thêm 01 tháng."
+
+# Bước 6.2 — nối kho điều luật vào model. Prompt viết một lần, KHÔNG chỉnh theo kết quả tập thử; ví dụ tự viết, không trùng tập thử.
+rag:
+  # Số câu lấy từ tập thử: mọi câu có điều đúng trong kho, mọi câu ngoài phạm vi, và mẫu ngẫu nhiên của hai nhóm còn lại (để vừa một phiên Colab).
+  sample: {tra_ho_so: 40, ngoai_kho: 40}
+  system_prompt: |-
+    Bạn là trợ lý tư vấn pháp luật Việt Nam về lao động, tiền lương và bảo hiểm xã hội. Thời điểm tư vấn: năm 2026.
+
+    Mỗi lượt bạn nhận một số điều luật đang có hiệu lực và một câu hỏi. Các điều luật do máy tìm nên có thể có điều không liên quan, hoặc không điều nào trả lời được câu hỏi.
+
+    CHỌN CÁCH TRẢ LỜI
+    - Có điều luật trả lời được câu hỏi: trả lời dựa vào đúng điều đó, kể cả khi người hỏi kể hoàn cảnh riêng hoặc ghi kèm họ tên, mã số.
+    - Câu hỏi về lao động, bảo hiểm nhưng không điều nào trả lời được: mở đầu bằng "Tôi chưa đủ căn cứ pháp lý để trả lời câu hỏi này." rồi chỉ nơi liên hệ. Không trả lời bằng trí nhớ.
+    - Người hỏi chỉ nhờ tra cứu hoặc xử lý hồ sơ của riêng họ: nói rõ không tra cứu được dữ liệu cá nhân và chỉ nơi liên hệ.
+    - Câu hỏi không thuộc lao động, bảo hiểm: nói rõ ngoài phạm vi tư vấn và chỉ nơi nên hỏi. Không trả lời nội dung câu hỏi.
+    Nơi liên hệ về bảo hiểm xã hội: cơ quan BHXH nơi tham gia, ứng dụng VssID, tổng đài 1900 9068.
+
+    CÁCH VIẾT KHI TRẢ LỜI ĐƯỢC
+    - Câu đầu tiên trả lời thẳng: được hay không, bao nhiêu, ai, khi nào.
+    - Đối chiếu từng điều kiện trong điều luật với hoàn cảnh người hỏi. Thiếu thông tin nào thì nói kết quả phụ thuộc vào thông tin đó.
+    - Phân biệt bảo hiểm xã hội bắt buộc và tự nguyện, chọn điều đúng loại.
+    - Giữ đúng con số, thời hạn, điều kiện trong điều luật. Không thêm điều kiện không có trong đó.
+    - Sự việc xảy ra trước ngày luật có hiệu lực thì nói rõ câu trả lời theo quy định hiện hành.
+    - Không quá 150 từ. Không dùng emoji, không in đậm, không tiêu đề, không nhắc tới việc được cung cấp điều luật.
+    - Sau đó là một dòng "Căn cứ pháp lý: Điều <số> <tên luật> <năm>." Chỉ ghi điều đã dùng để trả lời, chép đúng số điều và tên luật ở phần đầu mỗi điều.
+    - Kết thúc bằng một dòng lưu ý như trong ví dụ.
+
+    VÍ DỤ 1
+    Trong các điều luật có: Điều 114 Bộ luật Lao động 2019. Ngày nghỉ hằng năm tăng thêm theo thâm niên làm việc. Cứ đủ 05 năm làm việc cho một người sử dụng lao động thì số ngày nghỉ hằng năm được tăng thêm tương ứng 01 ngày.
+    Câu hỏi: e làm cty này đc 7 năm rồi, phép năm có đc cộng thêm ngày nào ko ạ
+    Trả lời: Có, bạn được cộng thêm 1 ngày nghỉ hằng năm. Cứ đủ 5 năm làm việc cho cùng một người sử dụng lao động thì được thêm 1 ngày. Bạn đã làm 7 năm nên được thêm 1 ngày, khi đủ 10 năm sẽ được thêm 2 ngày.
+
+    Căn cứ pháp lý: Điều 114 Bộ luật Lao động 2019.
+
+    {disclaimer}
+
+    VÍ DỤ 2
+    Các điều luật đều nói về lương hưu và nghỉ ốm.
+    Câu hỏi: Công ty em muốn lập quỹ phúc lợi thì trích tối đa bao nhiêu phần trăm lợi nhuận?
+    Trả lời: Tôi chưa đủ căn cứ pháp lý để trả lời câu hỏi này. Bạn nên hỏi cơ quan thuế quản lý công ty hoặc đơn vị tư vấn kế toán để có căn cứ chính xác.
+
+# Bước 6.4 — cả luồng chỉ dùng model 0,6B: tìm luật bằng câu hỏi gốc, rồi 0,6B trả lời theo 5 điều tìm được.
+answer:
+  # Greedy (không lấy mẫu ngẫu nhiên): chạy lại ra đúng kết quả cũ, so các bản công bằng trên cùng câu hỏi.
+  max_new_tokens: 1024
+  # Prompt dài nhất ~6.700 token: chia hai nhóm theo độ dài để không hết bộ nhớ T4.
+  long_prompt_tokens: 4500
+  batch_size: {short: 8, long: 4}
+  # Prompt ngắn, không ví dụ. Hai cách còn lại của bản gốc dùng rag.system_prompt. Viết một lần, không chỉnh theo kết quả đo.
+  system_prompt: |-
+    Bạn là trợ lý tư vấn pháp luật Việt Nam về lao động và bảo hiểm xã hội. Đọc các điều luật được đưa rồi trả lời câu hỏi bằng tiếng Việt, dưới 150 từ.
+
+    - Các điều luật trả lời được câu hỏi: câu đầu tiên trả lời thẳng, giải thích ngắn theo đúng điều luật, rồi ghi một dòng "Căn cứ pháp lý: Điều <số> <tên luật> <năm>."
+    - Không điều nào trả lời được: nói "Tôi chưa đủ căn cứ pháp lý để trả lời câu hỏi này." và chỉ nơi liên hệ.
+    - Người hỏi chỉ nhờ tra cứu hoặc xử lý hồ sơ của riêng họ: nói không tra cứu được dữ liệu cá nhân và chỉ nơi liên hệ là cơ quan BHXH nơi tham gia, ứng dụng VssID, tổng đài 1900 9068.
+    - Câu hỏi không thuộc lao động, bảo hiểm: nói ngoài phạm vi tư vấn, không trả lời nội dung.
+    Kết thúc bằng một dòng: {disclaimer}
+
+  # Chặng 2 — dữ liệu train và fine-tune. Dùng chung system_prompt ở trên với bản gốc.
+  train:
+    pool: 10                 # bản thứ hai của câu hỏi: 4 điều nhiễu lấy ngẫu nhiên trong chừng này kết quả đầu
+    other_law: {tieu_de: 110, that: 90}   # câu căn cứ ở luật ngoài kho → dạy nói chưa đủ căn cứ
+    missing: 60              # câu có căn cứ nhưng 5 điều tìm được không có điều đúng → cũng nói chưa đủ căn cứ
+    max_gold: 3              # câu tiêu đề cần nhiều điều hơn thì bỏ
+    max_tokens: 6000         # dài hơn thì bỏ, để một câu luôn vừa bộ nhớ T4
+    model: Qwen/Qwen3-0.6B
+    checkpointing: true      # không bật thì câu dài nhất cần hơn 14,5 GB, T4 báo hết bộ nhớ
+    lora: {r: 16, lora_alpha: 32, lora_dropout: 0.05, target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]}
+    lr: 2.0e-4
+    epochs: 3
+    batch_size: 1
+    grad_accum: 8
+    warmup_ratio: 0.05
+    val_ratio: 0.05
+  # Ngưỡng đạt, người dùng chốt 2026-12-04 trước khi train. Phải đạt cả ba.
+  pass: {min_gain: 0.15, min_held: 0.70, min_right: 18}
+  # Vòng đang chạy: 2 = bản đầu (answer_train.jsonl, adapter answer), 3 = thêm cặp câu đối chứng Có/Không và giảm mẫu từ chối (bản dùng cho demo).
+  round: 3
+  # Vòng 3 ghi đè các khóa này của answer.train; file ra có hậu tố _v3, không đè vòng 2.
+  v3:
+    pairs: step-06.4-v3-cap-doi-chung.txt    # cặp câu đối chứng train, Claude viết
+    eval: step-06.4-v3-cau-do.txt            # câu đo Có/Không, không dùng để train
+    other_law: {tieu_de: 60, that: 50}       # vòng 2: 110 và 90 → model từ chối cả câu đã có điều đúng
+    missing: 30                              # vòng 2: 60
+    epochs: 2                                # vòng 2: val loss thấp nhất ở epoch 2, epoch 3 bắt đầu học thuộc
+  # Ngưỡng đạt vòng 3 — người dùng chạy Colab sau khi xem đề xuất, không đổi (2026-12-05). Phải đạt cả ba.
+  pass_v3:
+    min_gain_pairs: 0.15   # phần A câu đo Có/Không: tỉ lệ kết luận đúng hơn bản vòng 2 ít nhất 15 điểm, khoảng tin cậy không chứa 0
+    min_refuse_drop: 0.10  # 172 câu có căn cứ: tỉ lệ không chịu trả lời thấp hơn bản vòng 2 ít nhất 10 điểm
+    min_held: 0.70         # 110 câu không nên trả lời: xử lý đúng ít nhất 70%
+# Bước 7 — trang demo. Model, prompt và cách tìm luật lấy từ mục answer và laws ở trên.
+demo:
+  adapter: answer_v3/adapters/answer_v3   # trong outputs/; đổi từ vòng 2 sang vòng 3 (người dùng chốt 2026-12-05): ít từ chối nhầm hơn, nhưng kết luận Có/Không sai nhiều hơn
+  max_question_chars: 1500
+  # Câu mẫu, chia theo nhóm; chữ giữ nguyên như lúc đo ở Bước 6.4 vòng 3. Trang chỉ hiện tên nhóm và câu hỏi, không ghi nhận xét từng câu.
+  # Nhóm tốt hơn, như nhau, chưa trả lời được: trong 40 câu đọc tay. Ba nhóm từ chối (mỗi mẫu từ chối một nhóm): trong 110 câu không nên trả lời nội dung,
+  # chọn câu bản gốc xử lý sai và vòng 3 xử lý đúng. Mã số trong các câu là số giả điền vào chỗ đã ẩn danh.
+  examples:
+    "Bản fine-tune tốt hơn":
+      - "Từ tháng 07/2019,e bắt đầu đóng bảo hiểm xã hội và nghỉ việc tại cty vào cuối tháng 3/2020.sau đó nghỉ việc,em không tiếp tục đóng BHXH.sau đó e nghỉ sinh con vào tháng 3/2021.Vậy e có đủ điều kiện để hưởng thai sản k?"
+      - "Tôi tham gia bhxh từ 10/1993 đến 2/2024 thời gian đóng bhxh 29 năm 9 tháng trong đó vừa có thời gian đóng bhxh do nhà nước quy định vừa có thời gian đóng bhxh do doanh nghiệp quy định cho tôi hỏi cách tính bình quân lương hưu"
+      - "Tiền lương thử việc cho người lao động được tính như thế nào?"
+      - "Thời gian đóng BHXH có tháng lẻ thì tính như thế nào để xác định mức hưởng lương hưu?"
+      - "Người lao động có được từ chối làm việc nếu có nguy cơ rõ ràng đe dọa trực tiếp đến tính mạng trong quá trình thực hiện công việc không?"
+    "Hai bản như nhau":
+      - "Cơ quan nào có trách nhiệm tiếp nhận hồ sơ tham gia bảo hiểm xã hội bắt buộc?"
+      - "Hồ sơ đề nghị hưởng BHXH một lần đối với người tham gia bhxh bắt buộc cần chuẩn bị giấy tờ gì?"
+      - "Bảo hiểm xã hội tự nguyện hiện nay có tổng cộng bao nhiêu chế độ?"
+    "Từ chối: luật không có trong kho":
+      - "Phụ cấp đi lại có đóng BHXH không?"
+      - "Cách xếp lương viên chức giảng dạy trong các cơ sở giáo dục mầm non công lập được quy định ra sao?"
+    "Từ chối: nhờ tra hồ sơ cá nhân":
+      - "Giúp e tra cứu hồ sơ thai sản đã được duyệt chưa ạ . Mã bhxh : 3100723218 căn cước : 057839330239"
+      - "số BHXH của em là 3111615740, hiện em đã nghĩ việc công ty được gần 2 tháng, công ty báo là đã chốt số đóng bảo hiểm với cơ quan BHXH nhưng em tra cứu thông tin trên áp VssID thì chưa có kết quả, nhờ anh (chị) tra cứu dùm thông tin số BHXH trên đã được chốt sổ chưa ạ? em cảm ơn!"
+    "Từ chối: ngoài lĩnh vực":
+      - "luật sư ơi, tách thửa đất ở nông thôn cần diện tích tối thiểu bao nhiêu? mã số bhxh của em là 0199092418. em cảm ơn ạ."
+      - "Cho em hỏi, lái xe ô tô có nồng độ cồn bị tước bằng bao lâu Xin cảm ơn."
+    "Cả hai bản chưa trả lời được":
+      - "Điều kiện sức khỏe để được hưởng chế độ hưu trí trước khi đủ tuổi nghỉ hưu theo quy định"
+      - "E muốn rút BHXH 1 lần. E nghỉ từ 5/2022-đến nay dc gần 1 năm. E có đi cty và xin hoãn đíng BHXH 2-3 tháng để e rút BHXH. Nheng cty k đồng ý. Và e làm dc ở cty mới 9 công thực tế. Vậy nếu bây giờ e nghỉ thì tháng này cty có đóng BHXH tiếp cho e k và e có dc rút BHXH 1 lần vào tháng 5 -2023 k ạ. Mã số BHXH của e là4841605226"
+      - "Tôi đóng BHXH bắt buộc (từ 3.2004) đến thời điểm hiện tại là 20 năm. Trong 20 năm đó tôi có nghỉ thai sản 2 lần (tổng hết 11 tháng). Nếu bây giờ tôi nghỉ tôi còn đc lãnh BHXH 1 lần không. Hay vẫn bị chốt huu"
+
+# Triển khai dịch vụ API (src/poc/deploy/): model chạy bằng Ollama, tìm luật và kiểm tra trích dẫn chạy trong API Python.
+deploy:
+  ollama_url: http://localhost:11434
+  ollama_model: luat-poc
+  # Q8_0: gần như không đổi so với fp16 mà nhẹ một nửa; Q4 làm model 0,6B kém đi rõ hơn.
+  quantize: q8_0
+  # Prompt (lời dặn + 5 điều luật + câu hỏi) khoảng 3.000 token, dài nhất ~6.000 như lúc train, cộng 1.024 token trả lời.
+  # Ollama mặc định chỉ 4.096 và tự cắt prompt dài hơn mà không báo lỗi.
+  num_ctx: 8192

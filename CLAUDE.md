@@ -6,14 +6,17 @@ Chứng minh fine-tune **Qwen3-4B-Instruct-2507** giúp trả lời câu hỏi p
 Model nhận câu hỏi đời thường → trả lời đúng ý, ngắn gọn, có trích căn cứ pháp luật, đúng giọng tư vấn, biết từ chối/chỉ đường khi không đủ căn cứ.
 
 ## Phạm vi (đã chốt)
-- **Chỉ fine-tuning, không RAG.** Fine-tune dạy *hành vi/kỹ năng* (hiểu câu hỏi, cấu trúc trả lời, trích dẫn, từ chối). RAG chỉ được nhắc ở mục "Hướng phát triển" của báo cáo.
+- **Bước 0–6: chỉ fine-tuning, không RAG.** Fine-tune dạy *hành vi/kỹ năng* (hiểu câu hỏi, cấu trúc trả lời, trích dẫn, từ chối).
+- **Từ Bước 6.1 (người dùng chốt 2026-12-03): thêm RAG.** Lý do: trích dẫn điều luật là phần bắt buộc, mà ba vòng fine-tune và prompt chi tiết đều không làm model nhớ đúng Điều. Giữ đơn giản: kho là **một file SQLite** (`data/processed/laws.db`, mỗi dòng một Điều), không dựng máy chủ hay vector database. Chỉ nối vào model khi điều đúng nằm trong 5 kết quả đầu ở ≥ 70% câu. Khi nối, so *model gốc + prompt chi tiết + kho* với *`sft_v3` + kho*.
 - Câu trả lời phản ánh luật tại thời điểm dữ liệu train → luôn kèm câu miễn trừ, và **đo tỉ lệ bịa** ở mọi lần đánh giá.
 
 ## Dữ liệu (đã chốt)
 | Tập | Nguồn | Ghi chú |
 |---|---|---|
 | Train / Val / Test 1 | HF `tmquan/thuvienphapluat-vn-hdpl` (config `documents`), lĩnh vực `Lao động - Tiền lương` + `Bảo hiểm` | Chia **theo thời gian** (train ≤ 2024, val/test 2025–2026), loại gần trùng giữa các tập. License "other" — nội dung © thuvienphapluat.vn, chỉ dùng nghiên cứu nội bộ |
-| Test 2 (thực tế) | Cổng hỏi đáp BHXH VN `baohiemxahoi.gov.vn/hoidap` | Câu hỏi thật của người dân, đã ẩn danh. Tự thu thập ~400 câu, tải ≤ 1 trang/giây. Ghi nguồn khi dùng lại |
+| Test 2 (thực tế) | Cổng hỏi đáp BHXH VN `baohiemxahoi.gov.vn/hoidap` | Câu hỏi thật của người dân, đã ẩn danh. 590 câu (2019–4/2025): 264 chính sách = Test 2 chính, 326 tra hồ sơ/chuyển nơi khác = tập phụ chỉ đường. Tải ≤ 1 request/giây. Đáp án theo luật trước 7/2025. Ghi nguồn khi dùng lại |
+| Câu hỏi thật thêm cho train + tập thử (từ vòng 3) | Cổng BHXH, 1.471 câu **khác** 590 câu test (`bhxh_extra.parquet`) | Đã ẩn danh, loại gần trùng Test 2. Đáp án dựa vào luật cũ không dùng để train. Tập thử `eval_dev` (360 câu) dùng để chọn model; test chỉ chạy khi tập thử đạt ngưỡng |
+| Kho điều luật (từ Bước 6.1) | Trang văn bản công khai của `vanban.org` | Chỉ lấy nguyên văn luật, nghị định, thông tư cấp trung ương **đang có hiệu lực**; không lấy tóm tắt/chú giải của trang, không gọi `/api/`. Tối đa 1 trang / 2 giây. Trang là của công ty tư nhân và có chỗ chưa cập nhật (vd. Điều 139 Bộ luật Lao động) → **đối chiếu sửa đổi từng văn bản**, sửa tay ghi trong config. Ghi nguồn VanBan.org |
 | Danh mục văn bản luật (để kiểm tra trích dẫn) | HF `th1nhng0/vietnamese-legal-documents` (config `metadata`) | Chỉ dùng để **kiểm tra** trích dẫn có thật, không đưa vào prompt |
 
 Đã biết về dữ liệu (khảo sát 2026-11-30): hdpl nhiều bài SEO, nhãn lĩnh vực có bài lạc đề, ~89% bài có đuôi rác ("hình từ internet", footer), câu trả lời trung vị ~1.000 từ; cổng BHXH ~32.500 câu đã trả lời (2016 → 5/2025), câu trả lời trích Luật BHXH 2014, ~25% là tra hồ sơ cá nhân.
@@ -29,6 +32,10 @@ Model nhận câu hỏi đời thường → trả lời đúng ý, ngắn gọn
 | 4 | Baseline: model gốc trên Test 1 & 2 (chỉ số tự động + phiếu chấm người) | `evaluate` |
 | 5 | Fine-tune LoRA/QLoRA (5b: DPO chống bịa — tùy chọn) | `train-lora` |
 | 6 | Đánh giá sau fine-tune, so sánh, phân tích lỗi & tỉ lệ bịa | `evaluate` |
+| 6.1 | Kho điều luật SQLite, đo riêng phần tìm kiếm | `poc-step` |
+| 6.2 | Nối kho vào model, so model gốc và `sft_v3` (khi 6.1 đạt ngưỡng) | `evaluate` |
+| 6.3 | Fine-tune model nhỏ `Qwen/Qwen3-0.6B` viết lại câu hỏi để tìm luật (người dùng chốt 2026-12-03). So chính: 0,6B gốc với 0,6B fine-tune trên cùng câu hỏi; model 4B chỉ viết mẫu và làm mốc tham khảo. Vòng 2 (vòng cuối): câu mẫu do Claude viết ngay trong phiên làm việc, không gọi API, người dùng đã đồng ý | `poc-step` |
+| 6.4 | **So cả luồng 0,6B gốc với 0,6B fine-tune** (người dùng chốt 2026-12-04): câu hỏi gốc → tìm 5 điều luật trong kho → model 0,6B trả lời, có trích Điều. Không có model 4B trong luồng, 4B chỉ làm mốc tham khảo. Chặng 1: đo bản gốc. Chặng 2: chốt ngưỡng rồi mới fine-tune và so. Câu đo không dùng để train | `poc-step` |
 | 7 | Trang demo hỏi thử | `demo-app` |
 | 8 | Báo cáo tổng kết | `step-report` |
 
@@ -45,7 +52,7 @@ Quy tắc bắt buộc:
   - Thấy cần mở rộng → ghi vào mục "Hướng phát triển" / "Việc để sau" trong báo cáo, không code luôn.
 - Python 3.12 qua `uv` (máy có Python 3.14 — quá mới cho nhiều thư viện ML). Chạy: `uv run python -m poc.steps.sXX_<tên>`.
 - Mỗi bước = một script trong `src/poc/steps/`, đọc tham số từ `configs/poc.yaml`, chạy lại được (idempotent), có `--limit` để chạy thử nhỏ.
-- **Comment:** tiếng Việt, ngắn. Docstring đầu file nói bước này làm gì, input → output. Comment chỉ giải thích *vì sao* / quyết định / bẫy dữ liệu — không diễn giải lại điều code đã thể hiện. Tên biến, hàm bằng tiếng Anh.
+- **Comment:** tiếng Việt, ngắn. Docstring đầu file nói bước này làm gì, input → output. **Mỗi hàm (kể cả hàm lồng) có docstring một dòng nói hàm làm gì**; nếu có điểm cần chú ý (bẫy dữ liệu, tác dụng phụ, giả định) thì thêm 1–2 dòng `Lưu ý: …` ngắn gọn. Comment trong thân hàm chỉ giải thích *vì sao* / quyết định / bẫy dữ liệu — không diễn giải lại điều code đã thể hiện. Tên biến, hàm bằng tiếng Anh.
 - Script sinh **số liệu + biểu đồ** (`reports/data/step-XX.json`, `reports/figures/step-XX-*.png`); phần **phân tích, đánh giá** do Claude viết vào báo cáo dựa trên số liệu đó.
 - Biểu đồ: matplotlib, nạp skill `dataviz` trước khi vẽ. **Mỗi biểu đồ chỉ một đơn vị đo** — khác đơn vị thì quy đổi, tách biểu đồ, hoặc viết bằng chữ nếu chỉ vài con số (chi tiết trong skill `step-report`). Sơ đồ luồng: Mermaid trong markdown.
 
