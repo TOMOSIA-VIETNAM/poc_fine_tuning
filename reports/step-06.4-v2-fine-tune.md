@@ -103,7 +103,7 @@ Hình cho thấy câu kiểu tiêu đề tốt lên (9 lên 13 câu đúng), câ
 - Mức trần của nêu đúng Điều là 73,8%, vì phần tìm kiếm chỉ đưa được điều đúng ở 127/172 câu.
 - Mốc tham khảo: model 4B gốc nêu đúng Điều 80,4% trên 102 câu chung (bản fine-tune 46,1%), nhưng xử lý đúng câu không nên trả lời chỉ 67,3% (bản fine-tune 96,4%). Model 4B nhận 5 điều luật khác nên không so trực tiếp được.
 
-Nguồn: nguyên văn luật lấy từ VanBan.org; câu hỏi từ Cổng TTĐT BHXH Việt Nam và thuvienphapluat.vn (nghiên cứu nội bộ).
+Nguồn: nguyên văn luật lấy từ VanBan.org; câu hỏi từ Cổng TTĐT BHXH Việt Nam và thuvienphapluat.vn.
 
 ## Quyết định đã chốt (2026-12-04)
 ### Dừng fine-tune ở đây hay làm thêm một vòng?

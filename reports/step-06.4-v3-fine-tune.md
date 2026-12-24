@@ -167,7 +167,7 @@ Kết luận: model 0,6B học được **hình thức** của cặp câu đối
 - 282 câu cũ đã được xem kết quả từ vòng 2, nên điều kiện 2 và 3 chỉ dùng để kiểm tra vòng 3 không làm hỏng chỗ đã tốt.
 - 44 câu là bộ nhỏ, khoảng tin cậy của mức tăng rộng (4,5–38,6 điểm). Chỉ train một lần.
 
-Nguồn: nguyên văn luật lấy từ VanBan.org; câu hỏi từ Cổng TTĐT BHXH Việt Nam và thuvienphapluat.vn (nghiên cứu nội bộ).
+Nguồn: nguyên văn luật lấy từ VanBan.org; câu hỏi từ Cổng TTĐT BHXH Việt Nam và thuvienphapluat.vn.
 
 ## Quyết định cần chốt
 ### 1. Trang demo dùng bản vòng 2 hay vòng 3?

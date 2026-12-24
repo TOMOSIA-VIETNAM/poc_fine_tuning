@@ -1,11 +1,11 @@
 ---
 name: train-lora
-description: Bước 5 của POC — fine-tune Qwen3-4B-Instruct-2507 bằng LoRA/QLoRA với Unsloth + TRL trên GPU Colab/Kaggle T4, theo dõi loss train/val, dừng sớm, lưu adapter; bước 5b tùy chọn DPO chống bịa trích dẫn. Dùng khi làm bước 5, chỉnh siêu tham số, train lại, hoặc chuẩn bị notebook train.
+description: Bước 5 của POC — fine-tune Qwen3-4B-Instruct-2507 bằng LoRA/QLoRA với Unsloth + TRL trên GPU Colab T4, theo dõi loss train/val, dừng sớm, lưu adapter; bước 5b tùy chọn DPO chống bịa trích dẫn. Dùng khi làm bước 5, chỉnh siêu tham số, train lại, hoặc chuẩn bị notebook train.
 ---
 
 # Bước 5 — Fine-tune LoRA (+ 5b DPO tùy chọn)
 
-Máy local không có GPU → train trong `notebooks/05_train.ipynb` (chạy được cả Kaggle lẫn Colab, T4 16 GB). Notebook mỏng: cài unsloth, lấy `poc-bundle.zip` (Kaggle dataset / Drive), gọi `src/poc/steps/s05_train.py`, nén adapter + metrics.
+Máy local không có GPU → train trong `notebooks/05_train.ipynb` (Colab, T4 16 GB). Notebook mỏng: cài unsloth, lấy `poc-bundle.zip` (Google Drive), gọi `src/poc/steps/s05_train.py`, nén adapter + metrics.
 
 ## Trước khi train
 - Model gốc: `Qwen/Qwen3-4B-Instruct-2507` (đã xác minh bước 0, Apache-2.0, không gated). Bản 4-bit `unsloth/Qwen3-4B-Instruct-2507-unsloth-bnb-4bit` dùng cho QLoRA trên T4.

@@ -38,7 +38,7 @@ hdpl:
 # Bước 2 — tập test thực tế từ cổng hỏi đáp BHXH (chỉ trang công khai).
 bhxh:
   base_url: https://baohiemxahoi.gov.vn/hoidap/Pages/default.aspx
-  user_agent: "fine-tuning-poc/0.1 (internal research, non-commercial; 1 req/s)"
+  user_agent: "fine-tuning-poc/0.1 (non-commercial; 1 req/s)"
   delay_seconds: 1.0
   # Câu trả lời trên cổng có từ 2016 đến ~5/2025; bỏ 2016–2018 vì hồi đó nhiều câu chép lại từ chinhphu.vn, chưa phải hỏi đáp trực tiếp.
   from_date: "01/01/2019"
@@ -212,13 +212,3 @@ demo:
       - "Điều kiện sức khỏe để được hưởng chế độ hưu trí trước khi đủ tuổi nghỉ hưu theo quy định"
       - "E muốn rút BHXH 1 lần. E nghỉ từ 5/2022-đến nay dc gần 1 năm. E có đi cty và xin hoãn đíng BHXH 2-3 tháng để e rút BHXH. Nheng cty k đồng ý. Và e làm dc ở cty mới 9 công thực tế. Vậy nếu bây giờ e nghỉ thì tháng này cty có đóng BHXH tiếp cho e k và e có dc rút BHXH 1 lần vào tháng 5 -2023 k ạ. Mã số BHXH của e là4841605226"
       - "Tôi đóng BHXH bắt buộc (từ 3.2004) đến thời điểm hiện tại là 20 năm. Trong 20 năm đó tôi có nghỉ thai sản 2 lần (tổng hết 11 tháng). Nếu bây giờ tôi nghỉ tôi còn đc lãnh BHXH 1 lần không. Hay vẫn bị chốt huu"
-
-# Triển khai dịch vụ API (src/poc/deploy/): model chạy bằng Ollama, tìm luật và kiểm tra trích dẫn chạy trong API Python.
-deploy:
-  ollama_url: http://localhost:11434
-  ollama_model: luat-poc
-  # Q8_0: gần như không đổi so với fp16 mà nhẹ một nửa; Q4 làm model 0,6B kém đi rõ hơn.
-  quantize: q8_0
-  # Prompt (lời dặn + 5 điều luật + câu hỏi) khoảng 3.000 token, dài nhất ~6.000 như lúc train, cộng 1.024 token trả lời.
-  # Ollama mặc định chỉ 4.096 và tự cắt prompt dài hơn mà không báo lỗi.
-  num_ctx: 8192

@@ -2,7 +2,7 @@
 
 | Bước | Nội dung | Trạng thái | Ngày | Báo cáo | Quyết định đang chờ |
 |---|---|---|---|---|---|
-| 0 | Thiết lập môi trường | Hoàn thành | 2026-12-01 | [step-00](step-00-moi-truong.md) | Đã chốt: Kaggle |
+| 0 | Thiết lập môi trường | Hoàn thành | 2026-12-01 | [step-00](step-00-moi-truong.md) | Đã chốt: Colab |
 | 1 | Dữ liệu train hdpl | Hoàn thành | 2026-11-30 | [step-01](step-01-du-lieu-hdpl.md) | Đã chốt: bỏ cặp trích luật đã bị thay thế; chưa dùng dữ liệu 2025–2026; giới hạn số cặp mỗi điều luật (làm ở 1.1); giữ nguyên ngưỡng lọc |
 | 1.1 | Cân bằng tập train (3.000 cặp) | Hoàn thành | 2026-11-30 | đã gỡ báo cáo chi tiết, tóm tắt trong [step-08](step-08-tong-ket.md) | Theo dõi: thiếu mẫu ốm đau–thai sản, BHXH một lần |
 | 2 | Tập test thực tế BHXH (590 câu) | Hoàn thành | 2026-11-30 | [step-02](step-02-tap-test-bhxh.md) | Đã chốt: Test 2 chỉ chấm hành vi (đáp án theo luật cũ); dùng toàn bộ 326 câu tập phụ |

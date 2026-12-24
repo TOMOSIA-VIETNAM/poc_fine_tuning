@@ -8,7 +8,7 @@ description: Bước 4 (baseline) và Bước 6 (sau fine-tune) của POC — si
 Chỉ 2 hệ thống: `base` (Qwen3-4B-Instruct-2507 gốc) và `ft` (sau fine-tune; thêm `ft_dpo` nếu làm 5b). **Không dùng API, không dùng LLM-as-judge.**
 
 ## Sinh câu trả lời (GPU)
-`notebooks/04_generate_kaggle.ipynb` (Kaggle T4, đã chốt) gọi `s04_generate.py`: transformers fp16, cùng system prompt + chat template, greedy, `max_new_tokens` 1.024 (config `generate`) → `outputs/predictions/<system>__<testset>.jsonl` (`id, system, answer, tokens_out, finish, latency_s`). Ghi nối từng batch, chạy lại tự bỏ qua câu đã có. Đưa code + eval lên Kaggle bằng gói `outputs/kaggle/poc-bundle.zip` (dataset Private). Cùng notebook tính luôn **perplexity của câu trả lời tham chiếu** dưới mỗi model (rẻ, cho thấy model đã "quen" văn phong/kiến thức đáp án chưa).
+`notebooks/04_generate_colab.ipynb` (Colab T4) gọi `s04_generate.py`: transformers fp16, cùng system prompt + chat template, greedy, `max_new_tokens` 1.024 (config `generate`) → `outputs/predictions/<system>__<testset>.jsonl` (`id, system, answer, tokens_out, finish, latency_s`). Ghi nối từng batch, chạy lại tự bỏ qua câu đã có. Đưa code + eval lên Colab bằng gói `outputs/colab/poc-bundle.zip` (qua Google Drive). Cùng notebook tính luôn **perplexity của câu trả lời tham chiếu** dưới mỗi model (rẻ, cho thấy model đã "quen" văn phong/kiến thức đáp án chưa).
 
 ## Chấm tự động (local, `s04_score.py` — bước 6 chạy lại script này)
 | Chỉ số | Cách tính | Ý nghĩa |

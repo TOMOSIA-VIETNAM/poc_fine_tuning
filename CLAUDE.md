@@ -13,7 +13,7 @@ Model nhận câu hỏi đời thường → trả lời đúng ý, ngắn gọn
 ## Dữ liệu (đã chốt)
 | Tập | Nguồn | Ghi chú |
 |---|---|---|
-| Train / Val / Test 1 | HF `tmquan/thuvienphapluat-vn-hdpl` (config `documents`), lĩnh vực `Lao động - Tiền lương` + `Bảo hiểm` | Chia **theo thời gian** (train ≤ 2024, val/test 2025–2026), loại gần trùng giữa các tập. License "other" — nội dung © thuvienphapluat.vn, chỉ dùng nghiên cứu nội bộ |
+| Train / Val / Test 1 | HF `tmquan/thuvienphapluat-vn-hdpl` (config `documents`), lĩnh vực `Lao động - Tiền lương` + `Bảo hiểm` | Chia **theo thời gian** (train ≤ 2024, val/test 2025–2026), loại gần trùng giữa các tập. License "other" — nội dung © thuvienphapluat.vn |
 | Test 2 (thực tế) | Cổng hỏi đáp BHXH VN `baohiemxahoi.gov.vn/hoidap` | Câu hỏi thật của người dân, đã ẩn danh. 590 câu (2019–4/2025): 264 chính sách = Test 2 chính, 326 tra hồ sơ/chuyển nơi khác = tập phụ chỉ đường. Tải ≤ 1 request/giây. Đáp án theo luật trước 7/2025. Ghi nguồn khi dùng lại |
 | Câu hỏi thật thêm cho train + tập thử (từ vòng 3) | Cổng BHXH, 1.471 câu **khác** 590 câu test (`bhxh_extra.parquet`) | Đã ẩn danh, loại gần trùng Test 2. Đáp án dựa vào luật cũ không dùng để train. Tập thử `eval_dev` (360 câu) dùng để chọn model; test chỉ chạy khi tập thử đạt ngưỡng |
 | Kho điều luật (từ Bước 6.1) | Trang văn bản công khai của `vanban.org` | Chỉ lấy nguyên văn luật, nghị định, thông tư cấp trung ương **đang có hiệu lực**; không lấy tóm tắt/chú giải của trang, không gọi `/api/`. Tối đa 1 trang / 2 giây. Trang là của công ty tư nhân và có chỗ chưa cập nhật (vd. Điều 139 Bộ luật Lao động) → **đối chiếu sửa đổi từng văn bản**, sửa tay ghi trong config. Ghi nguồn VanBan.org |
@@ -58,7 +58,7 @@ Quy tắc bắt buộc:
 
 ## Môi trường & phần cứng
 - Máy local: MacBook Intel i5, 8 GB RAM, **không có GPU** → chỉ chạy xử lý dữ liệu, chấm điểm, vẽ báo cáo.
-- Train và sinh câu trả lời của model nhỏ: **Google Colab / Kaggle (GPU T4)** qua notebook trong `notebooks/`. Notebook chỉ chứa phần cần GPU, gọi lại code trong `src/poc/`.
+- Train và sinh câu trả lời của model nhỏ: **Google Colab (GPU T4)** qua notebook trong `notebooks/`. Notebook chỉ chứa phần cần GPU, gọi lại code trong `src/poc/`.
 - Model gốc (đã chốt): `Qwen/Qwen3-4B-Instruct-2507` — Apache-2.0, không gated, tiếng Việt nằm trong danh sách ngôn ngữ Qwen3 hỗ trợ. Chọn thay Llama 3.2 3B vì model gốc đã khá tiếng Việt → mức cải thiện đo được phản ánh kỹ năng trả lời luật, không lẫn với việc học tiếng Việt.
 - **Không dùng API bên ngoài** (Anthropic, OpenAI…). Đánh giá bằng chỉ số tự động + chấm tay mù (blind) một mẫu nhỏ.
 

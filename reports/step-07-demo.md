@@ -98,7 +98,7 @@ Cùng một nội dung, đổi cách hỏi là đổi từ từ chối sang tr�
 | 6–8 | Giới hạn: câu hỏi thật kể hoàn cảnh riêng thì cả hai bản thường không trả lời được (12/40 câu đọc tay cả hai đều không đạt, cả 12 là câu hỏi thật), bản vòng 3 có lúc kết luận chắc chắn mà sai; cứ khoảng 10 câu Có/Không thì 4 câu sai | Nhóm "Cả hai bản chưa trả lời được" |
 | 8–10 | Số đo (bản vòng 3 so với bản gốc): xử lý đúng câu không nên trả lời 46,4% lên 93,6%; nêu đúng Điều 26,2% lên 49,4%; đúng ý chính khi đọc 40 câu 22,5% lên 40,0%, riêng câu hỏi thật chỉ đúng 2/20 | |
 
-Nguồn: nguyên văn luật lấy từ VanBan.org; dữ liệu từ Cổng TTĐT BHXH Việt Nam và thuvienphapluat.vn (nghiên cứu nội bộ).
+Nguồn: nguyên văn luật lấy từ VanBan.org; dữ liệu từ Cổng TTĐT BHXH Việt Nam và thuvienphapluat.vn.
 
 ## Cách chạy
 1. Mở `notebooks/demo_colab.ipynb` trên Colab (*File → Upload notebook*), chọn *Runtime → Change runtime type → T4 GPU*.

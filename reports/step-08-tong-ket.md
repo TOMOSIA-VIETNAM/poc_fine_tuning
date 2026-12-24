@@ -7,7 +7,7 @@
 - **Fine-tune dạy được hành vi.** Bản gốc viết đúng khuôn 6/332 câu, bản fine-tune 313/332. Bản gốc xử lý đúng 46% câu không nên trả lời (tra hồ sơ, ngoài lĩnh vực, luật ngoài kho), bản fine-tune 94%.
 - **Fine-tune giúp nêu đúng Điều khi điều đúng đã có trong prompt:** trên 85 câu như vậy, tỉ lệ nêu đúng Điều tăng từ 35% lên 72%. Tỉ lệ nêu một Điều không có trong 5 điều được đưa (dấu hiệu bịa) giảm từ 11,6% xuống 0,6%.
 - **Fine-tune không dạy được việc áp luật vào hoàn cảnh cụ thể.** Với câu hỏi thật của người dân, bản fine-tune chỉ đúng ý chính 2/20 câu. Với câu Có/Không, có 14/22 cặp câu có đáp án ngược nhau nhưng model đưa cùng một kết luận cho cả hai câu.
-- Phần cần GPU chạy trên Colab/Kaggle T4: train một vòng mất 1,5–2 giờ. Adapter nặng khoảng 40 MB. Demo chạy được trên Colab, mỗi câu trả lời mất 3–30 giây.
+- Phần cần GPU chạy trên Colab T4: train một vòng mất 1,5–2 giờ. Adapter nặng khoảng 40 MB. Demo chạy được trên Colab, mỗi câu trả lời mất 3–30 giây.
 
 ## Luồng của POC
 ```mermaid
@@ -229,7 +229,7 @@ Báo cáo chi tiết của các hướng này đã được gỡ khỏi thư m�
 
 | Hướng | Kết quả | Vì sao bỏ |
 |---|---|---|
-| Fine-tune `Qwen3-4B-Instruct` không có kho luật, 3 vòng (`sft_v1`–`sft_v3`), QLoRA trên Kaggle T4 | Bản tốt nhất trượt 3/6 ngưỡng của tập thử: từ chối nhầm 32,7% câu chính sách thật, lặp không dừng 9,6%, trả lời trọn vẹn 67,6%. Chỉ 3,6% câu nêu đúng Điều của đáp án. Model gốc dùng prompt chi tiết trả lời trọn vẹn 89,2% | Fine-tune không làm model nhớ đúng điều luật; model gốc với prompt tốt ngang hoặc hơn. Đây là lý do thêm kho luật |
+| Fine-tune `Qwen3-4B-Instruct` không có kho luật, 3 vòng (`sft_v1`–`sft_v3`), QLoRA trên GPU T4 | Bản tốt nhất trượt 3/6 ngưỡng của tập thử: từ chối nhầm 32,7% câu chính sách thật, lặp không dừng 9,6%, trả lời trọn vẹn 67,6%. Chỉ 3,6% câu nêu đúng Điều của đáp án. Model gốc dùng prompt chi tiết trả lời trọn vẹn 89,2% | Fine-tune không làm model nhớ đúng điều luật; model gốc với prompt tốt ngang hoặc hơn. Đây là lý do thêm kho luật |
 | Model 4B gốc + kho luật (Bước 6.2) | Nêu đúng Điều 80,4% trên 102 câu; `sft_v3` + kho 67,6–69,6%; chưa có kho chỉ 1–2%. Đọc tay: đúng 19/20 câu tiêu đề, 6/20 câu hỏi thật | Không còn chỗ để fine-tune 4B hơn bản gốc. Chuyển sang so model 0,6B |
 | Fine-tune 0,6B để viết lại câu hỏi trước khi tìm luật (Bước 6.3), 2 vòng | Vòng 1: tìm trúng 66,4% lên 75,4%, chưa đạt ngưỡng tăng 10 điểm, kém model 4B (82,8%). Vòng 2: 70,8% xuống 66,4% | Không đạt ngưỡng. Luồng cuối tìm luật bằng đúng câu người dân gõ |
 | Vòng 4 của luồng 0,6B: dạy khuôn "Luật quy định / Trường hợp của bạn / So sánh / Kết luận" | Đạt 3/4 ngưỡng. 9/20 cặp đúng cả hai câu (ngưỡng 10). 13/29 câu kết luận đúng có phép so sai. Câu hỏi thật đúng 1/20 | Không đạt ngưỡng đã chốt trước khi train. Model viết đúng khuôn so sánh nhưng so sai, tức là học hình thức chứ không học suy luận |
@@ -246,10 +246,9 @@ Báo cáo chi tiết của các hướng này đã được gỡ khỏi thư m�
 2. **Mở rộng kho:** thêm các nghị định và thông tư hướng dẫn hai luật, mỗi văn bản đều đối chiếu sửa đổi.
 3. **Model lớn hơn cho phần suy luận** (4B trở lên), giữ fine-tune cho hành vi. Model 4B gốc + kho đã đúng 6/20 câu hỏi thật, so với 2/20 của 0,6B fine-tune.
 4. **DPO hoặc RL chỉ khi có bộ chấm nội dung đáng tin**, ví dụ một bộ câu đo có đáp án do chuyên gia kiểm tra.
-5. Đo lại chất lượng bản GGUF (bản nén để chạy bằng Ollama) trước khi dùng thay bản đã đo.
 
 ## Quyết định cần chốt
 Không. POC đã trả lời câu hỏi đặt ra. Nếu đi tiếp, nên bắt đầu từ hướng 1 và 2.
 
 ## Nguồn dữ liệu
-Hỏi đáp pháp luật: thuvienphapluat.vn (qua bộ dữ liệu `tmquan/thuvienphapluat-vn-hdpl`, chỉ dùng nghiên cứu nội bộ) · Câu hỏi thật: Cổng TTĐT BHXH Việt Nam (đã ẩn danh) · Văn bản luật: VanBan.org · Danh mục văn bản để kiểm tra trích dẫn: `th1nhng0/vietnamese-legal-documents`.
+Hỏi đáp pháp luật: thuvienphapluat.vn (qua bộ dữ liệu `tmquan/thuvienphapluat-vn-hdpl`) · Câu hỏi thật: Cổng TTĐT BHXH Việt Nam (đã ẩn danh) · Văn bản luật: VanBan.org · Danh mục văn bản để kiểm tra trích dẫn: `th1nhng0/vietnamese-legal-documents`.

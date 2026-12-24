@@ -108,7 +108,7 @@ Dặn trong prompt có tác dụng (từ 12,5% lên 47,5%) nhưng chưa đủ. M
 - Nhóm "căn cứ ở luật khác" chọn bằng từ khóa, nên có vài câu trả lời được một phần từ hai luật trong kho.
 - Đáp án gốc của câu hỏi thật theo luật cũ. Khi đọc, mình đối chiếu với luật hiện hành trong kho.
 
-Nguồn: nguyên văn luật lấy từ VanBan.org; câu hỏi từ Cổng TTĐT BHXH Việt Nam và thuvienphapluat.vn (nghiên cứu nội bộ).
+Nguồn: nguyên văn luật lấy từ VanBan.org; câu hỏi từ Cổng TTĐT BHXH Việt Nam và thuvienphapluat.vn.
 
 ## Quyết định
 **Đi tiếp với bản nào?** Người dùng chốt ngày 2026-12-03: chưa dựng demo ngay. Trước đó thử fine-tune một model nhỏ (`Qwen3-0.6B`) cho riêng việc viết lại câu hỏi để tìm luật, vì đây là kỹ năng chuyển lời nói đời thường sang từ ngữ luật, không cần nhớ luật. Phần trả lời vẫn dùng model gốc + kho.

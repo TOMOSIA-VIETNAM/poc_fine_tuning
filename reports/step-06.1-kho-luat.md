@@ -74,7 +74,7 @@ Với câu thật, chỉ dùng nghĩa đạt 69,2%, cao hơn cách ghép (63,5%)
 - Chỉ đo các câu có điều đúng nằm trong hai luật. Câu về BHYT, thất nghiệp, tai nạn lao động chưa có trong kho, nên con số này **không phải** tỉ lệ trả lời được trên toàn bộ câu hỏi.
 - Đã kiểm tra đủ số điều và các sửa đổi tìm thấy, nhưng chưa so từng chữ với bản gốc trên Công báo.
 
-Nguồn: nguyên văn luật lấy từ VanBan.org; câu hỏi từ Cổng TTĐT BHXH Việt Nam và thuvienphapluat.vn (nghiên cứu nội bộ).
+Nguồn: nguyên văn luật lấy từ VanBan.org; câu hỏi từ Cổng TTĐT BHXH Việt Nam và thuvienphapluat.vn.
 
 ## Quyết định
 **Tìm kiếm chưa đạt ngưỡng 70% ở câu hỏi thật. Làm gì tiếp?** Người dùng đã chốt ngày 2026-12-03: cho model viết lại câu hỏi trước khi tìm.
@@ -91,6 +91,6 @@ Viết lại câu hỏi là bước chung nằm trước phần tìm kiếm. Mod
 Đã chuẩn bị:
 - 50 câu hỏi thật mới, nằm ngoài tập thử và ngoài Test 2, gán nhãn theo cùng quy tắc. Các câu này dùng để **chọn** cách tìm, 52 câu cũ chỉ để **đo**. Với cách tìm hiện tại, 50 câu mới đạt 74%, cao hơn 52 câu cũ (63,5%). Chênh lệch này nằm trong sai số của mẫu nhỏ.
 - Prompt viết lại câu hỏi, với ba ví dụ tự viết không lấy từ tập thử.
-- Notebook và gói `outputs/kaggle/poc-search-bundle.zip` cho 645 câu hỏi.
+- Notebook Colab và gói dữ liệu cho 645 câu hỏi.
 
 Đã chạy xong, câu hỏi thật đạt 86,5%. Báo cáo chi tiết của lần này đã gỡ khi dọn dự án. Luồng cuối không viết lại câu hỏi mà tìm bằng đúng câu người dân gõ, xem [step-08-tong-ket.md](step-08-tong-ket.md).

@@ -80,7 +80,7 @@ Ngoài ra có lỗi hiểu sai luật. Ví dụ: nghỉ việc tháng 3/2020, si
 - Chấm tự động không biết nội dung đúng hay sai. Câu chỉ ghi đúng Điều mà không giải thích vẫn được tính là trúng.
 - Chế độ suy nghĩ của Qwen3 đang tắt và model sinh theo cách chọn từ chắc nhất (greedy). Bật suy nghĩ có thể khiến bản gốc tốt hơn, nhưng chậm hơn nhiều và chưa được đo.
 
-Nguồn: nguyên văn luật lấy từ VanBan.org; câu hỏi từ Cổng TTĐT BHXH Việt Nam và thuvienphapluat.vn (nghiên cứu nội bộ).
+Nguồn: nguyên văn luật lấy từ VanBan.org; câu hỏi từ Cổng TTĐT BHXH Việt Nam và thuvienphapluat.vn.
 
 ## Quyết định đã chốt (2026-12-04)
 ### Bản fine-tune phải đạt mức nào thì coi là thành công?

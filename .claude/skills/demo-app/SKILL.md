@@ -10,7 +10,7 @@ Mục tiêu: người xem gõ câu hỏi → thấy câu trả lời của model
 ## Cách chạy model (máy local không có GPU)
 Chọn một, ghi rõ trong báo cáo:
 - A. **GGUF Q4 + llama.cpp/Ollama trên CPU local:** không tốn GPU, nhưng chậm (model 4B trên i5 8 GB có thể vài token/giây) → cân nhắc dùng bản 1.7B cho demo.
-- B. **Chạy trên Colab/Kaggle GPU** và mở giao diện Gradio bằng link share tạm thời: nhanh, nhưng phiên có giới hạn thời gian.
+- B. **Chạy trên Colab GPU** và mở giao diện Gradio bằng link share tạm thời: nhanh, nhưng phiên có giới hạn thời gian.
 Khuyến nghị: B cho buổi demo trực tiếp, A làm phương án dự phòng.
 
 ## Giao diện (Gradio, một file `src/poc/demo/app.py`)

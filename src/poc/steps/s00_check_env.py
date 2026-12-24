@@ -33,7 +33,7 @@ def hardware() -> dict:
         "machine": platform.machine(),
         "cpu": sysctl("machdep.cpu.brand_string"),
         "ram_gb": round(int(mem) / 2**30, 1) if mem.isdigit() else None,
-        # Không có CUDA trên Mac; MPS chỉ có ở Apple Silicon → máy Intel phải train trên Colab/Kaggle.
+        # Không có CUDA trên Mac; MPS chỉ có ở Apple Silicon → máy Intel phải train trên Colab.
         "gpu_for_training": platform.machine() == "arm64",
         "disk_free_gb": round(shutil.disk_usage(ROOT).free / 2**30, 1),
     }
@@ -76,7 +76,7 @@ def main() -> None:
 
     hw = metrics["hardware"]
     print(f"Python {metrics['python']} | {hw['cpu']} | RAM {hw['ram_gb']} GB | disk trống {hw['disk_free_gb']} GB")
-    print("GPU để train local:", "có" if hw["gpu_for_training"] else "không → dùng Colab/Kaggle")
+    print("GPU để train local:", "có" if hw["gpu_for_training"] else "không → dùng Colab")
     for repo, r in metrics["dataset"].items():
         print(f"Dataset {repo}: " + (f"OK, {r['files']} file, {r['total_mb']} MB" if r["ok"] else r["error"]))
     for repo, r in metrics["base_model"].items():

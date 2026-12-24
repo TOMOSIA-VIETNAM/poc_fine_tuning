@@ -5,7 +5,7 @@
 - Môi trường local sẵn sàng cho xử lý dữ liệu và chấm điểm: Python 3.12.13 qua `uv`, đủ thư viện, còn 151,7 GB ổ đĩa.
 - Dataset train truy cập được; dung lượng thực sự cần tải chỉ **351,3 MB** (4 file `documents`), không phải ~7,9 GB của cả repo.
 - Model gốc đã chốt: `Qwen/Qwen3-4B-Instruct-2507` — tồn tại, Apache-2.0, không cần xin quyền (đổi từ Llama 3.2 3B vì Qwen3 hỗ trợ tiếng Việt tốt hơn).
-- **Máy không có GPU** (Intel i5, 8 GB RAM) → train và sinh câu trả lời chạy trên Colab/Kaggle.
+- **Máy không có GPU** (Intel i5, 8 GB RAM) → train và sinh câu trả lời chạy trên Colab.
 - POC **không dùng API bên ngoài**: chỉ so sánh model gốc vs model fine-tuned bằng chỉ số tự động + chấm tay mù.
 
 ## Luồng toàn POC và nơi chạy
@@ -16,7 +16,7 @@ flowchart LR
         S2["B2 · Test BHXH thật"] --> S3
         S4["B4/B6 · Chấm tự động<br/>+ phiếu chấm tay"]
     end
-    subgraph GPU["Kaggle / Colab (GPU T4)"]
+    subgraph GPU["Colab (GPU T4)"]
         T5["B5 · Fine-tune LoRA<br/>Qwen3-4B"] --> G["Sinh câu trả lời<br/>model gốc & fine-tuned"]
     end
     S3 -- "sft_train/val.jsonl" --> T5
@@ -51,8 +51,8 @@ flowchart TB
 |---|---|---|
 | Tải, làm sạch, chia dữ liệu (B1–B3) | Local | ~351 MB, pandas đủ nhanh nếu chỉ đọc cột cần |
 | Đếm token (B3) | Local | Chỉ cần tokenizer, chạy CPU |
-| Fine-tune LoRA (B5) | Kaggle/Colab T4 | QLoRA 4B cần GPU ~10–14 GB VRAM |
-| Sinh câu trả lời + perplexity (B4, B6) | Kaggle/Colab T4 | ~600 câu × 2 model; CPU i5 sẽ mất nhiều giờ |
+| Fine-tune LoRA (B5) | Colab T4 | QLoRA 4B cần GPU ~10–14 GB VRAM |
+| Sinh câu trả lời + perplexity (B4, B6) | Colab T4 | ~600 câu × 2 model; CPU i5 sẽ mất nhiều giờ |
 | Chấm tự động, phiếu chấm tay, biểu đồ, báo cáo | Local | |
 
 ## Phân tích & đánh giá
@@ -60,10 +60,10 @@ flowchart TB
 - **Tokenizer không phải vấn đề:** đo thử cùng một đoạn hỏi đáp (78 từ), Llama 3.2 cần 93 token tiếng Việt so với 73 token bản tiếng Anh (×1,27), Qwen3 cần 102 so với 78 (×1,31). Khác biệt giữa hai model về tiếng Việt nằm ở dữ liệu huấn luyện, không phải ở tokenizer.
 - **Không có LLM-as-judge** → chất lượng tổng thể dựa vào chấm tay mù ~60 câu; cần người chấm dành khoảng 1–2 giờ ở bước 6.
 - **8 GB RAM**: bước 1 chỉ đọc các cột cần và lọc lĩnh vực ngay khi đọc.
-- **Phụ thuộc Colab/Kaggle** là rủi ro tiến độ: notebook cần lưu checkpoint ra nơi lưu trữ ngoài để chạy tiếp được.
+- **Phụ thuộc Colab** là rủi ro tiến độ: notebook cần lưu checkpoint ra nơi lưu trữ ngoài để chạy tiếp được.
 
 ## Quyết định cần chốt
-1. **Nơi chạy GPU:** khuyến nghị **Kaggle** cho train (30 giờ GPU/tuần, phiên tối đa ~12 giờ), Colab làm dự phòng.
+1. **Nơi chạy GPU:** Google Colab (T4), dữ liệu và kết quả lưu trên Google Drive.
 2. **Người chấm tay** ở bước 4 (30 câu) và bước 6 (~60 cặp): bạn tự chấm hay có thêm người trong team?
 
 ## Bước tiếp theo

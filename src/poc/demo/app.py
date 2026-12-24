@@ -5,7 +5,7 @@ Chỉ nạp một model; bản gốc và bản fine-tune khác nhau ở chỗ t�
 Câu hỏi người xem gõ không được ghi lại ở đâu.
 Input : data/processed/laws.db, adapter fine-tune vòng 3 (đường dẫn ở demo.adapter), configs/poc.yaml (answer, laws, demo)
 
-Chạy trên Colab: notebooks/07_demo_colab.ipynb (mở link tạm thời)
+Chạy trên Colab: notebooks/demo_colab.ipynb (mở link tạm thời)
 Chạy trên máy : PYTHONPATH=src python -m poc.demo.app   (không có GPU cũng chạy được nhưng chậm)
 """
 import argparse
@@ -35,7 +35,7 @@ So sánh **Qwen3-0.6B gốc** với **chính nó sau fine-tune**. Hai bản nh�
 WARNING = """<div class="warn"><b>Bản thử nghiệm, không dùng để tư vấn thật.</b> Model có thể trả lời sai dù ghi đúng Điều, nhất là câu hỏi kể hoàn cảnh riêng.
 Kết luận "Có"/"Không" ở đầu câu trả lời của bản fine-tune chưa đáng tin: khi đo, cứ khoảng 10 câu Có/Không thì 4 câu kết luận sai.
 Hãy đối chiếu với nguyên văn điều luật ở cuối trang. Đừng nhập họ tên, số căn cước hay mã số BHXH thật.</div>"""
-SOURCES = """<small>Kho gồm Bộ luật Lao động 2019 và Luật Bảo hiểm xã hội 2024, nguyên văn lấy từ VanBan.org. Dữ liệu fine-tune: thuvienphapluat.vn và Cổng TTĐT BHXH Việt Nam (nghiên cứu nội bộ).
+SOURCES = """<small>Kho gồm Bộ luật Lao động 2019 và Luật Bảo hiểm xã hội 2024, nguyên văn lấy từ VanBan.org. Dữ liệu fine-tune: thuvienphapluat.vn và Cổng TTĐT BHXH Việt Nam.
 Trang không ghi lại câu hỏi bạn nhập.</small>"""
 THEME = gr.themes.Soft(primary_hue="blue", font=["system-ui", "sans-serif"])   # font mặc định của Gradio hiện chữ có dấu tiếng Việt khó đọc
 CSS = """
