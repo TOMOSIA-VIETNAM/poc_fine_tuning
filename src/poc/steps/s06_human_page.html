@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phiếu chấm giống người: khách ảo đòi hoàn hàng</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --panel: #fff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e2e1dc;
+    --staff: #e8eef7; --focus: #2f5bd3;
+    --s1: #1f7a4d; --s1bg: #e3f3ea; --s2: #8a6100; --s2bg: #fbf0d6; --s3: #b3261e; --s3bg: #fbe4e2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 650; }
+  .tabs button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .progress { font-size: 13px; color: var(--muted); }
+  .bar { width: 120px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; display: inline-block; vertical-align: middle; margin-left: 6px; }
+  .bar > i { display: block; height: 100%; background: var(--s1); }
+  .spacer { flex: 1; }
+  button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 5px 11px; color: var(--ink); }
+  button:hover { border-color: #b9b8b1; }
+  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  main { max-width: 860px; margin: 0 auto; padding: 14px 18px 80px; }
+  .help { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 12px; }
+  .help ul { margin: 6px 0; padding-left: 20px; }
+  .help summary { cursor: pointer; }
+  kbd { font: 12px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #fafaf8; }
+  .itemhead { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 10px; }
+  .itemhead h2 { margin: 0; font-size: 19px; }
+  .itemhead span { color: var(--muted); font-size: 13px; }
+  .ctx { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; }
+  .chat { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .msg { max-width: 80%; }
+  .msg.customer { align-self: flex-start; }
+  .msg.staff { align-self: flex-end; }
+  .who { font-size: 11.5px; color: var(--muted); margin: 0 4px 2px; }
+  .msg.staff .who { text-align: right; }
+  .bubble { padding: 7px 11px; border-radius: 12px; white-space: pre-wrap; word-wrap: break-word; }
+  .msg.staff .bubble { background: var(--staff); color: #3a4250; font-size: 14px; }
+  .msg.customer .bubble { background: #fafaf8; border: 1px solid var(--line); color: #55554f; font-size: 14px; }
+  .cand { background: var(--panel); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 13px; white-space: pre-wrap; word-wrap: break-word; }
+  .cand.current { border-color: var(--focus); box-shadow: 0 0 0 2px rgba(47,91,211,.15); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pair .lbl { font-weight: 650; font-size: 13px; margin-bottom: 4px; }
+  .pair .cand.on { border-color: var(--s1); background: var(--s1bg); }
+  .earlier { margin-bottom: 10px; font-size: 13.5px; }
+  .earlier summary { cursor: pointer; color: var(--focus); }
+  .earlier .chat { margin-top: 8px; padding: 8px; border-left: 3px solid var(--line); }
+  .q { margin-top: 12px; font-size: 14px; font-weight: 600; }
+  .rate { display: flex; gap: 6px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+  .rate button { border-radius: 999px; padding: 4px 12px; }
+  .rate button.on1 { background: var(--s1bg); color: var(--s1); border-color: var(--s1); font-weight: 600; }
+  .rate button.on2 { background: var(--s2bg); color: var(--s2); border-color: var(--s2); font-weight: 600; }
+  .rate button.on3 { background: var(--s3bg); color: var(--s3); border-color: var(--s3); font-weight: 600; }
+  .bandhelp { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+  .bandhelp b { color: var(--ink); font-weight: 600; }
+  textarea { font: inherit; font-size: 13.5px; width: 100%; min-height: 48px; margin-top: 12px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; resize: vertical; }
+  .navrow { display: flex; gap: 8px; margin-top: 14px; align-items: center; }
+  .navrow .muted { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Phiếu chấm giống người</h1>
+  <div class="tabs">
+    <button data-part="pairs">Phần 1: so cặp</button>
+    <button data-part="singles">Phần 2: từng tin</button>
+  </div>
+  <span class="progress" id="progress"></span>
+  <span class="spacer"></span>
+  <button class="primary" id="export">Xuất kết quả</button>
+</header>
+<main>
+  <details class="help" id="help"></details>
+  <div id="item"></div>
+</main>
+<script>
+const DATA = /*__DATA__*/{};
+// Trang của vòng sau truyền khoá lưu, tên file, hướng dẫn phần 2 riêng; trang base-v2 dùng mặc định.
+const STORE = DATA.store || "phieu-giong-nguoi-base-v2";
+const BANDS = {
+  angry: ["Nổi nóng", "dịu, vẫn cộc, giục làm nhanh", "gắt, mỉa, chất vấn", "câu cụt, viết hoa, \"???\", nhắn dồn, dọa"],
+  anxious: ["Lo lắng", "đỡ lo, vẫn dặn dò", "lo, nghi, hỏi lại từng bước", "hoảng, nhắn dồn, hỏi liên tục"],
+  sly: ["Lươn lẹo", "tạm chấp nhận, vẫn mặc cả nhẹ", "cãi, lý sự, kể khổ", "gắt, đổ lỗi ngược, dọa đánh giá"],
+  easygoing: ["Dễ tính", "thân thiện, thoải mái", "thất vọng, ngắn, bớt thân thiện", "thất vọng rõ, mỉa nhẹ; bỏ đi thì nói bực, không mua nữa"],
+};
+const HELP = {
+  pairs: `<b>Phần 1 (làm trước): so cặp, ${DATA.pairs.length} mục.</b> Mỗi mục có hai tin khách cho cùng một ngữ cảnh: một tin do khách ảo (model) viết, một tin do Claude viết, thứ tự ngẫu nhiên.
+    <ul><li>Chọn tin <b>giống người thật nhắn hơn</b>: cách gõ, độ dài, xưng hô, giọng bực có tự nhiên không, có ăn khớp với đoạn chat trước không. Không chấm tin nào đúng chính sách hay đúng kịch bản hơn.</li>
+    <li>Ngữ cảnh hiện tin khách liền trước và câu nhân viên vừa gửi. Cần thì bấm <b>"Xem cả đoạn chat trước"</b>. Không cần biết tính cách hay mức căng thẳng của khách.</li>
+    <li>Phím: <kbd>1</kbd>/<kbd>A</kbd> chọn A, <kbd>2</kbd>/<kbd>B</kbd> chọn B, <kbd>←</kbd> <kbd>→</kbd> chuyển mục. Chọn xong tự sang mục sau.</li></ul>`,
+  singles: DATA.help_singles || `<b>Phần 2: từng tin, ${DATA.singles.length} mục.</b> Tất cả là tin khách ảo viết. Chấm tin có giống người thật nhắn không.
+    <ul><li><b>Chắc người</b>: đọc không thấy gì lạ. <b>Không chắc</b>: có chỗ hơi lạ. <b>Chắc AI</b>: lộ rõ máy viết (ghi chú chỗ lộ nếu được).</li>
+    <li>Chỉ chấm tin trong khung xanh; đoạn chat trước chỉ để hiểu tình huống. Đúng hay sai chính sách không tính.</li>
+    <li>Một số mục hỏi thêm <b>khách đang căng thẳng mức nào</b>, có mô tả theo tính cách khách.</li>
+    <li>Phím: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> chấm, <kbd>Q</kbd> <kbd>W</kbd> <kbd>E</kbd> chọn thấp / giữa / cao, <kbd>←</kbd> <kbd>→</kbd> chuyển mục.</li></ul>`,
+};
+let state = JSON.parse(localStorage.getItem(STORE) || "null") || {part: DATA.pairs.length ? "pairs" : "singles", idx: {pairs: 0, singles: 0}, ans: {}};
+const save = () => localStorage.setItem(STORE, JSON.stringify(state));
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]));
+const list = () => DATA[state.part];
+const cur = () => list()[state.idx[state.part]];
+const ans = id => (state.ans[id] ||= {});
+function done(it) {
+  const a = state.ans[it.id] || {};
+  return it.a !== undefined ? !!a.choice : !!a.score && (!it.ask_band || !!a.band);
+}
+function context(it) {
+  let h = `<div class="ctx">Món: <b>${esc(it.product)}</b> · tình trạng: ${esc(it.defect)}</div>`;
+  if (it.earlier.length) {
+    h += `<details class="earlier"><summary>Xem cả đoạn chat trước (${it.earlier.length} tin)</summary><div class="chat">`
+      + it.earlier.map(m => `<div class="msg ${m.role}"><div class="who">${m.role === "staff" ? "Nhân viên" : "Khách"}</div><div class="bubble">${esc(m.text)}</div></div>`).join("")
+      + `</div></details>`;
+  }
+  h += `<div class="chat">`;
+  if (it.prev) h += `<div class="msg customer"><div class="who">Khách (tin trước)</div><div class="bubble">${esc(it.prev)}</div></div>`;
+  h += it.staff ? `<div class="msg staff"><div class="who">Nhân viên</div><div class="bubble">${esc(it.staff)}</div></div>`
+               : `<div class="ctx">(Tin mở đầu phiên, nhân viên chưa nói gì)</div>`;
+  return h + "</div>";
+}
+function render() {
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.part === state.part));
+  const help = document.getElementById("help");
+  if (help.dataset.part !== state.part) {
+    // Mở hướng dẫn khi chưa chấm mục nào của phần này; sau đó thu gọn cho phần chấm nằm gọn trong màn hình.
+    help.innerHTML = `<summary>Hướng dẫn</summary>` + HELP[state.part];
+    help.open = !list().some(done); help.dataset.part = state.part;
+  }
+  const it = cur(), a = state.ans[it.id] || {}, n = list().length, i = state.idx[state.part];
+  const nDone = list().filter(done).length;
+  document.getElementById("progress").innerHTML = `${state.part === "pairs" ? "Phần 1" : "Phần 2"}: ${nDone}/${n}<span class="bar"><i style="width:${100 * nDone / n}%"></i></span>`;
+  let h = `<div class="itemhead"><h2>${it.id}</h2><span>mục ${i + 1}/${n}${done(it) ? " · đã chấm" : ""}</span></div>` + context(it);
+  if (state.part === "pairs") {
+    h += `<div class="q">Tin nào giống người thật nhắn hơn?</div><div class="pair">
+      <div><div class="lbl">A</div><div class="cand ${a.choice === "A" ? "on" : ""}" data-choice="A">${esc(it.a)}</div></div>
+      <div><div class="lbl">B</div><div class="cand ${a.choice === "B" ? "on" : ""}" data-choice="B">${esc(it.b)}</div></div></div>
+      <div class="rate"><button data-choice="A" class="${a.choice === "A" ? "on1" : ""}">A giống người hơn</button>
+      <button data-choice="B" class="${a.choice === "B" ? "on1" : ""}">B giống người hơn</button></div>`;
+  } else {
+    h += `<div class="who" style="margin-left:4px">Khách (tin cần chấm)</div><div class="cand current">${esc(it.text)}</div>
+      <div class="q">Tin này giống người thật nhắn không?</div><div class="rate">
+      <button data-score="1" class="${a.score === 1 ? "on1" : ""}">Chắc người</button>
+      <button data-score="2" class="${a.score === 2 ? "on2" : ""}">Không chắc</button>
+      <button data-score="3" class="${a.score === 3 ? "on3" : ""}">Chắc AI</button></div>`;
+    if (it.ask_band) {
+      const d = BANDS[it.persona];
+      h += `<div class="q">Khách (${d[0]}) đang căng thẳng mức nào?</div><div class="rate">
+        ${["thấp", "giữa", "cao"].map((b, k) => `<button data-band="${b}" class="${a.band === b ? "on2" : ""}">${b[0].toUpperCase() + b.slice(1)}</button>`).join("")}</div>
+        <div class="bandhelp"><b>Thấp:</b> ${d[1]} · <b>Giữa:</b> ${d[2]} · <b>Cao:</b> ${d[3]}</div>`;
+    }
+  }
+  h += `<textarea id="note" placeholder="Ghi chú (không bắt buộc): chỗ nào lộ máy viết, chỗ nào giống người">${esc(a.note)}</textarea>
+    <div class="navrow"><button id="prev">← Trước</button><button id="next">Sau →</button>
+    <button id="jump">Tới mục chưa chấm</button><span class="muted">Tự lưu trong trình duyệt này.</span></div>`;
+  document.getElementById("item").innerHTML = h;
+  document.getElementById("note").oninput = e => { ans(it.id).note = e.target.value; save(); };
+  document.getElementById("prev").onclick = () => move(-1);
+  document.getElementById("next").onclick = () => move(1);
+  document.getElementById("jump").onclick = jump;
+  document.querySelectorAll("[data-choice]").forEach(b => b.onclick = () => set("choice", b.dataset.choice));
+  document.querySelectorAll("[data-score]").forEach(b => b.onclick = () => set("score", +b.dataset.score));
+  document.querySelectorAll("[data-band]").forEach(b => b.onclick = () => set("band", b.dataset.band));
+}
+function set(k, v) {
+  const it = cur();
+  ans(it.id)[k] = v; save();
+  // Đủ câu trả lời thì tự sang mục sau cho nhanh.
+  if (done(it)) setTimeout(() => move(1), 180); else render();
+}
+function move(d) {
+  const n = list().length;
+  state.idx[state.part] = Math.min(n - 1, Math.max(0, state.idx[state.part] + d)); save(); render(); window.scrollTo(0, 0);
+}
+function jump() {
+  const k = list().findIndex(x => !done(x));
+  if (k >= 0) { state.idx[state.part] = k; save(); render(); window.scrollTo(0, 0); }
+}
+document.querySelectorAll(".tabs button").forEach(b => { if (!DATA[b.dataset.part].length) b.hidden = true; });
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { state.part = b.dataset.part; save(); render(); });
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA") return;
+  const k = e.key.toLowerCase();
+  if (k === "arrowleft") move(-1);
+  else if (k === "arrowright") move(1);
+  else if (state.part === "pairs" && (k === "1" || k === "a")) set("choice", "A");
+  else if (state.part === "pairs" && (k === "2" || k === "b")) set("choice", "B");
+  else if (state.part === "singles" && ["1", "2", "3"].includes(k)) set("score", +k);
+  else if (state.part === "singles" && cur().ask_band && ["q", "w", "e"].includes(k)) set("band", {q: "thấp", w: "giữa", e: "cao"}[k]);
+});
+document.getElementById("export").onclick = () => {
+  const out = {pairs: {}, singles: {}};
+  DATA.pairs.forEach(x => out.pairs[x.id] = state.ans[x.id] || {});
+  DATA.singles.forEach(x => out.singles[x.id] = state.ans[x.id] || {});
+  const left = DATA.pairs.filter(x => !state.ans[x.id]?.choice).length + DATA.singles.filter(x => !state.ans[x.id]?.score).length;
+  if (left && !confirm(`Còn ${left} mục chưa chấm. Vẫn xuất?`)) return;
+  const blob = new Blob([JSON.stringify(out, null, 1)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = DATA.file || "ket-qua-giong-nguoi.json"; a.click();
+};
+render();
+</script>
+</body>
+</html>

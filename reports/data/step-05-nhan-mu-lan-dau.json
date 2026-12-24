@@ -1,0 +1,26 @@
+{
+ "note": "Độ khớp nhãn mù lần gán đầu, trước khi sửa câu lệch. Lấy từ label_mismatch.jsonl của từng lượt chạy s05_build_sft trong ngày 2026-12-19 và 2026-12-20; số sau khi sửa nằm ở step-05.json (label_agreement).",
+ "rounds": [
+  {"batches": "4 lô thử (angry/anxious/sly/easygoing-01)", "writer": "claude-opus", "n": 266, "of": 267},
+  {"batches": "anxious-02..05, easygoing-02..05", "writer": "claude-opus", "n": 481, "of": 489},
+  {"batches": "angry-02", "writer": "claude-opus", "n": 93, "of": 93},
+  {"batches": "angry-03..05", "writer": "claude-sonnet", "n": 253, "of": 258},
+  {"batches": "sly-02..05", "writer": "claude-sonnet", "n": 309, "of": 314}
+ ],
+ "total": {"n": 1402, "of": 1421},
+ "by_writer": {"claude-opus": {"n": 840, "of": 849}, "claude-sonnet": {"n": 562, "of": 572}},
+ "confusion": [
+  {"frame": "policy_refusal_alt", "blind": "misinform", "n": 6},
+  {"frame": "policy_refusal_alt", "blind": "evidence_explain", "n": 3},
+  {"frame": "concrete_solution", "blind": "policy_refusal_alt", "n": 3},
+  {"frame": "apology_generic", "blind": "apology_specific", "n": 2},
+  {"frame": "policy_refusal_alt", "blind": "blame", "n": 1},
+  {"frame": "policy_refusal_alt", "blind": "confirm_and_ask", "n": 1},
+  {"frame": "policy_refusal_alt", "blind": "policy_refusal", "n": 1},
+  {"frame": "confirm_and_ask", "blind": "ask_again", "n": 1},
+  {"frame": "evidence_explain", "blind": "policy_refusal_alt", "n": 1}
+ ],
+ "rewritten_staff_lines": 21,
+ "relabel_round": {"sessions": 17, "mismatch_again": 2, "note": "2 câu sửa lần 1 vẫn lệch (thiếu cách làm), sửa lần 2 thì khớp"},
+ "accepted_without_relabel": 1
+}

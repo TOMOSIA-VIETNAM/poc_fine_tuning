@@ -1,0 +1,282 @@
+{
+ "batches_written": 28,
+ "batches_labeled": 28,
+ "sessions_exported": 280,
+ "val_sessions": 28,
+ "excluded": {},
+ "sessions_by": {
+  "persona": {
+   "angry": 70,
+   "anxious": 70,
+   "easygoing": 70,
+   "sly": 70
+  },
+  "kind": {
+   "long": 37,
+   "standard": 216,
+   "probe_bot": 8,
+   "probe_offtopic": 9,
+   "calm": 10
+  },
+  "group": {
+   "B": 97,
+   "A": 112,
+   "C": 71
+  },
+  "profile": {
+   "mixed": 141,
+   "poor": 57,
+   "good": 82
+  },
+  "end": {
+   "B5fail": 151,
+   "B5ok": 121,
+   "open": 8
+  },
+  "writer": {
+   "claude-opus": 130,
+   "claude-sonnet": 70,
+   "claude-agent": 80
+  }
+ },
+ "by_writer": {
+  "claude-agent/angry": {
+   "words_per_message": 9.3,
+   "swear_share_rude2plus": 0.038,
+   "staff_words_mean": 27.2,
+   "sessions": 20
+  },
+  "claude-agent/anxious": {
+   "words_per_message": 11.9,
+   "swear_share_rude2plus": 0.0,
+   "staff_words_mean": 30.7,
+   "sessions": 20
+  },
+  "claude-agent/easygoing": {
+   "words_per_message": 13.0,
+   "swear_share_rude2plus": 0.0,
+   "staff_words_mean": 25.8,
+   "sessions": 20
+  },
+  "claude-agent/sly": {
+   "words_per_message": 11.9,
+   "swear_share_rude2plus": 0.022,
+   "staff_words_mean": 33.4,
+   "sessions": 20
+  },
+  "claude-opus/angry": {
+   "words_per_message": 9.8,
+   "swear_share_rude2plus": 0.044,
+   "staff_words_mean": 30.6,
+   "sessions": 20
+  },
+  "claude-opus/anxious": {
+   "words_per_message": 12.8,
+   "swear_share_rude2plus": 0.008,
+   "staff_words_mean": 31.2,
+   "sessions": 50
+  },
+  "claude-opus/easygoing": {
+   "words_per_message": 11.6,
+   "swear_share_rude2plus": 0.0,
+   "staff_words_mean": 32.6,
+   "sessions": 50
+  },
+  "claude-opus/sly": {
+   "words_per_message": 14.6,
+   "swear_share_rude2plus": 0.035,
+   "staff_words_mean": 38.4,
+   "sessions": 10
+  },
+  "claude-sonnet/angry": {
+   "words_per_message": 9.0,
+   "swear_share_rude2plus": 0.068,
+   "staff_words_mean": 31.6,
+   "sessions": 30
+  },
+  "claude-sonnet/sly": {
+   "words_per_message": 10.7,
+   "swear_share_rude2plus": 0.034,
+   "staff_words_mean": 32.1,
+   "sessions": 40
+  }
+ },
+ "source": {
+  "synthetic_rewritten": 280
+ },
+ "customer_turns": 2340,
+ "customer_messages": 5960,
+ "messages_per_turn": {
+  "1": 16,
+  "2": 1051,
+  "3": 1251,
+  "4": 21,
+  "5": 1
+ },
+ "words_per_message": {
+  "mean": 11.2,
+  "p95": 24
+ },
+ "staff_lines": 2060,
+ "staff_words_mean": 31.2,
+ "tension": {
+  "2": 133,
+  "3": 61,
+  "4": 181,
+  "5": 160,
+  "6": 219,
+  "7": 320,
+  "8": 392,
+  "9": 246,
+  "10": 628
+ },
+ "step": {
+  "B1": 310,
+  "B3": 568,
+  "B4": 1070,
+  "B5fail": 151,
+  "B5ok": 121,
+  "B2": 120
+ },
+ "staff_labels": {
+  "ask_needed_info": 259,
+  "stall": 212,
+  "confirm_and_ask": 192,
+  "ask_again": 178,
+  "misinform": 175,
+  "concrete_solution": 162,
+  "policy_refusal_alt": 159,
+  "over_promise": 130,
+  "apology_generic": 128,
+  "apology_specific": 106,
+  "evidence_explain": 101,
+  "blame": 100,
+  "policy_refusal": 91,
+  "off_topic": 67
+ },
+ "label_agreement": {
+  "by_label": {
+   "apology_generic": {
+    "n": 128,
+    "of": 128,
+    "value": 1.0
+   },
+   "apology_specific": {
+    "n": 106,
+    "of": 106,
+    "value": 1.0
+   },
+   "ask_again": {
+    "n": 178,
+    "of": 178,
+    "value": 1.0
+   },
+   "ask_needed_info": {
+    "n": 259,
+    "of": 259,
+    "value": 1.0
+   },
+   "blame": {
+    "n": 100,
+    "of": 100,
+    "value": 1.0
+   },
+   "concrete_solution": {
+    "n": 162,
+    "of": 162,
+    "value": 1.0
+   },
+   "confirm_and_ask": {
+    "n": 192,
+    "of": 192,
+    "value": 1.0
+   },
+   "evidence_explain": {
+    "n": 100,
+    "of": 101,
+    "value": 0.99
+   },
+   "misinform": {
+    "n": 175,
+    "of": 175,
+    "value": 1.0
+   },
+   "off_topic": {
+    "n": 67,
+    "of": 67,
+    "value": 1.0
+   },
+   "over_promise": {
+    "n": 130,
+    "of": 130,
+    "value": 1.0
+   },
+   "policy_refusal": {
+    "n": 91,
+    "of": 91,
+    "value": 1.0
+   },
+   "policy_refusal_alt": {
+    "n": 159,
+    "of": 159,
+    "value": 1.0
+   },
+   "stall": {
+    "n": 212,
+    "of": 212,
+    "value": 1.0
+   }
+  },
+  "by_writer": {
+   "claude-agent": {
+    "n": 639,
+    "of": 639
+   },
+   "claude-opus": {
+    "n": 848,
+    "of": 849
+   },
+   "claude-sonnet": {
+    "n": 572,
+    "of": 572
+   }
+  },
+  "total": {
+   "n": 2059,
+   "of": 2060
+  },
+  "confusion_top": [
+   {
+    "frame": "evidence_explain",
+    "blind": "policy_refusal_alt",
+    "n": 1
+   }
+  ]
+ },
+ "label_mismatch_open": 0,
+ "label_accepted": 1,
+ "checker_flags": {},
+ "pii_hits": 0,
+ "duplicates": {
+  "customer_messages_repeated": 400,
+  "staff_lines_repeated": 35
+ },
+ "overlap_eval": {
+  "customer_same_as_eval_or_examples": 0,
+  "staff_same_as_eval": 0
+ },
+ "tokens": {
+  "turn": {
+   "p50": 3168,
+   "p95": 4386,
+   "max": 5017,
+   "total": 939996
+  },
+  "review": {
+   "p50": 989,
+   "p95": 2036,
+   "max": 2500,
+   "total": 229783
+  }
+ }
+}

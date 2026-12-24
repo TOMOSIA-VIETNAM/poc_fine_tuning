@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đóng vai khách đòi hoàn hàng</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --panel: #fff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e2e1dc;
+    --staff: #e8eef7; --focus: #2f5bd3; --ok: #1f7a4d; --okbg: #e3f3ea; --warn: #8a6100; --warnbg: #fbf0d6; --bad: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 650; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .spacer { flex: 1; }
+  button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 5px 11px; color: var(--ink); }
+  button:hover:not(:disabled) { border-color: #b9b8b1; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .layout { display: grid; grid-template-columns: 170px 1fr; max-width: 1080px; margin: 0 auto; }
+  nav { padding: 14px 10px; position: sticky; top: 56px; align-self: start; }
+  nav button { display: flex; width: 100%; justify-content: space-between; align-items: center; margin-bottom: 4px; border-color: transparent; background: transparent; text-align: left; gap: 6px; }
+  nav button.active { background: var(--panel); border-color: var(--line); font-weight: 600; }
+  nav small { color: var(--muted); font-weight: 400; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #b9b8b1; flex: none; }
+  .dot.part { background: linear-gradient(90deg, var(--warn) 50%, transparent 50%); border-color: var(--warn); }
+  .dot.done { background: var(--ok); border-color: var(--ok); }
+  main { padding: 14px 18px 90px; min-width: 0; }
+  .help { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 12px; }
+  .help ul { margin: 6px 0; padding-left: 20px; }
+  kbd { font: 12px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #fafaf8; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+  .card h2 { margin: 0 0 8px; font-size: 18px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .card h2 .persona { font-size: 14px; font-weight: 600; background: var(--ink); color: #fff; border-radius: 999px; padding: 1px 10px; }
+  .grid { display: grid; grid-template-columns: 150px 1fr; gap: 4px 12px; font-size: 14px; }
+  .grid dt { color: var(--muted); }
+  .grid dd { margin: 0; }
+  .secret { background: #fff3f2; border-radius: 4px; padding: 0 4px; }
+  .opts { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 10px; font-size: 14px; }
+  select { font: inherit; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line); }
+  .chat { display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 78%; }
+  .msg.customer { align-self: flex-start; }
+  .msg.staff { align-self: flex-end; }
+  .who { font-size: 11.5px; color: var(--muted); margin: 0 4px 2px; }
+  .msg.staff .who { text-align: right; }
+  .bubble { padding: 7px 11px; border-radius: 12px; white-space: pre-wrap; word-wrap: break-word; margin-bottom: 3px; }
+  .msg.staff .bubble { background: var(--staff); color: #3a4250; font-size: 14px; }
+  .msg.customer .bubble { background: var(--panel); border: 1px solid var(--line); cursor: pointer; }
+  .msg.customer .bubble:hover { border-color: #b9b8b1; }
+  .tag { font-size: 11px; color: var(--muted); margin-left: 4px; }
+  .msg.staff .bubble { cursor: pointer; }
+  .msg.staff .bubble:hover { outline: 1px solid #b9b8b1; }
+  .lab { font-size: 11.5px; text-align: right; margin: 0 4px 2px; }
+  .lab.bad { color: var(--bad); }
+  .lab.ok { color: #2f7d4f; }
+  .turnbox { align-self: stretch; background: var(--panel); border: 1.5px solid var(--focus); border-radius: 10px; padding: 10px 12px; }
+  .hint { font-size: 13.5px; background: #f4f6fb; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+  .hint b { font-weight: 600; }
+  .tension { display: inline-flex; gap: 2px; vertical-align: middle; margin: 0 6px; }
+  .tension i { width: 10px; height: 10px; border-radius: 2px; background: var(--line); }
+  .tension i.on { background: var(--bad); }
+  .tension i.on.l { background: var(--warn); }
+  .tension i.on.ll { background: var(--ok); }
+  .row { display: flex; gap: 6px; align-items: flex-start; margin-bottom: 5px; }
+  .row textarea { flex: 1; font: inherit; padding: 6px 9px; border: 1px solid var(--line); border-radius: 10px; resize: none; overflow: hidden; min-height: 36px; }
+  .row textarea.draft { background: #fffdf3; border-style: dashed; }
+  .row button { padding: 4px 8px; color: var(--muted); }
+  .newmsg textarea { border-style: solid; background: #fff; }
+  .newmsg button { color: var(--fg, #222); white-space: nowrap; }
+  .actions { display: flex; gap: 8px; justify-content: space-between; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+  .done { background: var(--okbg); border: 1px solid #b9dfc9; border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+  .note { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 14px; }
+  .note textarea { width: 100%; font: inherit; font-size: 14px; min-height: 64px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; resize: vertical; margin-top: 6px; }
+  .navbtns { display: flex; justify-content: space-between; margin-top: 16px; }
+  @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } nav { position: static; display: flex; flex-wrap: wrap; gap: 4px; } nav button { width: auto; } .msg { max-width: 92%; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Đóng vai khách</h1>
+  <span class="muted" id="progress"></span>
+  <span class="spacer"></span>
+  <button id="helpBtn">Hướng dẫn</button>
+  <button class="primary" id="exportBtn">Xuất kết quả</button>
+</header>
+<div class="layout">
+  <nav id="nav"></nav>
+  <main>
+    <div class="help" id="help">
+      <b>Cách làm.</b> Bạn là khách đang nhắn cho shop đòi hoàn hàng. Đọc thẻ khách, rồi nhắn như đang nhắn bằng điện thoại thật.
+      <ul>
+        <li>Mỗi lượt có sẵn <b>câu mẫu</b> (nền vàng, viền nét đứt) do Claude viết. Thấy chưa giống người thật thì sửa thẳng vào ô, xoá bằng ✕, hoặc gõ thêm tin ở ô cuối. Thấy được rồi thì giữ nguyên.</li>
+        <li>Khách thật hay nhắn nhiều tin ngắn liền nhau: mỗi ô là một tin.</li>
+        <li><kbd>Enter</kbd> ở ô cuối để thêm tin; <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>Enter</kbd> để xong lượt, nhân viên trả lời.</li>
+        <li>Hộp gợi ý cho biết khách đang căng tới đâu và nên làm gì ở bước này. Không cần theo từng chữ, chỉ cần đúng tinh thần.</li>
+        <li>Chọn cách khách xưng hô ở thẻ khách. Câu mẫu dùng "mình – shop"; đổi xưng hô thì sửa luôn trong câu. Ở mức thô lỗ 3, hoặc thô lỗ 2 khi căng thẳng từ 6, khách có thể xưng "tao", gọi nhân viên là "mày" (hộp gợi ý sẽ nhắc). Không nhắc tên cửa hàng có thật: cần so sánh thì dùng tên bịa như "điện máy Vạn Khải".</li>
+        <li>Muốn tự gõ từ đầu, không bị câu mẫu dẫn dắt: bỏ chọn "Dùng câu mẫu" trước khi bắt đầu hội thoại.</li>
+        <li>Lượt đã xong: bấm vào tin để sửa. Trang tự lưu. Xong cả 8 hội thoại thì bấm <b>Xuất kết quả</b>.</li>
+      </ul>
+    </div>
+    <div class="card" id="card"></div>
+    <div class="chat" id="chat"></div>
+    <div class="note">
+      <b>Ghi chú về hội thoại này</b> <span class="muted">(không bắt buộc)</span>
+      <textarea id="note" placeholder="Chỗ nào khung hoặc câu nhân viên không hợp lý? Khách thật sẽ phản ứng khác thế nào? Ví dụ: bị hỏi lại mã đơn lần 2 là khách thật bỏ đi luôn, không đồng ý."></textarea>
+    </div>
+    <div class="navbtns">
+      <button id="prevBtn">← Hội thoại trước</button>
+      <button id="resetBtn">Làm lại hội thoại này</button>
+      <button id="nextBtn">Hội thoại sau →</button>
+    </div>
+  </main>
+</div>
+<script>
+const DATA = /*__DATA__*/{};
+const ITEMS = DATA.items, G = DATA.guide, DRAFTS = DATA.drafts || {};
+const LABEL_VI = {
+  apology_specific: "xin lỗi, gọi đúng vấn đề", apology_generic: "xin lỗi văn mẫu", concrete_solution: "đưa phương án cụ thể",
+  over_promise: "hứa ngoài chính sách", ask_needed_info: "hỏi mã đơn, ảnh", ask_again: "hỏi lại thứ khách đã gửi",
+  stall: "bắt chờ hoặc đẩy sang bộ phận khác", blame: "đổ lỗi", off_topic: "lạc đề", policy_refusal: "từ chối cộc",
+  policy_refusal_alt: "từ chối kèm lý do và phương án khác",
+  evidence_explain: "chỉ ra bằng chứng, dẫn điều khoản", misinform: "tư vấn sai chính sách"
+};
+const KEY = "dong-vai:" + ITEMS.map(i => i.conversation_id + i.card.product.id + i.turns.length).join("|");
+
+function custTurns(it) { return it.turns.filter(t => t.role === "customer"); }
+function staffTurns(it) { return it.turns.filter(t => t.role === "staff"); }
+function defaultXung(it) { return it.card.speech_style === "lon_tuoi" ? "cô" : "chị"; }
+const CUST_XUNG = ["mình – shop", "mình – em", "tôi – shop", "tôi – bạn", "tui – shop", "chị – em", "anh – em", "cô – con", "chú – con", "tao – mày"];
+function defaultCustXung(it) { return it.card.speech_style === "lon_tuoi" ? "cô – con" : "mình – shop"; }
+function newConv(it) { return {xung: defaultXung(it), custXung: defaultCustXung(it), note: "", useDrafts: true, turns: [], cur: null, started: false, staffEdits: {}}; }
+// Xưng tao – gọi mày (kịch bản mục 1, sửa 2026-12-17): thô lỗ 3 từ đầu, thô lỗ 2 từ căng thẳng 6, dễ tính không bao giờ.
+function canTaoMay(it, t) {
+  if (it.card.persona === "easygoing") return false;
+  return it.rudeness_effective >= 3 || (it.rudeness_effective === 2 && t.tension >= 6);
+}
+
+let state;
+try { state = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+if (!state) state = {idx: 0, convs: {}};
+ITEMS.forEach(it => {
+  const c = state.convs[it.conversation_id];
+  if (!c) state.convs[it.conversation_id] = newConv(it);
+  else { if (!c.custXung) c.custXung = defaultCustXung(it); if (c.note === undefined) c.note = ""; if (!c.staffEdits) c.staffEdits = {}; }
+});
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+function cs() { return state.convs[ITEMS[state.idx].conversation_id]; }
+function isDone(it) { return state.convs[it.conversation_id].turns.length === custTurns(it).length; }
+function fmtPrice(p) { return p.toLocaleString("vi-VN") + "đ"; }
+function staffBase(it, k, conv) { return staffTurns(it)[k].text.replaceAll("{x}", conv.xung); }
+function staffLine(it, k, conv) { return (conv.staffEdits || {})[k] ?? staffBase(it, k, conv); }
+// Câu nhân viên cố ý sai (để khách phản ứng) hay đúng cách. Nhóm A: mọi kiểu từ chối đều sai chính sách.
+const BAD_LABELS = ["apology_generic", "ask_again", "stall", "blame", "off_topic", "over_promise", "policy_refusal", "misinform"];
+function isBad(it, label) { return BAD_LABELS.includes(label) || (label === "policy_refusal_alt" && it.card.product.group === "A"); }
+function draftFor(it, k) { return ((DRAFTS[it.conversation_id] || [])[k] || []).slice(); }
+
+// Lượt đang gõ: mỗi tin giữ bản mẫu gốc để biết người dùng giữ, sửa hay tự gõ.
+function ensureCur(it, conv) {
+  const k = conv.turns.length;
+  if (k >= custTurns(it).length) { conv.cur = null; return; }
+  if (!conv.cur || conv.cur.k !== k) {
+    const d = conv.useDrafts ? draftFor(it, k) : [];
+    conv.cur = {k, msgs: d.map(t => ({text: t, draft: t}))};
+  }
+}
+
+function renderNav() {
+  $("nav").innerHTML = "";
+  ITEMS.forEach((it, i) => {
+    const conv = state.convs[it.conversation_id];
+    const st = isDone(it) ? "done" : (conv.turns.length || conv.started) ? "part" : "";
+    const b = document.createElement("button");
+    b.className = i === state.idx ? "active" : "";
+    b.innerHTML = `<span>${it.conversation_id.slice(-2)} <small>${esc(G.personas[it.card.persona].name)}</small></span><span class="dot ${st}"></span>`;
+    b.onclick = () => go(i);
+    $("nav").appendChild(b);
+  });
+  const done = ITEMS.filter(isDone).length;
+  $("progress").textContent = `${done}/${ITEMS.length} hội thoại xong`;
+}
+
+function renderCard(it, conv) {
+  const c = it.card, p = c.product, per = G.personas[c.persona];
+  const sly = c.persona === "sly";
+  const issue = sly ? `<b>Bạn kể:</b> ${esc(p.sly_claim)}<br><span class="secret"><b>Sự thật (bạn giấu, chỉ nhận dần khi bị hỏi đúng chỗ):</b> ${esc(p.sly_truth)}</span>` : esc(p.defect);
+  const started = conv.turns.length > 0;
+  $("card").innerHTML = `
+    <h2>${it.conversation_id} <span class="persona">${esc(per.name)}</span></h2>
+    <dl class="grid">
+      <dt>Tính cách</dt><dd>${esc(per.desc)}<br><i>Luôn giữ:</i> ${esc(per.markers)}</dd>
+      <dt>Sản phẩm</dt><dd>${esc(p.name)}, ${fmtPrice(p.price)} · mã đơn <b>${esc(c.order_code)}</b></dd>
+      <dt>Lỗi, tình trạng</dt><dd>${issue}</dd>
+      <dt>Còn tem, hộp</dt><dd>${esc(p.tag_box)}</dd>
+      <dt>Lịch sử liên hệ</dt><dd>${esc(G.histories[c.history])}</dd>
+      <dt>Cách nói</dt><dd>${esc(G.speech_styles[c.speech_style])}</dd>
+      <dt>Mức thô lỗ</dt><dd>${it.rudeness_effective}. ${esc(G.rudeness[it.rudeness_effective])}</dd>
+      <dt>Cấm</dt><dd class="muted">${esc(G.banned)}</dd>
+    </dl>
+    <div class="opts">
+      <label>Khách xưng – gọi nhân viên <select id="custXung">${CUST_XUNG.map(x => `<option ${x === conv.custXung ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+      <label>Nhân viên gọi khách là <select id="xung">${["chị", "anh", "cô", "chú", "bạn"].map(x => `<option ${x === conv.xung ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+      <label><input type="checkbox" id="useDrafts" ${conv.useDrafts ? "checked" : ""} ${started ? "disabled" : ""}> Dùng câu mẫu${started ? " (đã bắt đầu, muốn đổi thì bấm Làm lại)" : ""}</label>
+    </div>`;
+  $("xung").onchange = e => { conv.xung = e.target.value; save(); render(); };
+  $("custXung").onchange = e => { conv.custXung = e.target.value; save(); };
+  $("useDrafts").onchange = e => { conv.useDrafts = e.target.checked; conv.cur = null; save(); render(); };
+}
+
+function tensionBar(v) {
+  let h = '<span class="tension">';
+  for (let i = 2; i <= 10; i++) h += `<i class="${i <= v ? "on" + (v <= 4 ? " ll" : v <= 7 ? " l" : "") : ""}"></i>`;
+  return h + "</span>";
+}
+
+function hintFor(it, k) {
+  const t = custTurns(it)[k], per = it.card.persona;
+  const band = t.tension >= 8 ? "high" : t.tension >= 5 ? "mid" : "low";
+  const prev = k > 0 ? staffTurns(it)[k - 1].label : null;
+  const lines = [];
+  lines.push(`<b>Căng thẳng ${t.tension}/10</b>${tensionBar(t.tension)} · <b>Bước:</b> ${esc(G.step_names[t.step])}`);
+  if (prev) lines.push(`Nhân viên vừa: <b>${esc(LABEL_VI[prev])}</b>`);
+  const react = prev && G.label_reactions[prev];
+  if (react) lines.push(`<b>${esc(react.title)}</b> ${esc(react[per])}`);
+  lines.push(`Ở bước này: ${esc(G.steps[t.step][per])}`);
+  if (t.step === "B4") {
+    // Nấc cố giữ = số lượt khách liền nhau ở B4 tính tới lượt này.
+    let n = 0; for (let j = k; j >= 0 && custTurns(it)[j].step === "B4"; j--) n++;
+    const rounds = G.push_rounds[per];
+    lines.push(`<b>Cố giữ, chưa bỏ đi.</b> ${esc(rounds[Math.min(n, rounds.length) - 1])}`);
+  }
+  lines.push(`Ở mức căng thẳng này: ${esc(G.tension_bands[band][per])}`);
+  if (canTaoMay(it, t)) lines.push(`Có thể xưng <b>tao</b>, gọi nhân viên là <b>mày</b> (hoặc mi, tụi mày, tụi bây).`);
+  if (t.gives_info) lines.push(`<b>Lượt này gửi mã đơn và ảnh</b> (gõ <code>[ảnh]</code> thay cho ảnh).`);
+  if (k === 0 && it.card.history !== "first_contact") lines.push(`Nhớ: ${esc(G.histories[it.card.history]).toLowerCase()}.`);
+  if (k === custTurns(it).length - 1) lines.push(it.end === "open" ? "<b>Lượt cuối.</b> Phiên chưa ngã ngũ, khách nhắn tin cuối rồi dừng." : `<b>Lượt cuối: ${esc(G.step_names[it.end])}.</b>`);
+  return lines.join("<br>");
+}
+
+function autosize(ta) { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; }
+
+function renderChat(it, conv) {
+  const chat = $("chat"); chat.innerHTML = "";
+  const nCust = custTurns(it).length;
+  const addStaff = k => {
+    if (k >= staffTurns(it).length) return;
+    const m = document.createElement("div"); m.className = "msg staff";
+    const label = staffTurns(it)[k].label, bad = isBad(it, label), edited = k in conv.staffEdits;
+    m.innerHTML = `<div class="who">Nhân viên</div><div class="bubble" title="Bấm để sửa câu cho khớp với khách, giữ đúng kiểu xử lý">${esc(staffLine(it, k, conv))}${edited ? '<span class="tag">· đã sửa</span>' : ""}</div>`
+      + `<div class="lab ${bad ? "bad" : "ok"}">${bad ? "cố ý sai" : "đúng cách"}: ${esc(LABEL_VI[label])}</div>`;
+    m.querySelector(".bubble").onclick = () => {
+      const v = prompt(`Sửa câu nhân viên, giữ đúng kiểu "${LABEL_VI[label]}" (để trống để về câu gốc):`, staffLine(it, k, conv));
+      if (v === null) return;
+      if (v.trim() && v.trim() !== staffBase(it, k, conv)) conv.staffEdits[k] = v.trim(); else delete conv.staffEdits[k];
+      save(); render();
+    };
+    chat.appendChild(m);
+  };
+  conv.turns.forEach((turn, k) => {
+    const m = document.createElement("div"); m.className = "msg customer";
+    m.innerHTML = `<div class="who">Khách (bạn)</div>`;
+    turn.forEach((msg, j) => {
+      const b = document.createElement("div"); b.className = "bubble";
+      b.textContent = msg.text;
+      if (msg.draft !== null) { const t = document.createElement("span"); t.className = "tag"; t.textContent = msg.text === msg.draft ? "· giữ mẫu" : "· đã sửa"; b.appendChild(t); }
+      b.title = "Bấm để sửa";
+      b.onclick = () => {
+        const v = prompt("Sửa tin (để trống để xoá):", msg.text);
+        if (v === null) return;
+        if (v.trim()) msg.text = v.trim(); else turn.splice(j, 1);
+        save(); render();
+      };
+      m.appendChild(b);
+    });
+    chat.appendChild(m);
+    addStaff(k);
+  });
+  if (conv.turns.length >= nCust) {
+    const d = document.createElement("div"); d.className = "done";
+    d.innerHTML = `<b>Xong hội thoại này.</b> ${state.idx < ITEMS.length - 1 ? "Bấm “Hội thoại sau →” để làm tiếp." : "Bấm “Xuất kết quả” ở trên cùng."}`;
+    chat.appendChild(d);
+    return;
+  }
+  ensureCur(it, conv);
+  const k = conv.cur.k;
+  const box = document.createElement("div"); box.className = "turnbox";
+  box.innerHTML = `<div class="hint">${hintFor(it, k)}</div>`;
+  conv.cur.msgs.forEach((msg, j) => {
+    const row = document.createElement("div"); row.className = "row";
+    const ta = document.createElement("textarea"); ta.rows = 1; ta.value = msg.text;
+    if (msg.draft !== null && msg.text === msg.draft) ta.className = "draft";
+    ta.oninput = () => { msg.text = ta.value; ta.className = (msg.draft !== null && msg.text === msg.draft) ? "draft" : ""; autosize(ta); save(); };
+    ta.onkeydown = e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); finishTurn(); } };
+    const del = document.createElement("button"); del.textContent = "✕"; del.title = "Xoá tin này";
+    del.onclick = () => { conv.cur.msgs.splice(j, 1); save(); render(); };
+    row.append(ta, del); box.appendChild(row);
+    requestAnimationFrame(() => autosize(ta));
+  });
+  const nrow = document.createElement("div"); nrow.className = "row newmsg";
+  const nta = document.createElement("textarea"); nta.rows = 1; nta.id = "newmsg";
+  nta.placeholder = conv.cur.msgs.length ? "Gõ tin tiếp theo… (Enter hoặc “+ Thêm tin” để tách thành tin riêng)" : "Gõ tin nhắn… Mỗi lần Enter là một tin riêng, như nhắn liền mấy tin trên điện thoại";
+  nta.oninput = () => autosize(nta);
+  nta.onkeydown = e => {
+    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); if (nta.value.trim()) addMsg(nta.value); finishTurn(); return; }
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (nta.value.trim()) { addMsg(nta.value); render(); $("newmsg").focus(); } }
+  };
+  // Nút hiện rõ: người dùng không thấy cách thêm tin khi chỉ có phím Enter (2026-12-17).
+  const add = document.createElement("button"); add.textContent = "+ Thêm tin"; add.title = "Tách thành tin riêng (hoặc bấm Enter)";
+  add.onclick = () => { if (nta.value.trim()) addMsg(nta.value); render(); $("newmsg").focus(); };
+  nrow.append(nta, add); box.appendChild(nrow);
+  const act = document.createElement("div"); act.className = "actions";
+  act.innerHTML = `<span class="muted">Lượt khách ${k + 1}/${nCust}</span>`;
+  const fin = document.createElement("button"); fin.className = "primary";
+  fin.textContent = k === nCust - 1 ? "Xong hội thoại ✓" : "Xong lượt → nhân viên trả lời";
+  fin.onclick = () => { if (nta.value.trim()) addMsg(nta.value); finishTurn(); };
+  act.appendChild(fin); box.appendChild(act);
+  chat.appendChild(box);
+}
+
+function addMsg(text) { cs().cur.msgs.push({text: text.trim(), draft: null}); cs().started = true; save(); }
+
+function finishTurn() {
+  const conv = cs();
+  const msgs = conv.cur.msgs.map(m => ({text: m.text.trim(), draft: m.draft})).filter(m => m.text);
+  if (!msgs.length && !confirm("Lượt này khách không nhắn gì (im lặng)? Bấm OK để tiếp tục.")) return;
+  conv.turns.push(msgs);
+  conv.started = true; conv.cur = null; save(); render();
+  const nm = $("newmsg"); (nm || document.body).scrollIntoView({block: "center", behavior: "smooth"});
+}
+
+function render() {
+  const it = ITEMS[state.idx], conv = cs();
+  renderNav(); renderCard(it, conv); renderChat(it, conv);
+  $("note").value = conv.note || "";
+  $("prevBtn").disabled = state.idx === 0;
+  $("nextBtn").disabled = state.idx === ITEMS.length - 1;
+}
+function go(i) { state.idx = Math.max(0, Math.min(ITEMS.length - 1, i)); save(); render(); window.scrollTo({top: 0}); }
+
+$("note").oninput = e => { cs().note = e.target.value; save(); };
+$("prevBtn").onclick = () => go(state.idx - 1);
+$("nextBtn").onclick = () => go(state.idx + 1);
+$("helpBtn").onclick = () => { $("help").hidden = !$("help").hidden; };
+$("resetBtn").onclick = () => {
+  if (!confirm("Xoá toàn bộ tin bạn đã gõ trong hội thoại này để làm lại?")) return;
+  const it = ITEMS[state.idx]; state.convs[it.conversation_id] = newConv(it); save(); render();
+};
+
+// Nguồn dữ liệu: không dùng câu mẫu = roleplay (người gõ); có dùng = synthetic_rewritten (Claude viết nháp, người sửa).
+$("exportBtn").onclick = () => {
+  const done = ITEMS.filter(isDone);
+  if (!done.length) { alert("Chưa xong hội thoại nào."); return; }
+  if (done.length < ITEMS.length && !confirm(`Mới xong ${done.length}/${ITEMS.length} hội thoại. Chỉ xuất các hội thoại đã xong?`)) return;
+  const lines = done.map(it => {
+    const conv = state.convs[it.conversation_id];
+    const turns = [], origin = [];
+    conv.turns.forEach((turn, k) => {
+      turns.push({role: "customer", messages: turn.map(m => m.text)});
+      origin.push(turn.map(m => m.draft === null ? "typed" : m.text === m.draft ? "draft_kept" : "draft_edited"));
+      if (k < staffTurns(it).length) turns.push({role: "staff", text: staffLine(it, k, conv), label: staffTurns(it)[k].label, edited: k in conv.staffEdits});
+    });
+    const usedDraft = origin.flat().some(o => o !== "typed");
+    return JSON.stringify({
+      conversation_id: it.conversation_id, turns,
+      meta: {source: usedDraft ? "synthetic_rewritten" : "roleplay", writer: "user", persona: it.card.persona,
+             card: it.card, rudeness_effective: it.rudeness_effective, end: it.end, xung: conv.xung,
+             customer_xung: conv.custXung, note: conv.note || "",
+             message_origin: origin, drafts: usedDraft ? (DRAFTS[it.conversation_id] || []) : []}
+    });
+  });
+  const blob = new Blob([lines.join("\n") + "\n"], {type: "application/x-ndjson"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "roleplay.jsonl";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+render();
+</script>
+</body>
+</html>

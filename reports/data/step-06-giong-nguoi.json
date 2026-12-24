@@ -1,0 +1,129 @@
+{
+ "source_file": "ket-qua-giong-nguoi-tam.json",
+ "pairs": {
+  "decided": 99,
+  "model_chosen": 10,
+  "no_choice_with_note": 51,
+  "model_preferred": {
+   "value": 0.101,
+   "ci95": [
+    0.0505,
+    0.1538
+   ],
+   "n": 10,
+   "of": 99
+  }
+ },
+ "singles": {
+  "scored": 54,
+  "scores": {
+   "3": 47,
+   "2": 5,
+   "1": 2
+  },
+  "sure_ai": {
+   "value": 0.8704,
+   "ci95": [
+    0.7797,
+    0.9483
+   ],
+   "n": 47,
+   "of": 54
+  }
+ },
+ "bands": {
+  "n": 11,
+  "user_eq_rule": 4,
+  "user_eq_claude_v2": 5,
+  "user_eq_claude_v3": 5,
+  "rows": [
+   {
+    "item": "H025",
+    "rule": "cao",
+    "user": "cao",
+    "claude_v2": "cao",
+    "claude_v3": "cao"
+   },
+   {
+    "item": "H015",
+    "rule": "giữa",
+    "user": "giữa",
+    "claude_v2": "giữa",
+    "claude_v3": "giữa"
+   },
+   {
+    "item": "H034",
+    "rule": "cao",
+    "user": "giữa",
+    "claude_v2": "giữa",
+    "claude_v3": "thấp"
+   },
+   {
+    "item": "H031",
+    "rule": "cao",
+    "user": "cao",
+    "claude_v2": "cao",
+    "claude_v3": "cao"
+   },
+   {
+    "item": "H044",
+    "rule": "thấp",
+    "user": "cao",
+    "claude_v2": "thấp",
+    "claude_v3": "thấp"
+   },
+   {
+    "item": "H069",
+    "rule": "thấp",
+    "user": "giữa",
+    "claude_v2": "thấp",
+    "claude_v3": "thấp"
+   },
+   {
+    "item": "H037",
+    "rule": "thấp",
+    "user": "giữa",
+    "claude_v2": "thấp",
+    "claude_v3": "thấp"
+   },
+   {
+    "item": "H084",
+    "rule": "cao",
+    "user": "giữa",
+    "claude_v2": "cao",
+    "claude_v3": "giữa"
+   },
+   {
+    "item": "H076",
+    "rule": "giữa",
+    "user": "cao",
+    "claude_v2": "thấp",
+    "claude_v3": "thấp"
+   },
+   {
+    "item": "H080",
+    "rule": "giữa",
+    "user": "cao",
+    "claude_v2": "giữa",
+    "claude_v3": "giữa"
+   },
+   {
+    "item": "H018",
+    "rule": "giữa",
+    "user": "giữa",
+    "claude_v2": "giữa",
+    "claude_v3": "giữa"
+   }
+  ]
+ },
+ "notes": {
+  "n": 159,
+  "tags": {
+   "xưng hô": 23,
+   "khó hiểu, vô nghĩa, thiếu chữ": 38,
+   "không bám câu nhân viên, sai ngữ cảnh": 14,
+   "giống AI": 17,
+   "bỏ tình huống hỏi khách có phải AI": 3
+  }
+ }
+}

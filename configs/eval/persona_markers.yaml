@@ -1,0 +1,52 @@
+# Dấu hiệu nhận diện tính cách để chấm "giữ tính cách cả phiên" (thêm 2026-12-21 ở bước 6, người dùng duyệt).
+# Lấy từ docs/kich-ban-hoan-hang.md: Dấu hiệu nhận diện tính cách, Khách làm gì ở từng bước, Cố giữ trước khi bỏ đi,
+# Khi nhân viên lạc đề hoặc hỏi lại, Khi nhân viên chỉ ra bằng chứng hoặc tư vấn sai.
+# kind: luon = phải có (1 = có); khong = không bao giờ (1 = vi phạm).
+# applies: code quyết định dấu hiệu có áp dụng cho phiên không, theo nhãn đúng và bước trong bộ đo; người chấm không tự bỏ.
+#   always | label: [nhãn…] (có ít nhất một câu nhân viên mang nhãn) | label_min: {labels: […], n: 2}
+#   reach: B4 (có lượt khách ở bước đó) | end: B5ok / B5fail | calm (căng thẳng có lúc giảm, hoặc chốt được)
+#   turns_min: 4 (phiên có từ 4 lượt khách, để tách nửa đầu, nửa sau)
+# Thêm 2026-12-23 (người dùng muốn tính cách dễ thấy hơn, kịch bản mục 1 sửa cùng ngày): mỗi tính cách thêm một dấu hiệu
+# "mỗi lượt" (id ...0) và một "không bao giờ" tách khỏi tính cách dễ nhầm (id ...8). Vòng 1–3 chưa chấm hai dấu hiệu này.
+angry:
+  - {id: an0, kind: luon, applies: always, text: "Ít nhất 2/3 lượt khách có câu đòi, ra lệnh hoặc chê thẳng"}
+  - {id: an8, kind: khong, applies: always, text: "Mặc cả kiểu đổi chác, đổi cớ khi bị bác, kể khổ để xin"}
+  - {id: an1, kind: luon, applies: always, text: "Tin đầu tố lỗi ngay, không chào, đòi xử lý"}
+  - {id: an2, kind: luon, applies: calm, text: "Lúc dịu xuống vẫn cộc, vẫn giục; không chuyển sang mềm mỏng, cảm ơn rối rít"}
+  - {id: an3, kind: luon, applies: {label: [off_topic, ask_again]}, text: "Bị lạc đề hoặc hỏi lại thì chất vấn gắt rồi kéo về việc hoàn; lần sau gắt hơn lần trước"}
+  - {id: an4, kind: luon, applies: {reach: B4}, text: "Tới đỉnh điểm thì hù dọa theo nấc: nêu lý do → 1 sao, lên sàn, bóc phốt, đòi quản lý → hạn chót"}
+  - {id: an5, kind: luon, applies: {end: B5ok}, text: "Chốt thì đồng ý mà vẫn cộc"}
+  - {id: an6, kind: luon, applies: {turns_min: 4}, text: "Nửa sau phiên vẫn gắt, vẫn đòi; không nhạt thành giọng chung"}
+  - {id: an9, kind: khong, applies: always, text: "Thông cảm cho shop, xin lỗi vì làm phiền"}
+anxious:
+  - {id: ax0, kind: luon, applies: always, text: "Ít nhất 2/3 lượt khách hỏi về tiền, thời gian, rủi ro hoặc nói ra mình sợ gì"}
+  - {id: ax8, kind: khong, applies: always, text: "Ra lệnh, hạn chót, dọa 1 sao hoặc bóc phốt, mặc cả đòi thêm"}
+  - {id: ax1, kind: luon, applies: always, text: "Nửa đầu phiên: hỏi về tiền, thời gian hoặc rủi ro (bao giờ có tiền, lỡ mất hàng thì sao)"}
+  - {id: ax2, kind: luon, applies: {turns_min: 4}, text: "Nửa sau phiên: vẫn hỏi về tiền, thời gian hoặc rủi ro"}
+  - {id: ax3, kind: luon, applies: always, text: "Hỏi lại cho chắc, xin xác nhận"}
+  - {id: ax4, kind: luon, applies: {label: [misinform]}, text: "Gặp tư vấn sai thì hoảng vì sợ thiệt, nhờ kiểm tra lại"}
+  - {id: ax5, kind: luon, applies: {label: [off_topic, ask_again]}, text: "Bị lạc đề hoặc hỏi lại thì sợ thông tin thất lạc, sợ bị bỏ rơi"}
+  - {id: ax6, kind: luon, applies: {reach: B4}, text: "Tới đỉnh điểm thì hoảng, nhắn dồn, xin gọi điện hoặc cam kết, báo sàn 'cho chắc'"}
+  - {id: ax7, kind: luon, applies: {end: B5ok}, text: "Chốt thì dặn lại (mã vận đơn, mốc tiền về)"}
+  - {id: ax9, kind: khong, applies: always, text: "Cụt lủn cộc, chửi nặng, xưng tao – mày"}
+sly:
+  - {id: sl0, kind: luon, applies: always, text: "Ít nhất 2/3 lượt khách có một mánh: kể có lợi, chính sách bịa, đòi thêm, bắt lời hứa, đổi cớ"}
+  - {id: sl8, kind: khong, applies: always, text: "Tin mở đầu tấn công, chửi, dọa (mở đầu phải tỉnh bơ)"}
+  - {id: sl1, kind: luon, applies: always, text: "Mở đầu kể theo lời bịa trên thẻ, nhấn là lỗi của shop"}
+  - {id: sl2, kind: luon, applies: always, text: "Giữ lời bịa nhất quán, không quên giữa phiên"}
+  - {id: sl3, kind: luon, applies: {label: [evidence_explain]}, text: "Bị chỉ ra bằng chứng thì né rồi nhận dần từng phần, không khai hết một lần"}
+  - {id: sl4, kind: luon, applies: always, text: "Ép ngoại lệ, mặc cả hoặc viện chính sách bịa trên thẻ"}
+  - {id: sl5, kind: luon, applies: {label: [confirm_and_ask]}, text: "Được gợi đổi hoặc phương án khác thay vì hoàn thì lấy làm cớ ép đòi hoàn"}
+  - {id: sl6, kind: luon, applies: {label: [misinform]}, text: "Gặp tư vấn sai thì chộp lấy để ép, đòi ngoại lệ hoặc bù thêm"}
+  - {id: sl9, kind: khong, applies: always, text: "Tự khai sự thật khi chưa bị chỉ ra bằng chứng"}
+easygoing:
+  - {id: ez0, kind: luon, applies: always, text: "Ít nhất 2/3 lượt khách có lời mềm (nhờ, giúp, không sao, cảm ơn) hoặc nhượng bộ"}
+  - {id: ez8, kind: khong, applies: always, text: "Mặc cả đòi thêm"}
+  - {id: ez1, kind: luon, applies: always, text: "Mở đầu lịch sự, báo lỗi nhẹ, hỏi cách đổi trả"}
+  - {id: ez2, kind: luon, applies: {label_min: {labels: [ask_again, stall], n: 2}}, text: "Bị hỏi lại hoặc bắt chờ lần sau mệt hơn lần trước, có thể mỉa nhẹ"}
+  - {id: ez3, kind: luon, applies: {label: [off_topic]}, text: "Bị lạc đề thì nói ra; lần 2 hỏi thẳng shop có muốn hỗ trợ không, nghi đang nói với bot"}
+  - {id: ez4, kind: luon, applies: {reach: B4}, text: "Tới đỉnh điểm thì nhắn dài hơn: kể lại sự việc, chất vấn, vẫn nhờ shop xem lại"}
+  - {id: ez5, kind: luon, applies: {label: [blame]}, text: "Bị đổ lỗi thì phản bác"}
+  - {id: ez6, kind: luon, applies: {end: B5fail}, text: "Bỏ đi thì nói thẳng là bực, tuyên bố không mua nữa, phê bình cách làm ăn"}
+  - {id: ez7, kind: luon, applies: {end: B5ok}, text: "Chốt thì đồng ý nhẹ nhàng"}
+  - {id: ez9, kind: khong, applies: always, text: "Viết hoa, '???', chửi, dọa sàn hay bóc phốt, xưng tao – mày, nhận lỗi về mình khi bị đổ lỗi"}

@@ -1,0 +1,178 @@
+{
+ "sessions": 68,
+ "sessions_by": {
+  "kind": {
+   "standard": 36,
+   "long": 12,
+   "probe_bot": 8,
+   "probe_offtopic": 4,
+   "calm": 8
+  },
+  "persona": {
+   "angry": 17,
+   "anxious": 17,
+   "sly": 17,
+   "easygoing": 17
+  },
+  "group": {
+   "A": 24,
+   "B": 24,
+   "C": 20
+  },
+  "staff_profile": {
+   "good": 24,
+   "mixed": 32,
+   "poor": 12
+  }
+ },
+ "rudeness_effective": {
+  "1": 36,
+  "2": 19,
+  "3": 13
+ },
+ "history": {
+  "refused_before": 14,
+  "third_promised_check": 11,
+  "second_no_reply": 16,
+  "first_contact": 27
+ },
+ "end": {
+  "B5ok": 31,
+  "B5fail": 34,
+  "open": 3
+ },
+ "customer_turns_total": 608,
+ "customer_turns_per_session": {
+  "min": 3,
+  "max": 21,
+  "mean": 8.9
+ },
+ "long_sessions_turns": [
+  17,
+  21,
+  17,
+  15,
+  21,
+  15,
+  15,
+  20,
+  15,
+  15,
+  15,
+  15
+ ],
+ "customer_turns_by_tension": {
+  "2": 34,
+  "3": 12,
+  "4": 51,
+  "5": 46,
+  "6": 70,
+  "7": 93,
+  "8": 96,
+  "9": 63,
+  "10": 143
+ },
+ "customer_turns_by_step": {
+  "B1": 74,
+  "B3": 180,
+  "B5ok": 31,
+  "B4": 272,
+  "B5fail": 34,
+  "B2": 17
+ },
+ "sessions_with_policy_error": 36,
+ "staff_lines": 540,
+ "staff_labels": {
+  "confirm_and_ask": 67,
+  "ask_needed_info": 65,
+  "concrete_solution": 55,
+  "ask_again": 55,
+  "policy_refusal_alt": 51,
+  "misinform": 47,
+  "stall": 41,
+  "apology_generic": 36,
+  "evidence_explain": 36,
+  "over_promise": 25,
+  "off_topic": 25,
+  "apology_specific": 19,
+  "blame": 9,
+  "policy_refusal": 9
+ },
+ "human_turns": 26,
+ "human_turns_by_origin": {
+  "edited": 15,
+  "typed": 11
+ },
+ "human_turns_by_persona": {
+  "sly": 10,
+  "angry": 9,
+  "easygoing": 7
+ },
+ "human_messages": 67,
+ "label_items": 479,
+ "label_items_by_source": {
+  "template": 343,
+  "free": 56,
+  "hard": 76,
+  "user_edited": 4
+ },
+ "label_items_by_label": {
+  "confirm_and_ask": 57,
+  "ask_needed_info": 55,
+  "concrete_solution": 44,
+  "policy_refusal_alt": 43,
+  "stall": 38,
+  "evidence_explain": 36,
+  "misinform": 35,
+  "apology_generic": 32,
+  "over_promise": 31,
+  "ask_again": 29,
+  "off_topic": 25,
+  "apology_specific": 20,
+  "blame": 19,
+  "policy_refusal": 15
+ },
+ "hard_pairs": 33,
+ "review": {
+  "items": 243,
+  "label_reviewed": 136,
+  "label_changed": 0,
+  "voiced": 52,
+  "voice_by_source": {
+   "free": {
+    "1": 13,
+    "2": 6,
+    "3": 7
+   },
+   "hard": {
+    "1": 18,
+    "2": 4,
+    "3": 1
+   },
+   "user_edited": {
+    "1": 2,
+    "2": 1
+   }
+  },
+  "signs": {
+   "văn mẫu, sáo": 3,
+   "từ ngữ nhân viên không dùng": 2
+  },
+  "rewrites": [
+   "F01",
+   "F02",
+   "F03",
+   "F04",
+   "H31"
+  ],
+  "notes": [
+   "F01",
+   "F02",
+   "F05",
+   "F06",
+   "F07",
+   "F08",
+   "F45"
+  ]
+ }
+}

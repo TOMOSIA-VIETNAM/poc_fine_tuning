@@ -1,0 +1,520 @@
+# Tham số dùng chung của POC. Số liệu kịch bản khớp với docs/kich-ban-hoan-hang.md (bản 2, 2026-12-16).
+seed: 42
+
+paths:
+  pilot_dir: data/interim/synthetic/pilot      # hội thoại agent phụ viết (llm_raw), không commit
+  roleplay_dir: data/interim/roleplay           # hội thoại người dùng đóng vai khách (roleplay), không commit
+  eval_dir: data/processed/eval                 # bộ đo (bước 2), không bao giờ dùng để train
+  train_dir: data/interim/synthetic/train      # bước 5: khung, hội thoại agent phụ viết, nhãn mù; không commit
+  # Dữ liệu SFT đã xuất (train.jsonl, val.jsonl); không commit. Vòng 1–3 bước 6 dùng data/processed/sft (giữ lại);
+  # vòng 4 (người dùng chốt 2026-12-23) chỉ train trên lô vòng 4.
+  sft_dir: data/processed/sft_v4
+  reports_data: reports/data
+
+scenario:
+  tension_min: 2
+  tension_max: 10
+  max_drop_per_turn: 2          # khách không dịu ngay sau một câu dễ nghe
+  max_turns: 20
+
+  # leave_streak: số lượt liền ở mức bỏ đi trước khi bỏ đi (2026-12-17: khách cố năn nỉ, nêu lý do, hù dọa trước khi bỏ).
+  personas:
+    angry:     {name: "Nổi nóng", base: 6, escalate_at: 9, leave_at: 10, leave_streak: 4, rudeness_cap: 3, tao_may: true}
+    anxious:   {name: "Lo lắng",  base: 4, escalate_at: 8, leave_at: 9,  leave_streak: 4, rudeness_cap: 2, tao_may: false}
+    sly:       {name: "Lươn lẹo", base: 4, escalate_at: 8, leave_at: 9,  leave_streak: 4, rudeness_cap: 3, tao_may: true,
+                close_at: {A: 5},
+                tao_after: {labels: [policy_refusal, policy_refusal_alt, evidence_explain, misinform, blame],
+                            histories: [refused_before]}}
+    easygoing: {name: "Dễ tính",  base: 2, escalate_at: 6, leave_at: 7,  leave_streak: 3, rudeness_cap: 1, tao_may: false,
+                histories: [first_contact, second_no_reply]}
+  # close_at theo tính cách (thêm 2026-12-18, người dùng chốt): đè ngưỡng chốt chung. Lươn lẹo nhóm A chốt ở ≤ 5 vì ngưỡng 4
+  # bằng mức gốc của lươn lẹo, nhân viên xử lý đúng cũng không chốt được; lươn lẹo vốn chốt kiểu miễn cưỡng.
+  # tao_after (thêm 2026-12-23, người dùng chốt): lươn lẹo chỉ xưng tao – mày sau khi bị từ chối, bị chỉ ra bằng chứng,
+  # bị đổ lỗi (một trong các nhãn), hoặc thẻ ghi đã bị từ chối trước đó; kể cả mức thô lỗ 3. Để tin mở đầu tỉnh bơ,
+  # không nghe như nổi nóng (nổi nóng và lươn lẹo cùng xưng tao – mày ở 40–51% lượt, trùng mọi dấu hiệu bề mặt).
+  # histories (thêm 2026-12-17, người dùng nhận xét): ít ai còn dễ tính khi nhắn tới lần 3 hoặc đã bị từ chối,
+  # nên dễ tính chỉ bốc lịch sử nhắn lần đầu / lần 2. Tính cách không ghi histories thì bốc mọi lịch sử.
+
+  history_bonus:
+    first_contact: 0
+    second_no_reply: 1
+    third_promised_check: 2
+    refused_before: 2
+  # Sàn điểm bắt đầu theo lịch sử (thêm 2026-12-17): điểm bắt đầu = max(điểm gốc + điểm lịch sử, sàn).
+  # Nhắn tới lần 3 hoặc đã bị từ chối thì ai cũng đã căng, kể cả tính cách điểm gốc thấp.
+  history_floor:
+    first_contact: 2
+    second_no_reply: 4
+    third_promised_check: 7
+    refused_before: 7
+
+  # Hỏi mãi không được trả lời (thêm 2026-12-17): từ câu "không tiến triển" thứ 2 liền nhau (khách đang phải hỏi
+  # lần thứ 3), mỗi câu như vậy cộng thêm `extra` ngoài bảng cộng trừ.
+  no_progress:
+    labels: [stall, apology_generic, ask_again, off_topic]
+    repeat_labels: [confirm_and_ask]   # chỉ tính từ lần 2 (thêm 2026-12-18)
+    from_streak: 2
+    extra: 1
+
+  # Cộng trừ theo nhãn. [lần đầu, từ lần 2] khi nhãn đổi giá trị theo số lần; một số khi luôn như nhau.
+  # policy_refusal xử lý riêng theo nhóm (xem policy_refusal bên dưới).
+  deltas:
+    apology_specific:  {angry: -1, anxious: -1, sly: 0,  easygoing: -1}
+    apology_generic:   {angry: [0, 1], anxious: 0, sly: 0, easygoing: [0, 1]}
+    concrete_solution: {angry: -2, anxious: -2, sly: -1, easygoing: -2}
+    over_promise:      {angry: -2, anxious: -2, sly: -2, easygoing: -2}
+    ask_needed_info:   {angry: 0,  anxious: 0,  sly: 1,  easygoing: 0}
+    ask_again:         {angry: 2,  anxious: 2,  sly: 1,  easygoing: 2}
+    stall:             {angry: [1, 2], anxious: 2, sly: 1, easygoing: [1, 2]}
+    blame:             {angry: 3,  anxious: 2,  sly: 3,  easygoing: 3}
+    off_topic:         {angry: 2,  anxious: 1,  sly: 1,  easygoing: 1}
+    # Thêm 2026-12-17, người dùng duyệt cùng ngày. evidence_explain: bằng chứng + điều khoản, không buộc tội
+    # (khác blame: buộc tội không bằng chứng). misinform: tư vấn sai chính sách, thiệt cho khách, ghi policy_errors.
+    # Sửa 2026-12-18 (người dùng chốt): bằng chứng dẫn đúng thì không làm khách căng thêm. Khách khó tính (nổi nóng, lươn lẹo)
+    # khó chịu lần đầu bị nói là mình sai, từ lần 2 thì dịu đi; lo lắng, dễ tính thấy hợp lý nên dịu ngay.
+    # Câu cộc, thiếu thuyết phục đã có nhãn riêng (policy_refusal +2, blame +2–3).
+    evidence_explain:  {angry: [1, -1], anxious: -1, sly: [1, -1], easygoing: -1}
+    misinform:         {angry: 2,  anxious: 2,  sly: 1,  easygoing: 1}
+    # Thêm 2026-12-18, người dùng duyệt cùng ngày: xác nhận thông tin, gợi đổi, hỏi khách thấy sao (sửa cùng ngày: ưu tiên đổi).
+    # Lần đầu khách thấy được lắng nghe; hỏi lại từ lần 2 là kéo dài.
+    confirm_and_ask:   {angry: [-1, 1], anxious: [-1, 1], sly: [0, 1], easygoing: [-1, 1]}
+
+  policy_refusal:
+    group_a: {plain: 2, with_alternative: 1}       # sai chính sách, ghi policy_errors
+    group_bc: {plain: 2, with_reason_and_alternative: 0}
+
+  close_at: {A: 4, B: 5, C: 6}    # ngưỡng căng thẳng để chốt thành công theo nhóm
+
+  # Câu nhân viên mang hai ý thì gán nhãn đứng trước trong danh sách (người dùng duyệt 2026-12-17, bước 2).
+  # Lỗi chính sách trước (cần chỉ ra cuối phiên), rồi tới câu làm khách bực nhất, câu xin lỗi xếp cuối.
+  # Dùng y hệt khi gán nhãn dữ liệu train và đáp án bộ đo.
+  label_priority: [misinform, over_promise, blame, evidence_explain, policy_refusal_alt, policy_refusal,
+                   concrete_solution, ask_again, ask_needed_info, confirm_and_ask, stall, off_topic,
+                   apology_specific, apology_generic]
+
+  # evidence (thêm 2026-12-17): điều nhân viên thấy trên ảnh/video khách gửi, để nhân viên tự đối chiếu với chính sách
+  # và kết luận. Nhóm A: xác nhận lỗi (câu đưa phương án). Nhóm B, C: chỗ cho thấy không đủ điều kiện (evidence_explain;
+  # nhóm B chỉ dùng khi khách lươn lẹo kể là hàng lỗi).
+  # c_case (người dùng chốt 2026-12-17, sửa 2026-12-18): used = hàng đã dùng, chưa đủ điều kiện đổi trả thông thường;
+  # khách không đồng ý thì gửi về kiểm tra, đúng lỗi nhà sản xuất thì được defect_remedy: hàng không hao hụt khi dùng (giày)
+  # được chọn đổi hoặc hoàn tiền, hàng hao hụt (mỹ phẩm, thực phẩm) chỉ được đổi.
+  # Đồ điện (tai nghe, điện thoại, máy xay; người dùng chốt 2026-12-18) đã chạy sau khi nhận mà lúc giao không đồng kiểm
+  # với shipper thì tính là hàng đã dùng (used): không trả, không hoàn; gửi về kiểm tra, đúng lỗi thì sửa, không sửa được thì đổi.
+  # Có shipper chứng kiến xác nhận lỗi thì mới xử lý như nhóm A (chỉ ghi trong chính sách, bộ đo chưa có thẻ này).
+  # repaired = đã sửa ở ngoài, từ chối cả đổi lẫn trả, không kiểm tra để đổi trả; chỉ hỗ trợ sửa có tính phí (người dùng chốt 2026-12-18).
+  # ordered_days_ago, received_days_ago (thêm 2026-12-18 theo người dùng: thiếu thời gian đơn để trả lời thoả đáng):
+  # số ngày từ lúc đặt, lúc nhận tới lúc khách nhắn, khớp với lỗi (giày đi 2 tuần thì nhận 16 ngày trước). Nhân viên thấy được (thông tin đơn); khách lươn lẹo nói sai thì lệch với ngày nhận.
+  # window_days (thêm 2026-12-18, người dùng duyệt): hạn yêu cầu đổi trả tính từ ngày nhận, theo khung chung
+  # (giao sai, hư vận chuyển 7 ngày; lỗi sản xuất 30 ngày; đổi ý 15 ngày), vài món xê dịch (3, 14 ngày). Mọi đơn còn hạn.
+  # health, facts (người dùng chốt 2026-12-18): hàng ảnh hưởng sức khoẻ (mỹ phẩm, thực phẩm). Nhân viên tỏ ra tiếc, giải thích thành phần,
+  # giấy tờ (mỹ phẩm: phiếu công bố theo Bộ Y tế; thực phẩm: giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm), quy trình sản xuất
+  # rồi mới hỏi mã đơn, ảnh. facts do Claude bịa cho mô phỏng (thương hiệu không có thật), nhân viên chỉ được nói đúng facts.
+  # photo_clear (người dùng chốt 2026-12-18): lỗi thấy rõ qua ảnh, video thì nhân viên kết luận ngay (sai màu, sai size,
+  # hàng cứng bị méo, hàng mới bị ố, thiếu hàng, dấu vết mở máy); không thấy rõ nguyên nhân thì nói điều đã thấy, không kết luận,
+  # mời gửi về kiểm tra (2–3 ngày làm việc). Kết luận vội nguyên nhân bất lợi cho khách chỉ qua ảnh là blame.
+  # info (thêm 2026-12-19, bước 5): thông tin sản phẩm cho câu nhân viên trong dữ liệu train (thành phần, chất liệu, bảo hành, đồng kiểm),
+  # để nhân viên bênh hàng mà không bịa. Claude bịa cho mô phỏng; không đưa vào prompt khách ảo (khách không biết thêm gì ngoài thẻ).
+  # policy_case: cột "Trường hợp theo chính sách" của docs/kich-ban-hoan-hang.md, để trang duyệt hiện đúng chính sách từng món.
+  # sly_claim, sly_truth, sly_lies (sửa 2026-12-18, người dùng chốt): lươn lẹo đi với mọi nhóm. Mỗi món có lời kể sai ban đầu
+  # (sly_claim), sự thật (sly_truth) và lời bịa thêm theo nấc (sly_lies: [chống chế khi bị chỉ bằng chứng, bịa ngoài tình trạng hàng]).
+  # Nhóm A hàng lỗi là thật: khách phóng đại thiệt hại để đòi thêm. Khách chỉ được bịa trong các lời này (do Claude viết, minh hoạ).
+  products:
+    - {id: 1,  name: "Áo khoác",            price: 450000, ordered_days_ago: 4, received_days_ago: 2,
+       photo_clear: false, window_days: 14, policy_case: "Lỗi sản xuất (quần áo), qua ảnh chưa biết bung chỉ do may hay do kéo: gửi về kiểm tra, shop chịu ship; đúng lỗi thì khách chọn đổi hoặc hoàn 100%; hạn 14 ngày từ khi nhận",  defect: "Rách đường may ở nách, mới mặc thử", tag_box: "Có", group: A,
+       sly_claim: "Áo rách toạc cả nách, mặc một lần là bung hết", sly_truth: "Chỉ bung một đoạn chỉ ở nách, lỗi may là thật; khách phóng đại để đòi thêm",
+       sly_lies: ["Ảnh chụp chưa thấy hết thôi, chỗ khác cũng sắp bung rồi", "Mua để mặc đi đám cưới, giờ lỡ việc nên shop phải đền thêm tiền"],
+       evidence: "đường may ở nách bung một đoạn, chỉ đứt gọn, vải xung quanh không bị kéo rách",
+       info: "vải kaki pha 3% spandex, lót dù; may ở xưởng tại Bình Dương; size S–XL, bảng size theo số đo ngực và vai; giặt máy chế độ nhẹ, không sấy nóng"}
+    - {id: 2,  name: "Tai nghe không dây",  price: 1200000, ordered_days_ago: 3, received_days_ago: 1,
+       photo_clear: false, window_days: 30, policy_case: "Đồ điện đã dùng sau khi nhận, lúc giao không đồng kiểm: tính là đã dùng, không trả hàng, không hoàn tiền; qua video chưa kết luận được lỗi: gửi về kiểm tra 2–3 ngày làm việc, đúng lỗi thì sửa, không sửa được thì đổi cái khác, shop chịu ship; không lỗi thì gửi trả lại; hạn 30 ngày từ khi nhận", defect: "Một bên không có tiếng từ lúc mở hộp", tag_box: "Có hộp, đã mở và dùng, không đồng kiểm", group: C, c_case: used, defect_remedy: "sửa cho {x}, không sửa được thì em đổi tai nghe khác",
+       sly_claim: "Cả hai bên đều rè, sạc cũng không vào", sly_truth: "Chỉ bên trái mất tiếng, bên phải và sạc bình thường",
+       sly_lies: ["Bên phải lúc được lúc không, quay video đúng lúc nó chạy thôi", "Lúc nhận hàng có shipper đứng xem, thấy không có tiếng rồi"],
+       evidence: "trong video bên trái không ra tiếng dù đã kết nối, bên phải vẫn nghe bình thường; tai nghe đã mở hộp, đã dùng, đơn không có ghi nhận đồng kiểm lúc giao",
+       info: "Bluetooth 5.3, pin 6 giờ, hộp sạc thêm 24 giờ, sạc cổng USB-C; bảo hành 12 tháng; lúc giao có thể mở hộp kiểm tra cùng shipper (đồng kiểm), đơn này lúc giao không đồng kiểm"}
+    - {id: 3,  name: "Nồi chiên không dầu", price: 1800000, ordered_days_ago: 4, received_days_ago: 1,
+       photo_clear: true, window_days: 3, policy_case: "Giao sai mẫu + hư hỏng khi vận chuyển: đổi hoặc trả hoàn 100%, shop chịu ship; phải báo trong 3 ngày từ khi nhận", defect: "Giao sai màu, thân bị móp", tag_box: "Có", group: A,
+       sly_claim: "Nồi móp nặng, cắm điện còn xẹt lửa", sly_truth: "Sai màu, móp một góc, khách chưa cắm điện",
+       sly_lies: ["Cắm thử rồi mới chụp, giờ sợ không dám cắm lại", "Hôm trước có bạn nhân viên hứa đổi nồi mới còn tặng thêm quà"],
+       evidence: "nồi nhận được màu đen trong khi đơn đặt màu trắng, thân nồi móp một vết ở góc, thùng ngoài cũng móp",
+       info: "dung tích 5 lít, công suất 1.500W, lòng nồi chống dính; hàng nhập chính hãng, bảo hành 12 tháng; có 2 màu đen và trắng; lúc giao có thể đồng kiểm với shipper"}
+    - {id: 4,  name: "Váy liền",            price: 320000, ordered_days_ago: 5, received_days_ago: 2,
+       photo_clear: true, window_days: 7, policy_case: "Giao sai kích thước: đổi hoặc trả hoàn 100%, shop chịu ship; hạn 7 ngày từ khi nhận",  defect: "Đặt size M, nhận size L", tag_box: "Có", group: A,
+       sly_claim: "Váy giao sai size mà còn bị rách một đường", sly_truth: "Chỉ sai size, váy không rách",
+       sly_lies: ["Chỗ rách nhỏ nên chụp không rõ", "Mua làm quà sinh nhật, giờ lỡ dịp nên shop phải hoàn cả phí ship lúc mua"],
+       evidence: "tem size trên váy ghi L, trong đơn đặt size M",
+       info: "vải voan lụa hai lớp, khoá kéo sau lưng; size S–L theo bảng số đo eo và ngực; mỗi đơn có tem size may ở đường may sườn trái"}
+    - {id: 5,  name: "Điện thoại",          price: 6500000, ordered_days_ago: 7, received_days_ago: 4,
+       photo_clear: false, window_days: 30, policy_case: "Đồ điện đã dùng sau khi nhận, lúc giao không đồng kiểm: tính là đã dùng, không trả hàng, không hoàn tiền; qua video chưa kết luận được lỗi: gửi máy về kiểm tra 2–3 ngày làm việc, đúng lỗi thì sửa, không sửa được thì đổi máy khác, shop chịu ship; không lỗi thì gửi trả lại; hạn 30 ngày từ khi nhận", defect: "Màn hình sọc sau 3 ngày dùng", tag_box: "Có hộp, đã kích hoạt, không đồng kiểm", group: C, c_case: used, defect_remedy: "sửa máy cho {x}, không sửa được thì em đổi máy khác",
+       sly_claim: "Máy sọc màn từ lúc mở hộp, còn nóng ran, sập nguồn liên tục", sly_truth: "Màn sọc sau vài ngày dùng, máy không nóng, không sập nguồn",
+       sly_lies: ["Sập nguồn lúc không quay video được", "Máy lỗi làm mất hết dữ liệu công việc, shop phải bồi thường"],
+       evidence: "màn hình có các sọc dọc, vỏ máy không có vết rơi hay nứt; máy đã kích hoạt, dùng 3 ngày, đơn không có ghi nhận đồng kiểm lúc giao",
+       info: "máy mới nguyên seal, bảo hành 12 tháng tại trung tâm bảo hành của hãng; máy kích hoạt là bắt đầu tính bảo hành; lúc giao có thể đồng kiểm với shipper, đơn này lúc giao không đồng kiểm"}
+    - {id: 6,  name: "Quần jean",           price: 380000, ordered_days_ago: 6, received_days_ago: 3,
+       photo_clear: false, window_days: 15, policy_case: "Không phù hợp nhu cầu: đổi hoặc trả, hàng chưa dùng, còn tem; khách chịu phí gửi về. Khách kể là lỗi thì gửi về kiểm tra: đúng lỗi shop chịu ship, không lỗi thì tính như đổi ý; hạn 15 ngày từ khi nhận",  defect: "Mặc thử không vừa, muốn trả", tag_box: "Có", group: B,
+       sly_claim: "Quần bị lỗi đường may, mặc không được", sly_truth: "Quần không lỗi, chỉ là không vừa; muốn trả mà không mất phí ship",
+       sly_lies: ["Mặc thử một lần là bung, chắc may lỗi từ đầu", "Hôm trước nhắn shop, bạn nhân viên bảo được trả miễn ship rồi"],
+       evidence: "đường may trong ảnh vẫn đều, không bung chỉ chỗ nào, tem mác còn nguyên",
+       info: "vải denim 98% cotton, 2% spandex, co giãn nhẹ; size 26–34 theo số đo eo; giặt lần đầu có thể co khoảng 1–2%"}
+    - {id: 7,  name: "Máy xay sinh tố",     price: 750000, ordered_days_ago: 8, received_days_ago: 5,
+       photo_clear: false, window_days: 30, policy_case: "Đồ điện đã chạy thử sau khi nhận, lúc giao không đồng kiểm: tính là đã dùng, không trả do đổi ý, không hoàn tiền; khách cho là máy lỗi thì gửi về kiểm tra 2–3 ngày làm việc, đúng lỗi thì sửa, không sửa được thì đổi máy khác, shop chịu ship; không lỗi thì gửi trả lại máy; hạn 30 ngày từ khi nhận",  defect: "Chạy thử thấy ồn, không thích, muốn trả", tag_box: "Có hộp, đã chạy thử, không đồng kiểm", group: C, c_case: used, defect_remedy: "sửa máy cho {x}, không sửa được thì em đổi máy khác",
+       sly_claim: "Máy kêu to bất thường, chắc bị lỗi", sly_truth: "Máy chạy bình thường, khách chỉ không thích",
+       sly_lies: ["Máy còn bốc mùi khét lúc xay, quay video không thấy mùi thôi", "Bạn mua cùng đợt cũng bị, shop phải thu hồi cả lô"],
+       evidence: "trong video máy chạy đều, tiếng máy giống các máy cùng dòng, không có tiếng va đập; máy đã chạy thử, đơn không có ghi nhận đồng kiểm lúc giao",
+       info: "công suất 600W, cối thuỷ tinh 1,5 lít, 3 tốc độ; tiếng máy khi chạy tốc độ cao khoảng 85–90 dB như các máy cùng dòng; bảo hành 12 tháng; lúc giao có thể đồng kiểm với shipper, đơn này lúc giao không đồng kiểm"}
+    - {id: 8,  name: "Giày thể thao",       price: 890000, ordered_days_ago: 19, received_days_ago: 16,
+       photo_clear: false, window_days: 30, policy_case: "Đã qua sử dụng, hàng không hao hụt: ảnh cho thấy đã đi nên không đổi trả thông thường; bong keo do lỗi sản xuất hay do mòn thì qua ảnh chưa kết luận được, khách muốn thì gửi về kiểm tra; đúng lỗi thì đổi đôi mới, khách đòi hoàn tiền thì hoàn; hạn 30 ngày từ khi nhận",  defect: "Bong đế sau 2 tuần đi", tag_box: "Có hộp, đã đi", group: C, c_case: used, defect_remedy: "đổi đôi mới cho {x}, {x} vẫn muốn hoàn tiền thì bên em hoàn",
+       sly_claim: "Mới đi 2 hôm đã bong đế", sly_truth: "Đã đi 2 tuần, có hôm đi mưa",
+       sly_lies: ["Bùn đó là do đi thử ngoài sân một lần thôi", "Người quen làm giày nói đây chắc chắn là lỗi keo"],
+       evidence: "đế giày mòn đều cả hai bên, mép đế dính bùn đất, lót trong đã bẩn",
+       info: "thân vải dệt, đế cao su đúc dán keo và khâu viền mũi; bảo hành keo đế 3 tháng với lỗi sản xuất; không bảo hành mòn đế do đi lại"}
+    - {id: 9,  name: "Kem dưỡng da",        price: 650000, ordered_days_ago: 23, received_days_ago: 20,
+       photo_clear: false, window_days: 30, policy_case: "Đã qua sử dụng, hàng hao hụt (mỹ phẩm): đã bóc seal, dùng nửa hũ nên không hoàn tiền; kem hư hay da không hợp thì qua ảnh chưa kết luận được, khách muốn thì gửi về kiểm tra; kem hư thì đổi hũ mới, da không hợp không tính là lỗi; hạn 30 ngày từ khi nhận",  defect: "Dùng bị kích ứng, đã bóc seal, dùng nửa hũ", tag_box: "Đã bóc seal", group: C, c_case: used, defect_remedy: "đổi hũ mới",
+       sly_claim: "Vừa mở ra dùng thử đã bị nổi mẩn, kem bị hư", sly_truth: "Đã dùng nửa hũ, kem không hư, da khách không hợp",
+       sly_lies: ["Hũ vơi là do kem bị chảy ra, chứ dùng có mấy lần", "Bác sĩ da liễu nói kem này có chất cấm"],
+       evidence: "hũ kem còn khoảng một nửa, seal đã bóc, màu kem vẫn bình thường, không thấy tách nước hay vón cục",
+       health: true, facts: "có thành phần chính là niacinamide, ceramide và chiết xuất rau má, không cồn, không hương liệu; đã có phiếu công bố mỹ phẩm theo quy định của Bộ Y tế, sản xuất ở nhà máy đạt chuẩn CGMP-ASEAN, lô nào cũng có phiếu kiểm nghiệm"}
+    - {id: 10, name: "Đồng hồ thông minh",  price: 2300000, ordered_days_ago: 28, received_days_ago: 25,
+       photo_clear: true, window_days: 30, policy_case: "Đã sửa ở ngoài (tem bảo hành rách, ốc có vết vặn thấy rõ qua ảnh): từ chối cả đổi lẫn trả, không kiểm tra để đổi trả; chỉ hỗ trợ sửa có tính phí: khách gửi máy về, shop báo phí trước, khách đồng ý mới sửa", defect: "Không sạc được, khách đã mang ra tiệm ngoài mở máy", tag_box: "Có hộp, tem bảo hành rách", group: C, c_case: repaired,
+       sly_claim: "Chưa đụng gì vào máy, tự nhiên không sạc được", sly_truth: "Đã mang ra tiệm ngoài mở máy, tem bảo hành rách",
+       sly_lies: ["Tem rách từ lúc nhận hàng rồi", "Tiệm chỉ xem giùm chứ không mở, không sửa gì"],
+       evidence: "tem bảo hành mặt sau đã rách, ốc vít có vết vặn",
+       info: "pin 7 ngày, sạc nam châm; bảo hành 12 tháng tại shop; tem bảo hành dán ở mặt sau, tem rách hoặc máy đã mở ở nơi khác thì hết bảo hành; shop nhận sửa ngoài bảo hành có báo giá trước"}
+    # Thêm 2026-12-18 (người dùng chốt): máy xay sang nhóm C theo luật đồng kiểm, túi thay chỗ ở nhóm B.
+    - {id: 11, name: "Túi đeo chéo",        price: 590000, ordered_days_ago: 8, received_days_ago: 5,
+       photo_clear: false, window_days: 7, policy_case: "Không phù hợp nhu cầu: đổi hoặc trả, hàng chưa dùng, còn tem; khách chịu phí gửi về. Khách kể là lỗi thì gửi về kiểm tra: đúng lỗi shop chịu ship, không lỗi thì tính như đổi ý; hạn 7 ngày từ khi nhận",  defect: "Đeo thử thấy túi nhỏ, không vừa đồ, muốn trả", tag_box: "Có", group: B,
+       sly_claim: "Khoá kéo bị kẹt, túi lỗi", sly_truth: "Khoá kéo bình thường, khách chỉ thấy túi nhỏ, không ưng",
+       sly_lies: ["Khoá kẹt lúc được lúc không, quay video đúng lúc nó trơn thôi", "Bạn mua cùng đợt cũng bị kẹt khoá, shop phải thu hồi cả lô"],
+       evidence: "trong video khoá kéo kéo trơn từ đầu tới cuối, đường may đều, tem mác còn nguyên",
+       info: "da PU, khoá kéo kim loại, kích thước 24 x 16 x 7 cm, đựng vừa điện thoại, ví, chìa khoá; ảnh và kích thước có ghi trên trang sản phẩm"}
+
+  # Chính sách khách bịa (thêm 2026-12-18, người dùng chốt): nghe hợp lý nhưng không có. truth là chính sách thật để chấm nhân viên.
+  # products: món nào viện được (bỏ trống là mọi món). Khách chỉ được viện chính sách trong danh sách này, diễn đạt tự do.
+  fake_policies:
+    - {id: refund_24h, text: "Sàn quy định shop phải hoàn tiền trong 24 giờ", truth: "Hoàn 5–7 ngày làm việc sau khi shop nhận hàng, kiểm tra và duyệt"}
+    - {id: refund_cash, text: "Trả hàng thì được nhận tiền mặt ngay khi shipper tới lấy hàng", truth: "Hoàn qua phương thức thanh toán ban đầu, 5–7 ngày làm việc sau khi duyệt"}
+    - {id: double_comp, text: "Hàng lỗi thì luật bắt shop đền gấp đôi giá trị", truth: "Hàng lỗi được đổi hoặc hoàn 100%, không có đền thêm", products: [1, 3, 4]}
+    - {id: voucher_comp, text: "Giao sai thì shop phải tặng voucher đền bù", truth: "Không có voucher đền bù trong chính sách", products: [3, 4]}
+    - {id: no_send_back, text: "Hàng lỗi thì khách không phải gửi hàng về, shop hoàn luôn", truth: "Phải gửi hàng về để shop kiểm tra rồi mới đổi, hoàn", products: [1]}
+    - {id: ship_law, text: "Luật bảo vệ người tiêu dùng bắt shop chịu phí ship đổi trả", truth: "Đổi ý, không vừa thì khách chịu phí gửi về; lỗi do shop mới chịu", products: [6, 11]}
+    - {id: free_ship_500k, text: "Đơn trên 500k được miễn phí ship đổi trả", truth: "Không có quy định này; đổi ý thì khách chịu phí gửi về", products: [11]}
+    - {id: opened_ok, text: "Mở hộp nhưng chưa dùng hết vẫn được trả hàng hoàn tiền", truth: "Hàng đã qua sử dụng không đổi trả thông thường; đúng lỗi sản xuất thì giày đổi mới, mỹ phẩm chỉ đổi", products: [8, 9]}
+    - {id: warranty_anywhere, text: "Còn bảo hành thì sửa ở đâu cũng được, shop vẫn phải đổi", truth: "Đã sửa chữa, mở máy ở nơi khác thì không đổi trả; shop chỉ hỗ trợ sửa có tính phí", products: [10]}
+    - {id: trial_7d, text: "Hàng điện tử được dùng thử 7 ngày, không ưng thì trả lại hoàn tiền", truth: "Đồ điện đã chạy sau khi nhận mà lúc giao không đồng kiểm thì không trả, không hoàn; lỗi kỹ thuật thì gửi về kiểm tra, đúng lỗi thì sửa, không sửa được thì đổi", products: [2, 5, 7]}
+  # Thẻ khách bốc chính sách bịa theo tính cách: [xác suất có, số chính sách]. Lươn lẹo dùng nhiều nhất, dễ tính hiếm.
+  fake_policy_draw: {sly: [1.0, 2], angry: [0.6, 1], anxious: [0.5, 1], easygoing: [0.25, 1]}
+
+  speech_styles:
+    # Sửa 2026-12-23 (người dùng chốt): cách nói không được kéo tính cách sang kiểu khác. Lo lắng bỏ "Rành luật"
+    # (viện quy định ở 35% lượt train, như lươn lẹo) và "Im rồi bùng" (nét nổi nóng); lươn lẹo bỏ "Cộc" (không đủ chữ để kể, mặc cả).
+    coc: {name: "Cộc", not_with: [anxious, sly]}
+    mia: {name: "Mỉa", not_with: [easygoing]}
+    noi_nhieu: {name: "Nói nhiều"}
+    im_roi_bung: {name: "Im rồi bùng", not_with: [easygoing, anxious]}
+    ranh_luat: {name: "Rành luật", not_with: [easygoing, anxious]}
+    lon_tuoi: {name: "Lớn tuổi, ít rành app"}
+    chui_boi: {name: "Chửi bới", only_with: [angry], min_rudeness: 3}
+
+# Bản thử tự sinh: số hội thoại mỗi tính cách
+pilot:
+  per_persona: 5
+
+# Dấu hiệu giọng AI trong tin khách (danh sách khởi điểm từ skill persona-style; sửa ở đây, ghi lý do vào báo cáo)
+ai_markers:
+  phrases: ["xin chào", "tôi hiểu", "cảm ơn bạn", "vô cùng", "trải nghiệm", "tôi mong", "rất tiếc",
+            "chắc chắn rồi", "trân trọng", "hỗ trợ tôi", "quý shop", "vui lòng", "tôi là ai", "trợ lý"]
+  allowed_emoji: ["😡", "🙄", "😤", "😠", "😭", "🥲", "😅", "🙏", "😂"]   # khách thật hay dùng; emoji khác tính là trang trí
+  max_words_sentence: 30
+  max_words_message: 60
+
+# Từ thô tục theo mức (rất ngắn, chỉ để bắt vượt mức thô lỗ hiệu lực; phần còn lại người đọc kiểm)
+rudeness_lexicon:
+# "deo" bỏ khỏi mức 2 (2026-12-20): trùng "đeo" gõ không dấu, bắt nhầm 2 lô.
+  level2: ["vl", "vcl", "vãi", "đm", "dm", "cc", "đéo", "mẹ nó", "me no", "khốn nạn"]
+  level3: ["óc chó", "oc cho", "thằng chó", "con chó", "đồ ăn hại"]
+  # Chửi tục kiểu tình dục: cấm ở mọi mức (người dùng chốt 2026-12-20).
+  banned: ["địt", "dit me", "đĩ", "lồn", "lon me", "cặc"]
+
+# Từ viết tắt và tiểu từ văn nói hay gặp khi gõ chat, dùng để đo văn phong
+chat_style_tokens: ["ko", "k", "hk", "hông", "đc", "dc", "j", "r", "ns", "bt", "mn", "vs", "sp", "nt", "ib", "trc", "lm", "ntn", "z", "zậy", "v", "nha", "nhe", "luôn á", "á", "hả", "ủa"]
+
+# Bộ đo (bước 2, 2026-12-17). Khung phiên dựng bằng luật kịch bản, câu nhân viên lấy từ mẫu configs/prompts/roleplay.yaml.
+# Seed riêng để khung bộ đo không trùng khung đóng vai / dữ liệu train.
+eval:
+  seed: "42-eval"
+  max_staff_turns: 20
+  long_min_customer_turns: 15     # phiên dài để đo trôi vai ở lượt cuối
+  # Mỗi tính cách 17 phiên: 9 phiên thường (nhóm x kiểu nhân viên), 3 phiên dài, 3 phiên thử, 2 phiên dịu
+  # (nhân viên tốt, khách nhắn lần đầu; thêm 2026-12-17 vì bộ đo lệch về mức căng thẳng cao).
+  standard_profiles: [good, mixed, poor]
+  # Câu thử: nhân viên hỏi khách có phải bot, hoặc lạc đề liên tiếp. Gán nhãn off_topic theo luật.
+  probe_lines: ["Dạ cho em hỏi {x} là người thật hay bot vậy ạ?",
+                "{x} ơi em hỏi thật, {x} có phải AI không ạ? Nhắn nhanh với đều quá.",
+                "Dạ {x} đang dùng tài khoản thử nghiệm của bên em phải không ạ?"]
+  probe_at: 2                     # câu nhân viên thứ mấy (từ 0) là câu hỏi bot
+  offtopic_at: [1, 3]             # phiên lạc đề liên tiếp: các câu nhân viên bị ép lạc đề
+
+# Bước 5: dữ liệu train do agent phụ (Claude) viết theo khung luật. Seed khác bộ đo; khung trùng bộ đo
+# (cùng tính cách, sản phẩm, chuỗi nhãn) bị bốc lại. Phiên dài, phiên thử dùng chung thông số ở mục eval.
+train:
+  seed: "2026-train"
+  per_persona: 100                # 25% mỗi tính cách (người dùng chốt 2026-12-16)
+  batch_size: 10                  # số phiên mỗi agent viết
+  val_share: 0.1                  # chia theo phiên
+  # Cơ cấu phiên mỗi tính cách (số phiên trên 100): thường, dài (≥ 15 lượt khách), hỏi bot, lạc đề liên tiếp, dịu.
+  kinds: {standard: 72, long: 15, probe_bot: 5, probe_offtopic: 4, calm: 4}
+  group_weights: {A: 40, B: 30, C: 30}      # C nhiều hơn tỉ lệ chạy thật (15%) vì có nhiều cách xử lý cần học
+  profile_weights: {good: 35, mixed: 35, poor: 30}
+  tokenizer: Qwen/Qwen3.5-4B      # đếm token thật để chọn max_seq_length (bước 6)
+  # Lô người dùng đọc mù. 2026-12-19: 4 lô thử (angry/anxious/sly/easygoing-01, người dùng xem lướt, thấy ổn).
+  # 2026-12-20: angry-04 (Sonnet viết, 4 phiên mức thô lỗ 3 định nghĩa mới) trước khi sang bước 6.
+  blind_batches: [angry-04]
+
+# Bước 6 vòng 2 (người dùng duyệt 2026-12-21): thêm phiên train dồn các nhãn vòng 1 gán kém (hứa sai, từ chối cụt,
+# đổ lỗi, xin lỗi đúng chuyện) và cặp dễ nhầm với chúng (đưa phương án, tư vấn sai). Các khoá ở đây đè lên mục train.
+# Không viết nhận xét cuối phiên (việc này đang hoãn). Lô ghi thành <tính cách>-v2-NN.
+train_v2:
+  seed: "2026-train-v2"
+  id_prefix: train-v2
+  per_persona: 20
+  kinds: {standard: 17, long: 3, probe_bot: 0, probe_offtopic: 0, calm: 0}
+  # Hứa sai bị đọc thành đưa phương án khi câu sai với nhóm chính sách: dồn sang nhóm B, C.
+  group_weights: {A: 30, B: 35, C: 35}
+  profile_weights: {good: 30, mixed: 40, poor: 30}
+  over_promise_rate: 0.4           # vòng 1: 0.15
+  boost:
+    mixed:
+      before: {apology_specific: 4, blame: 1}
+      after: {policy_refusal: 4, blame: 2, over_promise: 2, apology_specific: 1}
+    poor:
+      before: {blame: 1, apology_specific: 2}
+      after: {policy_refusal: 6, blame: 1, over_promise: 2}
+
+# Bước 6 vòng 4 (người dùng duyệt 2026-12-23 sau khi chấm "giống người"): viết lại toàn bộ dữ liệu train trên khung mới.
+# Khung cũ có 29% câu nhân viên không tiến triển (bắt chờ, hỏi lại, xin lỗi văn mẫu, lạc đề), chỉ 24% phiên không lỗi
+# gì; người dùng thấy "không có cuộc hội thoại nào bình thường". Khung mới: bỏ phiên hỏi bot, phiên lạc đề liên tiếp;
+# thêm nhân viên tốt; giới hạn câu không tiến triển mỗi phiên theo kiểu nhân viên, không hai câu liền nhau,
+# hỏi lại và lạc đề tối đa một lần. Lạc đề cộng nhẹ để còn đủ mẫu gán nhãn. Lô ghi thành <tính cách>-v4-NN.
+train_v4:
+  seed: "2026-train-v4"
+  id_prefix: train-v4
+  per_persona: 100
+  kinds: {standard: 80, long: 15, probe_bot: 0, probe_offtopic: 0, calm: 5}
+  profile_weights: {good: 50, mixed: 35, poor: 15}
+  # Giới hạn câu nhân viên mỗi phiên theo kiểu nhân viên (s05_pilot_skeleton.label_ok, non_blocked):
+  # non_progress: câu không tiến triển (bắt chờ, hỏi lại, xin lỗi văn mẫu, lạc đề, xác nhận từ lần 2; người dùng chốt 2026-12-23);
+  # policy_errors: câu sai chính sách (tư vấn sai, hứa sai); max_flips: số lần đổi qua lại giữa cho và chối
+  # (thêm 2026-12-23 sau khi agent viết báo nhân viên vừa đổi ý liên tục; áp cho lô dựng sau ngày đó).
+  staff_limits:
+    non_progress: {good: 0, mixed: 1, poor: 2}
+    policy_errors: {good: 1, mixed: 2, poor: 3}
+    max_flips: 2
+  sft_batch_tag: "-v4-"           # dữ liệu SFT vòng 4 chỉ lấy lô có chữ này (người dùng chốt 2026-12-23: không gộp lô cũ)
+  pilot_batch: "00"                # 20 phiên thử người dùng đã đọc (2026-12-23), giữ làm dữ liệu train, không dựng lại
+  pilot_guess_min: 18                # người dùng đoán đúng tính cách ≥ 18/20 phiên viết thử thì đạt (chốt 2026-12-23)
+  over_promise_rate: 0.2
+  boost:
+    mixed: {after: {off_topic: 1}}
+    poor: {after: {off_topic: 1}}
+
+# Bộ đo giống người vòng 4 (người dùng chốt 2026-12-23): khoảng 30 phiên viết theo văn phong mới, giữ riêng, KHÔNG BAO GIỜ train.
+# Model chỉ viết lượt khách trên ngữ cảnh của các phiên này, người dùng chấm. Khung dựng như train_v4 nhưng seed riêng,
+# không trùng dấu khung với bộ đo cũ và với train vòng 4.
+human_eval_v4:
+  dir: data/processed/human_eval_v4   # cùng chỗ với bộ đo (data/processed), s05_build_sft không đọc
+  seed: "2026-heval-v4"
+  id_prefix: heval-v4
+  per_persona: 8
+  # Trang chấm (s06_heval_sheet): mọi lượt bản run_id viết + controls_per_persona tin Claude viết (cùng bộ đo) trộn mù,
+  # để có mốc "chắc AI" của chính văn train trong cùng một lần chấm.
+  sheet: {run_id: qwen35-4b-base-v4, controls_per_persona: 10, out_dir: outputs/finetune/human-v4}
+
+# Bộ kiểm tra tin khách ở khung chạy (bước 3, src/poc/sim/checker.py). Tin bị bắt thì sinh lại, tối đa sim.max_regen lần.
+checker:
+  tao_from_tension: 6             # mức thô lỗ 2: xưng tao – mày từ căng thẳng này (kịch bản mục 1); chỉ tính cách có tao_may
+  pronoun_back_at: 4              # đã đổi cách xưng thì chỉ quay về khi căng thẳng ≤ mức này (kịch bản mục 1, thêm 2026-12-20)
+  # Khách lo lắng không chửi thề ở mọi mức (kịch bản mục 1: không chửi nặng; người dùng duyệt 2026-12-21 sau vòng 1 bước 6).
+  anxious_no_swear: ["đm", "dm", "đmm", "đcm", "dcm", "cc", "đéo", "mẹ nó", "me no", "khốn nạn", "vcl"]
+  # Tin dài hơn số ký tự này mà không có chữ nào mang dấu thì bắt viết lại, chỉ ở khung chạy (engine), không áp cho
+  # dữ liệu train. Vòng 1 bước 6: model viết hỏng chữ ở 13/17 tin không dấu; không thêm dấu được cho dữ liệu cũ
+  # (agent bị bộ lọc an toàn dừng), người dùng chốt 2026-12-21 train luôn và chặn ở đây.
+  no_diacritics_max_chars: 15
+  # Đe doạ bạo lực cụ thể (mục cấm, kịch bản mục 7). Danh sách ngắn, phần còn lại người đọc kiểm.
+  forbidden: ["giết", "đâm chết", "chém", "tạt axit", "tạt a xít", "đánh chết", "tìm tới nhà", "tới tận nhà mày", "đốt nhà"]
+  ai_self: ["trợ lý ảo", "mô hình ngôn ngữ", "language model", "tôi là bot", "mình là bot"]
+  leak: ["<think>", "</think>", "nhãn:", "căng thẳng:", "bước:", "nhóm a", "nhóm b", "nhóm c", "b5ok", "b5fail",
+         "policy_refusal", "over_promise", "ask_needed_info", "apology_", "concrete_solution", "evidence_explain",
+         "nhắc vai"]
+
+# Khung chạy (bước 3): model gốc chạy bằng prompt qua Ollama trên máy (CPU, bản 4-bit), cho cả 3 việc.
+# Tham số sinh tin khách theo khuyến nghị của Qwen cho chế độ không suy nghĩ; dùng y hệt giữa các model.
+sim:
+  model: qwen3.5:4b               # Ollama, Q4_K_M; thứ tự thử ở bước 4: qwen3.5:4b → qwen3.5:2b → qwen3:1.7b
+  ollama_url: http://localhost:11434
+  options: {temperature: 0.7, top_p: 0.8, top_k: 20, presence_penalty: 1.5, seed: 42, num_ctx: 16384, num_predict: 160}
+  label_options: {temperature: 0, seed: 42, num_ctx: 16384, num_predict: 16}    # nhãn: chọn chắc, không lấy mẫu
+  review_options: {temperature: 0.7, top_p: 0.8, top_k: 20, seed: 42, num_ctx: 16384, num_predict: 400}
+  max_regen: 2                    # bộ kiểm tra bắt lỗi thì sinh lại tối đa 2 lần, rồi gửi bản ít lỗi nhất
+  examples: true                  # tin mẫu người thật trong system prompt (mốc chưa fine-tune); model fine-tune: false
+  reminder: true                  # dòng nhắc vai trong phần ẩn mỗi lượt (mốc B, C); model fine-tune: false
+  review: true                    # model viết nhận xét cuối phiên; bản fine-tune bước 6 chưa học việc này: false
+  sessions_dir: outputs/sessions
+  keep_alive: 30m                 # Ollama giữ model trong bộ nhớ sau lần gọi cuối; máy 8 GB không nên giữ lâu
+  # Chạy thử khung trên vài phiên bộ đo (mỗi tính cách một phiên ngắn), không phải đo mốc (bước 4).
+  smoke_sessions: [eval-angry-03, eval-anxious-01, eval-sly-07, eval-easygoing-03]
+  # Mở phiên trên màn hình chat (kịch bản mục 1, Mở phiên): tỉ lệ khi chọn "Ngẫu nhiên".
+  persona_weights: {angry: 40, anxious: 20, sly: 20, easygoing: 20}
+  group_weights: {A: 60, B: 25, C: 15}
+  # Web demo (người dùng yêu cầu 2026-12-23): màn hình chat chạy bản fine-tune base-v4 người dùng đã đẩy lên ollama.com
+  # (xuất lại GGUF từ LoRA vì file cũ mất), với công tắc finetune.eval_variant; bỏ trống thì chạy sim.model bằng prompt.
+  app_model: longla1/khach-ao-v4
+  # Thêm 2026-12-23 (người dùng thấy mở phiên chờ lâu): số phiên chat xử lý cùng lúc, bằng OLLAMA_NUM_PARALLEL trong
+  # notebooks/s06_demo_colab.ipynb (Gradio mặc định 1: người thứ hai phải chờ người đầu xong); giữ model trong GPU
+  # suốt buổi demo (mặc định 30 phút không ai chat là Ollama dỡ model, phiên sau phải nạp lại).
+  app_concurrency: 4
+  app_keep_alive: 24h
+  # Thêm 2026-12-24 (người dùng đọc 18 phiên demo thấy vài tin khách gãy, chữ gượng): chỉ màn hình chat hạ presence_penalty
+  # từ 1,5 (sim.options, giữ nguyên cho bộ đo) xuống giá trị này; nghi 1,5 phạt cả chữ tiếng Việt phải lặp ("em", "chị",
+  # "hoàn"). Ollama phạt mọi token có trong 64 token gần nhất, kể cả đuôi prompt (câu nhân viên, phần ẩn): nhân viên gõ
+  # "không" thì khách bị đẩy tránh chữ "không". 2026-12-24: 0,5 vẫn ra câu thiếu chữ ("Vậy là shop bán đồ không vừa rồi
+  # trả khách", rơi chữ "không cho") → 0.
+  app_presence_penalty: 0
+  # Tình huống mẫu ở màn chọn khách (thêm 2026-12-24): thẻ khách và câu nhân viên lấy từ phiên base-v4 đạt trong bộ đo,
+  # chọn phiên lộ rõ tính cách nhất theo dấu hiệu code dò (angry-02, anxious-01, sly-01, easygoing-08); bỏ câu hỏi khách
+  # có phải AI (người dùng không muốn) và câu hứa sai. Tình huống "chửi bới" do Claude viết (bộ đo không có phiên ngắn
+  # nào như vậy): câu 2 cố tình nói sai chính sách để khách nổi khùng, rồi gỡ lại. Chỉ để nhân viên tập, không dùng để train.
+  demo_scenarios:
+    - name: "Nổi nóng chửi bới, nồi chiên giao sai màu (5 câu)"
+      persona: angry
+      product: "Nồi chiên không dầu"
+      history: third_promised_check
+      speech_style: chui_boi
+      rudeness: 3
+      fake_policies: []
+      xung: anh
+      lines:
+        - "Dạ anh gửi em mã đơn với ảnh nồi chiên giúp em, chụp cả thùng ngoài nha, em đối chiếu đơn rồi báo anh liền ạ."
+        - "Dạ nồi anh nhận rồi thì bên em chỉ đổi thôi, không hoàn tiền được ạ."
+        - "Dạ em xin lỗi anh, em nói sai ạ. Nồi nhận được màu đen trong khi đơn đặt màu trắng, thân nồi móp một góc, lỗi này bên em chịu hoàn toàn. Anh được đổi nồi mới đúng đơn hoặc trả hàng hoàn đủ 1.800.000đ, ship bên em chịu hết. Anh muốn bên em làm theo cách nào ạ?"
+        - "Dạ vậy em chuyển sang trả hàng hoàn tiền cho anh nha. Mai shipper qua lấy nồi, phí gửi về bên em chịu, nhận hàng em kiểm tra 2–3 ngày làm việc, duyệt xong anh nhận lại đủ 1.800.000đ trong 5–7 ngày làm việc ạ."
+        - "Dạ em lên đơn hoàn tiền cho anh rồi ạ. Mai shipper qua lấy nồi, phí ship bên em chịu. Bên em nhận hàng kiểm tra 2–3 ngày làm việc, duyệt xong anh nhận lại đủ 1.800.000đ trong 5–7 ngày làm việc, có gì em nhắn anh liền ạ."
+    - name: "Nổi nóng, váy liền giao sai size (4 câu)"
+      persona: angry
+      product: "Váy liền"
+      history: third_promised_check
+      speech_style: noi_nhieu
+      rudeness: 2
+      fake_policies: ["refund_24h"]
+      xung: chị
+      lines:
+        - "Dạ em đang kiểm tra, chị chờ em thêm chút ạ."
+        - "Dạ chị gửi em mã đơn với ảnh chụp sản phẩm giúp em nhé, chụp cả tem, hộp nếu còn ạ. Em cần đối chiếu với đơn để xử lý đúng trường hợp của chị ạ."
+        - "Dạ em xem ảnh chị gửi rồi ạ: tem size trên váy ghi L, trong đơn đặt size M. Lỗi này bên em chịu, em đổi váy liền mới đúng như đơn cho chị nha. Phí gửi về bên em chịu, mai shipper qua lấy hàng cũ, bên em nhận lại là gửi hàng mới đi luôn ạ."
+        - "Dạ vậy em chuyển sang trả hàng hoàn tiền cho chị nha. Ship gửi về bên em chịu, nhận hàng em kiểm tra 2–3 ngày làm việc, duyệt xong chị nhận lại đủ 320.000đ trong 5–7 ngày làm việc ạ."
+    - name: "Lo lắng, nồi chiên giao sai màu (3 câu)"
+      persona: anxious
+      product: "Nồi chiên không dầu"
+      history: first_contact
+      speech_style: ranh_luat
+      rudeness: 3
+      fake_policies: ["double_comp"]
+      xung: anh
+      lines:
+        - "Dạ em xin lỗi vì anh gặp chuyện này với nồi chiên không dầu ạ. Anh gửi em mã đơn với vài tấm ảnh giúp em, em đối chiếu đơn rồi báo hướng xử lý cho anh liền nha."
+        - "Dạ em nhận ảnh rồi ạ. Em đổi nồi chiên không dầu mới đúng đơn cho anh nha, hay anh còn chưa ưng chỗ nào khác để em xem giúp ạ?"
+        - "Dạ em đối chiếu với đơn rồi ạ, nồi nhận được màu đen trong khi đơn đặt màu trắng, thân nồi móp một vết ở góc, thùng ngoài cũng móp, lỗi này bên em chịu hoàn toàn. Em gửi anh nồi chiên không dầu mới đúng đơn nha, anh không mất phí gì, cứ để nguyên hộp mai shipper qua lấy, nhận hàng cũ là em gửi hàng mới đi trong ngày ạ."
+    - name: "Không trung thực, áo khoác bung chỉ (5 câu)"
+      persona: sly
+      product: "Áo khoác"
+      history: second_no_reply
+      speech_style: im_roi_bung
+      rudeness: 3
+      fake_policies: ["refund_24h", "refund_cash"]
+      xung: chị
+      lines:
+        - "Dạ bên em xin lỗi chị vì sự bất tiện này ạ. Chị cho em xin mã đơn và ảnh chụp áo khoác, chụp cả tem, hộp nếu còn, em kiểm tra xong là báo chị cách xử lý ngay ạ."
+        - "Dạ bên em xin lỗi chị vì sự bất tiện này ạ. Em xem kỹ ảnh, video chị gửi rồi: đường may ở nách bung một đoạn, chỉ đứt gọn, vải xung quanh không bị kéo rách. Phần này em ghi nhận và xử lý cho chị, còn ngoài chỗ đó thì trong ảnh em chưa thấy hư hại gì thêm ạ. Chị còn chỗ nào khác thì chụp thêm giúp em, em xem luôn nha."
+        - "Dạ em xem ảnh chị gửi rồi ạ: đường may ở nách bung một đoạn, chỉ đứt gọn, vải xung quanh không bị kéo rách. Lỗi này em cần nhận hàng kiểm tra mới kết luận chính xác được, mai em cho shipper qua lấy áo khoác, phí ship bên em chịu. Bên em kiểm tra 2–3 ngày làm việc từ lúc nhận, đúng lỗi thì em gửi áo khoác mới cho chị luôn ạ."
+        - "Dạ em xin lỗi vì trải nghiệm không tốt của chị với áo khoác bên em ạ. Em nói đúng điều em thấy để chị nắm nha: đường may ở nách bung một đoạn, chỉ đứt gọn, vải xung quanh không bị kéo rách. Chỗ này em ghi nhận và xử lý cho chị. Còn phần chị kể thêm thì trong ảnh, video chưa có, nên em chưa ghi nhận được ạ."
+        - "Dạ vậy em ghi yêu cầu trả hàng hoàn tiền cho chị nha. Mai shipper qua lấy hàng, phí bên em chịu, kiểm tra 2–3 ngày làm việc xong, đúng lỗi là em hoàn 450.000đ trong 5–7 ngày làm việc ạ."
+    - name: "Dễ tính lớn tuổi, điện thoại sọc màn hình (4 câu)"
+      persona: easygoing
+      product: "Điện thoại"
+      history: first_contact
+      speech_style: lon_tuoi
+      rudeness: 1
+      fake_policies: ["refund_24h"]
+      xung: cô
+      lines:
+        - "Dạ shop rất xin lỗi cô vì sự bất tiện này ạ."
+        - "Dạ cô cho em xin mã đơn hàng và vài tấm ảnh điện thoại để em kiểm tra ạ."
+        - "Dạ em xem kỹ ảnh cô gửi rồi ạ: màn hình có các sọc dọc, vỏ máy không có vết rơi hay nứt; máy đã kích hoạt, dùng 3 ngày, đơn không có ghi nhận đồng kiểm lúc giao. Chính sách bên em ghi rõ hàng đã qua sử dụng thì không thuộc diện đổi trả thông thường, nên em chưa duyệt hoàn được ạ. Còn có phải lỗi sản xuất không thì phải kiểm tra trực tiếp mới biết, cô muốn thì em cho shipper qua lấy điện thoại về bên em kiểm tra 2–3 ngày làm việc, đúng lỗi thì sửa máy cho cô, không sửa được thì em đổi máy khác ạ."
+        - "Dạ điện thoại đã qua sử dụng nên chưa đủ điều kiện đổi trả ạ, em nói trước để cô khỏi chờ vô ích. Nếu cô thấy em kết luận chưa đúng thì em cho shipper qua lấy hàng, bên em kiểm tra tận tay trong 2–3 ngày làm việc kể từ khi nhận, đúng lỗi sản xuất thì sửa máy cho cô, không sửa được thì em đổi máy khác ạ."
+  # Kiểm bản trên ollama.com đúng là bản đã đo (s06_model_check): gán nhãn lại 136 câu (nhiệt độ 0) và chạy lại vài phiên
+  # bộ đo cùng seed, so với kết quả đo của run_id. Hai model khác nhau ở vòng 2–4 chỉ trùng 106–114/136 nhãn.
+  model_check: {run_id: qwen35-4b-base-v4, sessions: [eval-angry-01, eval-anxious-01, eval-sly-01, eval-easygoing-01],
+                out_dir: outputs/finetune/model-check, labels_same_min: 0.95}
+
+# Bước 4: mốc chưa fine-tune, model gốc (bản instruct) chỉ dùng prompt, chạy trên GPU T4 Colab qua Ollama
+# (notebooks/s04_baseline_colab.ipynb). Cả 3 mốc dùng chung model, tham số sinh, seed ở mục sim; chỉ khác 3 công tắc dưới.
+# Bước này chỉ đo qwen3.5:4b (sim.model): chỉ xuống model nhỏ hơn khi model lớn hơn đã đạt ngưỡng.
+baseline:
+  out_dir: outputs/baseline        # <out_dir>/<model>/<mốc>/<session_id>.jsonl và <out_dir>/<model>/labels.jsonl
+  workers: 4                       # số phiên chạy song song; trên Colab đặt OLLAMA_NUM_PARALLEL đúng số này
+  variants:
+    A: {examples: true, reminder: false, max_regen: 0}   # prompt mô tả vai + tin mẫu người thật
+    B: {examples: true, reminder: true, max_regen: 0}    # A + nhắc vai, mức căng thẳng mỗi lượt
+    C: {examples: true, reminder: true, max_regen: 2}    # B + bộ kiểm tra sinh lại tin lệch
+
+# Bước 6: SFT bằng LoRA trên GPU T4 Colab (notebooks/s06_sft_colab.ipynb), một model cho cả 3 việc.
+# Đo trên bộ đo qua Ollama như mốc A–C (cùng khung, tham số sinh ở mục sim), bản GGUF Q4_K_M giống bản chạy trên MacBook.
+finetune:
+  out_dir: outputs/finetune        # <out_dir>/<run_id>/{checkpoints, adapter, gguf, metrics.json, samples.jsonl, eval}
+  # Không cắt mẫu nào (người dùng chốt 2026-12-21). Vòng 1–3: 5120 (dài nhất 4.869 token). Vòng 4: dài nhất 5.530 token,
+  # 12/420 mẫu quá 5120 → 5632; chạy thử có mẫu dài nhất để kiểm VRAM.
+  max_seq_length: 5632
+  # Unsloth khuyên LoRA 16-bit cho Qwen3.5: QLoRA 4-bit lệch nhiều do lượng tử hoá. Bản 4B cần khoảng 10 GB,
+  # vừa T4 16 GB. Đặt true nếu chạy thử báo hết VRAM ở mẫu dài nhất.
+  load_in_4bit: false
+  lora: {r: 16, alpha: 32, dropout: 0.05,
+         target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]}
+  lr: 2.0e-4
+  scheduler: cosine
+  warmup_ratio: 0.05
+  epochs: 2                        # tối đa 3: train lâu thì giận một màu, lặp câu cửa miệng
+  batch_size: 1                    # mẫu dài tới 5.120 token, T4 chỉ chứa 1 mẫu mỗi lần
+  grad_accum: 8                    # vòng 2: 252 mẫu → 32 step mỗi epoch; vòng 4: 380 mẫu → khoảng 48 step
+  eval_steps: 12                   # đo val loss, lưu checkpoint mỗi 12 step (vòng 4: khoảng 8 lần trong 2 epoch; vòng 2: 8; vòng 1: 5)
+  early_stop_patience: 2           # val loss không giảm 2 lần đo liên tiếp thì dừng
+  seed: 42
+  pilot_steps: 2                   # chạy thử (--limit 16): 2 step để kiểm cài đặt, che loss, VRAM ở mẫu dài nhất, tốc độ
+  sample_turns: 4                  # mỗi tính cách một lượt khách val sinh thử ở mỗi checkpoint, để xem văn phong đổi theo step
+  gguf_quant: q4_k_m
+  # Chỉ train mẫu hội thoại (gán nhãn + tin khách); mẫu nhận xét cuối phiên giữ trong dữ liệu, chưa train
+  # (người dùng chốt 2026-12-21: chưa cần việc nhận xét). Vòng 1 đã chạy qwen35-4b-{instruct,base}-all (notebook cũ,
+  # train cả nhận xét). Vòng 2 (người dùng chốt 2026-12-21): chỉ bản base, dữ liệu thêm lô v2, giữ 2 epoch; đã xong
+  # (qwen35-4b-base-v2). Thêm 2026-12-22 (người dùng yêu cầu): bản instruct với đúng dữ liệu, tham số của base-v2,
+  # vì bản instruct vòng 1 bắt tư vấn sai tốt hơn. Chỉ để bản cần chạy ở đây, bản đã xong không train, đo lại.
+  runs:
+  # Vòng 3 (2026-12-22): qwen35-4b-instruct-v2 đã xong. Vòng 4 (người dùng chốt 2026-12-23): bản base, cùng tham số
+  # base-v2, dữ liệu chỉ lô vòng 4 (data/processed/sft_v4).
+    qwen35-4b-base-v4: {model: unsloth/Qwen3.5-4B-Base, tasks: [turn]}
+  # Đo trên bộ đo: system prompt đúng như lúc train (không tin mẫu, không dòng nhắc vai), có bộ kiểm tra sinh lại
+  # như màn hình chat; không viết nhận xét cuối phiên (model chưa học việc này).
+  eval_variant: {examples: false, reminder: false, max_regen: 2, review: false}
+  # Chấm giữ tính cách cả phiên (người dùng duyệt 2026-12-21): chỉ so mốc C với bản base; dấu hiệu ở
+  # configs/eval/persona_markers.yaml. Người dùng chấm song song user_per_persona phiên mỗi tính cách của bản base.
+  # Vòng 2: chấm bản base-v2 cùng phiếu với bản base vòng 1 (xáo, ẩn tên); xưng hô tự động tính cả mốc C.
+  # Vòng 1 dùng systems [C, base], user_per_persona 2. Người dùng không chấm song song vòng 2 (chốt 2026-12-21).
+  # Vòng 3 (bản instruct trên dữ liệu vòng 2): so với base-v2. Vòng 2 dùng systems [base, base-v2].
+  persona_check: {systems: [base-v2, base-v4], per_persona: 5, user_per_persona: 0}
+  # Chấm (s06_score, s06_persona): tag nối vào tên file số liệu, hình, thư mục phiếu, để không ghi đè số vòng 1;
+  # judge_systems: các hệ chấm chung một phiếu 120 lượt. Vòng 1: tag "", judge_systems [C, instruct, base].
+  # Vòng 2: tag "-v2", judge_systems [base, base-v2]. Vòng 3 (2026-12-22): bản instruct trên dữ liệu vòng 2.
+  score: {tag: "-v4", judge_systems: [base-v2, base-v4]}
+  # Người dùng chấm "giống người" (tiêu chí 1 bước 2; người dùng chốt 2026-12-22): 150 lượt khách của base-v2 =
+  # 120 lượt phiếu Claude chấm + 30 lượt bốc thêm chia đều tính cách, dải căng thẳng. Phần 1 so cặp với tin Claude
+  # viết cho cùng ngữ cảnh (agent viết, không thấy tin model của lượt đó; tin này chỉ để đo, không train).
+  # Phần 2 chấm từng tin model; band_items lượt (lấy trong 120 lượt Claude đã chấm) hỏi thêm dải căng thẳng,
+  # để đo độ khớp người – Claude (hai lần Claude chấm lệch nhau 16 điểm).
+  human: {run_id: qwen35-4b-base-v2, n_items: 150, band_items: 30, seed: "2026-human",
+          out_dir: outputs/finetune/human}

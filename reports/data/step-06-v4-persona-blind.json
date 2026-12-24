@@ -1,0 +1,70 @@
+{
+ "v4-00": {
+  "n": 20,
+  "correct": 20,
+  "unsure": 1,
+  "confusion": {}
+ },
+ "v4-01": {
+  "n": 40,
+  "correct": 40,
+  "unsure": 1,
+  "confusion": {}
+ },
+ "v4-02": {
+  "n": 40,
+  "correct": 39,
+  "unsure": 4,
+  "confusion": {
+   "sly->angry": 1
+  }
+ },
+ "v4-03": {
+  "n": 40,
+  "correct": 40,
+  "unsure": 2,
+  "confusion": {}
+ },
+ "v4-04": {
+  "n": 40,
+  "correct": 40,
+  "unsure": 3,
+  "confusion": {}
+ },
+ "v4-05": {
+  "n": 40,
+  "correct": 40,
+  "unsure": 4,
+  "confusion": {}
+ },
+ "v4-06": {
+  "n": 40,
+  "correct": 40,
+  "unsure": 3,
+  "confusion": {}
+ },
+ "v4-07": {
+  "n": 40,
+  "correct": 40,
+  "unsure": 3,
+  "confusion": {}
+ },
+ "v4-08": {
+  "n": 40,
+  "correct": 40,
+  "unsure": 3,
+  "confusion": {}
+ },
+ "v4-09": {
+  "n": 40,
+  "correct": 40,
+  "unsure": 4,
+  "confusion": {}
+ },
+ "v4-10": {
+  "n": 40,
+  "correct": 40,
+  "unsure": 2,
+  "confusion": {}
+ }
+}

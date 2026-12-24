@@ -1,0 +1,24 @@
+/data/
+/outputs/
+.env
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Gói tải về từ Colab (kết quả chạy, có thể chứa phiên chat)
+*.zip
+
+# Model, adapter
+*.gguf
+*.safetensors
+*.bin
+*.pt
+
+# Máy local, công cụ
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+.hallmark/
+.claude/settings.local.json
+.gradio/

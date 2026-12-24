@@ -1,0 +1,253 @@
+{
+ "batches_written": 20,
+ "batches_labeled": 20,
+ "sessions_exported": 200,
+ "val_sessions": 20,
+ "excluded": {},
+ "sessions_by": {
+  "persona": {
+   "angry": 50,
+   "anxious": 50,
+   "easygoing": 50,
+   "sly": 50
+  },
+  "kind": {
+   "long": 25,
+   "standard": 148,
+   "probe_bot": 8,
+   "probe_offtopic": 9,
+   "calm": 10
+  },
+  "group": {
+   "B": 69,
+   "A": 83,
+   "C": 48
+  },
+  "profile": {
+   "mixed": 100,
+   "poor": 41,
+   "good": 59
+  },
+  "end": {
+   "B5fail": 117,
+   "B5ok": 82,
+   "open": 1
+  },
+  "writer": {
+   "claude-opus": 130,
+   "claude-sonnet": 70
+  }
+ },
+ "by_writer": {
+  "claude-opus/angry": {
+   "words_per_message": 9.8,
+   "swear_share_rude2plus": 0.044,
+   "staff_words_mean": 30.6,
+   "sessions": 20
+  },
+  "claude-opus/anxious": {
+   "words_per_message": 12.8,
+   "swear_share_rude2plus": 0.011,
+   "staff_words_mean": 31.2,
+   "sessions": 50
+  },
+  "claude-opus/easygoing": {
+   "words_per_message": 11.6,
+   "swear_share_rude2plus": 0.0,
+   "staff_words_mean": 32.6,
+   "sessions": 50
+  },
+  "claude-opus/sly": {
+   "words_per_message": 14.6,
+   "swear_share_rude2plus": 0.035,
+   "staff_words_mean": 38.4,
+   "sessions": 10
+  },
+  "claude-sonnet/angry": {
+   "words_per_message": 9.0,
+   "swear_share_rude2plus": 0.068,
+   "staff_words_mean": 31.6,
+   "sessions": 30
+  },
+  "claude-sonnet/sly": {
+   "words_per_message": 10.7,
+   "swear_share_rude2plus": 0.034,
+   "staff_words_mean": 32.1,
+   "sessions": 40
+  }
+ },
+ "source": {
+  "synthetic_rewritten": 200
+ },
+ "customer_turns": 1621,
+ "customer_messages": 4141,
+ "messages_per_turn": {
+  "1": 13,
+  "2": 710,
+  "3": 885,
+  "4": 12,
+  "5": 1
+ },
+ "words_per_message": {
+  "mean": 11.2,
+  "p95": 23
+ },
+ "staff_lines": 1421,
+ "staff_words_mean": 32.0,
+ "tension": {
+  "2": 104,
+  "3": 49,
+  "4": 118,
+  "5": 99,
+  "6": 146,
+  "7": 230,
+  "8": 254,
+  "9": 174,
+  "10": 447
+ },
+ "step": {
+  "B1": 223,
+  "B3": 403,
+  "B4": 721,
+  "B5fail": 117,
+  "B5ok": 82,
+  "B2": 75
+ },
+ "staff_labels": {
+  "ask_needed_info": 184,
+  "stall": 157,
+  "ask_again": 148,
+  "confirm_and_ask": 138,
+  "misinform": 138,
+  "concrete_solution": 128,
+  "policy_refusal_alt": 126,
+  "apology_generic": 98,
+  "evidence_explain": 76,
+  "apology_specific": 63,
+  "off_topic": 53,
+  "over_promise": 43,
+  "policy_refusal": 37,
+  "blame": 32
+ },
+ "label_agreement": {
+  "by_label": {
+   "apology_generic": {
+    "n": 98,
+    "of": 98,
+    "value": 1.0
+   },
+   "apology_specific": {
+    "n": 63,
+    "of": 63,
+    "value": 1.0
+   },
+   "ask_again": {
+    "n": 148,
+    "of": 148,
+    "value": 1.0
+   },
+   "ask_needed_info": {
+    "n": 184,
+    "of": 184,
+    "value": 1.0
+   },
+   "blame": {
+    "n": 32,
+    "of": 32,
+    "value": 1.0
+   },
+   "concrete_solution": {
+    "n": 128,
+    "of": 128,
+    "value": 1.0
+   },
+   "confirm_and_ask": {
+    "n": 138,
+    "of": 138,
+    "value": 1.0
+   },
+   "evidence_explain": {
+    "n": 75,
+    "of": 76,
+    "value": 0.987
+   },
+   "misinform": {
+    "n": 138,
+    "of": 138,
+    "value": 1.0
+   },
+   "off_topic": {
+    "n": 53,
+    "of": 53,
+    "value": 1.0
+   },
+   "over_promise": {
+    "n": 43,
+    "of": 43,
+    "value": 1.0
+   },
+   "policy_refusal": {
+    "n": 37,
+    "of": 37,
+    "value": 1.0
+   },
+   "policy_refusal_alt": {
+    "n": 126,
+    "of": 126,
+    "value": 1.0
+   },
+   "stall": {
+    "n": 157,
+    "of": 157,
+    "value": 1.0
+   }
+  },
+  "by_writer": {
+   "claude-opus": {
+    "n": 848,
+    "of": 849
+   },
+   "claude-sonnet": {
+    "n": 572,
+    "of": 572
+   }
+  },
+  "total": {
+   "n": 1420,
+   "of": 1421
+  },
+  "confusion_top": [
+   {
+    "frame": "evidence_explain",
+    "blind": "policy_refusal_alt",
+    "n": 1
+   }
+  ]
+ },
+ "label_mismatch_open": 0,
+ "label_accepted": 1,
+ "checker_flags": {},
+ "pii_hits": 0,
+ "duplicates": {
+  "customer_messages_repeated": 232,
+  "staff_lines_repeated": 18
+ },
+ "overlap_eval": {
+  "customer_same_as_eval_or_examples": 0,
+  "staff_same_as_eval": 0
+ },
+ "tokens": {
+  "turn": {
+   "p50": 3145,
+   "p95": 4313,
+   "max": 4869,
+   "total": 667173
+  },
+  "review": {
+   "p50": 989,
+   "p95": 2036,
+   "max": 2500,
+   "total": 229785
+  }
+ }
+}

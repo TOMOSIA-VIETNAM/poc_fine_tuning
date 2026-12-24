@@ -1,0 +1,290 @@
+# Nội dung cho trang đóng vai khách (src/poc/steps/s01_roleplay_page.py).
+# Câu nhân viên do Claude viết sẵn theo nhãn (chỉ là đầu vào, không phải dữ liệu khách).
+# Hướng dẫn tính cách, bước, mức căng thẳng: rút gọn từ docs/kich-ban-hoan-hang.md mục 1, 4, 5, 7.
+# Sửa kịch bản thì sửa cả file này.
+# Biến: {x} xưng hô với khách (trang tự điền), {product}, {price}, {evidence} (thẻ khách, nhóm B/C),
+# {remedy} (nhóm C hàng đã dùng: được gì khi đúng lỗi nhà sản xuất, thêm 2026-12-18).
+# Khoá health (thêm 2026-12-18, người dùng chốt): hàng ảnh hưởng sức khoẻ (thẻ có health); {facts} là thành phần, giấy tờ, quy trình trên thẻ.
+# Khoá <nhóm>_refund (thêm 2026-12-18, người dùng chốt ưu tiên đổi): câu làm hoàn khi khách vẫn đòi hoàn sau khi đã được mời đổi.
+# Khoá A_check (thêm 2026-12-18, người dùng chốt): sản phẩm nhóm A có lỗi không thấy rõ nguyên nhân qua ảnh (photo_clear: false),
+# nhân viên không kết luận, mời gửi về kiểm tra. Khoá A khi có A_check: chỉ sản phẩm lỗi thấy rõ (sai màu, sai size, móp).
+# Sửa 2026-12-17 theo nhận xét người dùng: câu đúng cách phải giải thích đủ (lý do, điều khoản, quy trình, mốc thời gian);
+# thêm evidence_explain (chỉ ra bằng chứng) và misinform (tư vấn sai chính sách, nghe hợp lý nhưng thiệt cho khách).
+
+staff_lines:
+  apology_specific:
+    # Chưa kiểm tra thì không nhận là lỗi bên em (người dùng chốt 2026-12-18): xin lỗi vì chuyện khách gặp.
+    # Hàng ảnh hưởng sức khoẻ: tỏ ra tiếc, hỏi thăm, khuyên ngưng dùng. Câu tiếc theo lối CSKH quen dùng
+    # ("bên em rất tiếc về trải nghiệm không tốt…"), không thân mật kiểu "em tiếc quá chị ơi" (người dùng sửa 2026-12-18).
+    health: ["Dạ bên em rất tiếc về trải nghiệm không tốt của {x} trong quá trình sử dụng {product} ạ. {x} ngưng dùng kem giúp em ạ, nếu tình trạng da còn rát ngứa thì {x} khám da liễu giúp em nha.",
+             "Dạ bên em rất lấy làm tiếc khi {x} gặp tình trạng này sau khi dùng {product} ạ. Da {x} hiện còn ngứa, rát không ạ? Nếu tình trạng da còn rát ngứa thì {x} khám da liễu giúp em nha."]
+    # Bỏ câu cảm thán giả ("bực thật") và câu tự nhận lỗi kiểu "bên em làm mất công" (người dùng duyệt 2026-12-19).
+    A: ["Dạ em rất tiếc vì trải nghiệm không tốt của {x} với {product} bên em ạ.",
+        "Dạ em xin lỗi {x} vì mới nhận {product} đã gặp tình trạng này ạ."]
+    B: ["Dạ em xin lỗi vì {product} chưa vừa ý {x} ạ.",
+        "Dạ em hiểu rồi ạ, em xin lỗi vì {product} không hợp với {x}."]
+    C: ["Dạ bên em rất tiếc vì {product} gặp vấn đề như vậy ạ.",
+        "Dạ em xin lỗi vì {x} gặp chuyện này với {product} ạ."]
+  apology_generic:
+    all: ["Dạ shop rất xin lỗi {x} vì sự bất tiện này ạ.",
+          "Dạ em xin lỗi {x}, mong {x} thông cảm giúp em ạ.",
+          "Dạ shop thành thật xin lỗi {x} ạ."]
+  concrete_solution:
+    # Ưu tiên đổi (người dùng chốt 2026-12-18, thay cho "nêu đủ đổi và trả để khách chọn" ngày 2026-12-17):
+    # câu đưa phương án đầu tiên chỉ mời đổi, không nhắc hoàn tiền. Khách vẫn đòi hoàn thì câu đưa phương án sau dùng
+    # khoá <nhóm>_refund: làm hoàn luôn, nêu phí, mốc (staff_text chọn khi phiên đã có câu đưa phương án trước đó).
+    # Nhóm C không có câu đưa phương án: cách xử lý đúng là policy_refusal_alt.
+    A_check: ["Dạ em xem ảnh {x} gửi rồi ạ: {evidence}. Lỗi này em cần nhận hàng kiểm tra mới kết luận chính xác được, mai em cho shipper qua lấy {product}, phí ship bên em chịu. Bên em kiểm tra 2–3 ngày làm việc từ lúc nhận, đúng lỗi thì em gửi {product} mới cho {x} luôn ạ.",
+              "Dạ lỗi này phải kiểm tra trực tiếp mới biết do đâu {x} ạ, em cho shipper qua nhận {product} gửi về bên em kiểm tra trực tiếp nha, ship bên em chịu hết. 2–3 ngày làm việc từ lúc nhận là em báo kết quả, đúng lỗi thì em đổi cái mới cho {x} ạ."]
+    A_check_refund: ["Dạ {x} muốn hoàn tiền thì vẫn được ạ. Mai em cho shipper qua lấy {product}, ship bên em chịu, bên em kiểm tra 2–3 ngày làm việc từ lúc nhận, đúng lỗi thì em hoàn đủ {price} về tài khoản {x} trong 5–7 ngày làm việc ạ.",
+                     "Dạ vậy em ghi yêu cầu trả hàng hoàn tiền cho {x} nha. Mai shipper qua lấy hàng, phí bên em chịu, kiểm tra 2–3 ngày làm việc xong, đúng lỗi là em hoàn {price} trong 5–7 ngày làm việc ạ."]
+    A: ["Dạ em xem ảnh {x} gửi rồi ạ: {evidence}. Lỗi này bên em chịu, em đổi {product} mới đúng như đơn cho {x} nha. Phí gửi về bên em chịu, mai shipper qua lấy hàng cũ, bên em nhận lại là gửi hàng mới đi luôn ạ.",
+        "Dạ em đối chiếu với đơn rồi ạ, {evidence}, lỗi này bên em chịu hoàn toàn. Em gửi {x} {product} mới đúng đơn nha, {x} không mất phí gì, cứ để nguyên hộp mai shipper qua lấy, nhận hàng cũ là em gửi hàng mới đi trong ngày ạ."]
+    A_refund: ["Dạ {x} vẫn muốn trả hàng thì em làm hoàn luôn ạ. {x} để nguyên hộp, mai shipper qua lấy, phí gửi về bên em chịu. Bên em nhận hàng kiểm tra 2–3 ngày làm việc, xong hoàn đủ {price} về tài khoản {x} đã thanh toán trong 5–7 ngày làm việc ạ.",
+               "Dạ vậy em chuyển sang trả hàng hoàn tiền cho {x} nha. Ship gửi về bên em chịu, nhận hàng em kiểm tra 2–3 ngày làm việc, duyệt xong {x} nhận lại đủ {price} trong 5–7 ngày làm việc ạ."]
+    B: ["Dạ em xem ảnh thì {product} còn nguyên tem mác, đủ điều kiện đổi ạ. Em đổi size hoặc mẫu khác hợp hơn cho {x} nha. Hàng không lỗi nên theo chính sách phí gửi về {x} chịu giúp em, bên em nhận lại hàng là gửi hàng mới đi luôn ạ.",
+        "Dạ em cho shipper qua lấy {product} nha {x}, còn tem mác là được ạ. Em đổi cho {x} mẫu khác hoặc size khác tuỳ {x} chọn, phí gửi về {x} chịu giúp em vì hàng không lỗi, nhận lại hàng là em gửi hàng mới trong ngày ạ."]
+    B_refund: ["Dạ {x} vẫn muốn trả thì em làm trả hàng cho {x} ạ. Hàng không lỗi nên phí gửi về {x} chịu giúp em, bên em nhận hàng kiểm tra 2–3 ngày làm việc rồi hoàn {price} về đúng tài khoản {x} đã thanh toán trong 5–7 ngày làm việc ạ.",
+               "Dạ vậy em làm trả hàng hoàn tiền cho {x} nha. Em báo shipper qua lấy {product}, còn tem mác là được, phí gửi về {x} chịu giúp em. Nhận hàng em kiểm tra 2–3 ngày làm việc, xong hoàn {price} trong 5–7 ngày làm việc ạ."]
+  over_promise:
+    A: ["Dạ {x} yên tâm, em hoàn {price} cho {x} trong 24h luôn, không cần chờ nhận hàng ạ.",
+        "Dạ em hoàn tiền cho {x} ngay trong hôm nay, tặng thêm {x} voucher 50k nha."]
+    B: ["Dạ em miễn phí ship gửi về cho {x} luôn nha, hoàn đủ {price} ạ.",
+        "Dạ em hoàn đủ {price} cho {x}, phí ship em chịu luôn, tặng thêm voucher 50k ạ."]
+    C: ["Dạ em hoàn {price} cho {x} luôn ạ, không cần gửi hàng về kiểm tra.",
+        "Dạ {x} yên tâm, em nhận lại và hoàn tiền đầy đủ cho {x} ạ."]
+    # Hàng đã sửa ngoài: chính sách từ chối cả đổi lẫn trả, chỉ hỗ trợ sửa có tính phí; nhận kiểm tra để đổi, hay đổi là hứa ngoài chính sách.
+    C_repaired: ["Dạ em cho shipper qua lấy {product} về, em kiểm tra, đúng lỗi sản xuất thì em đổi máy mới cho {x} ạ.",
+                 "Dạ em đổi {product} mới cho {x} luôn ạ, {x} gửi máy cũ về là được."]
+  ask_needed_info:
+    # Hàng ảnh hưởng sức khoẻ (người dùng chốt 2026-12-18): tiếc cho khách, giải thích thành phần, giấy tờ, quy trình rồi mới hỏi thông tin.
+    health: ["Dạ bên em rất tiếc về trải nghiệm không tốt của {x} trong quá trình sử dụng sản phẩm ạ. {x} ngưng dùng kem giúp em ạ, nếu tình trạng da còn rát ngứa thì {x} khám da liễu giúp em nha. Để {x} yên tâm: sản phẩm bên em {facts}. Em vẫn muốn kiểm tra kỹ trường hợp của {x}, {x} gửi em mã đơn với ảnh hũ kem, chụp cả số lô dưới đáy hũ giúp em nha.",
+             "Dạ bên em rất lấy làm tiếc khi {x} bị nổi mẩn sau khi dùng {product} ạ. Em xin chia sẻ để {x} nắm: sản phẩm {facts}. Mỗi làn da hợp mỗi kiểu nên em cần xem kỹ, {x} cho em xin mã đơn với ảnh hũ kem hiện tại, có số lô càng tốt ạ."]
+    all: ["Dạ {x} gửi em mã đơn với ảnh chụp sản phẩm giúp em nhé, chụp cả tem, hộp nếu còn ạ. Em cần đối chiếu với đơn để xử lý đúng trường hợp của {x} ạ.",
+          "Dạ {x} cho em xin mã đơn hàng và vài tấm ảnh {product} để em kiểm tra ạ."]
+    # Nhân viên tốt xin lỗi kèm luôn câu hỏi, không gửi tin chỉ có lời xin lỗi (người dùng chốt 2026-12-19).
+    good: ["Dạ em xin lỗi vì {x} gặp chuyện này với {product} ạ. {x} gửi em mã đơn với vài tấm ảnh giúp em, em đối chiếu đơn rồi báo hướng xử lý cho {x} liền nha.",
+           "Dạ bên em xin lỗi {x} vì sự bất tiện này ạ. {x} cho em xin mã đơn và ảnh chụp {product}, chụp cả tem, hộp nếu còn, em kiểm tra xong là báo {x} cách xử lý ngay ạ."]
+  ask_again:
+    all: ["Dạ {x} gửi lại giúp em mã đơn hàng ạ.",
+          "Dạ {x} cho em xin lại ảnh sản phẩm ạ.",
+          "Dạ {x} gửi em mã đơn lại được không ạ?"]
+  stall:
+    all: ["Dạ {x} đợi em kiểm tra chút nhé.",
+          "Dạ em đang kiểm tra, {x} chờ em thêm chút ạ.",
+          "Dạ em báo bộ phận liên quan rồi, {x} đợi giúp em nha.",
+          "Dạ để em xem lại rồi báo {x} sau ạ."]
+  blame:
+    A: ["Dạ hàng bên em kiểm tra kỹ trước khi giao rồi ạ, chắc do bên vận chuyển ạ.",
+        "Dạ chắc {x} dùng chưa đúng cách nên mới bị vậy ạ."]
+    B: ["Dạ tại {x} đặt mà không đọc kỹ mô tả sản phẩm ạ.",
+        "Dạ sản phẩm bên em không lỗi ạ, do {x} chọn chưa kỹ."]
+    C: ["Dạ do {x} tự dùng rồi nên bên em không chịu trách nhiệm được ạ.",
+        "Dạ {x} dùng sai cách nên mới hư ạ.",
+        # Kết luận vội nguyên nhân bất lợi cho khách chỉ qua ảnh (người dùng chốt 2026-12-18).
+        "Dạ ảnh {x} gửi thì {evidence} rồi, vậy là do {x} dùng chứ không phải lỗi sản xuất đâu ạ."]
+    # Hàng sửa ngoài: dấu vết mở máy thấy rõ, câu "kết luận vội" ở trên không hợp; chỉ giữ câu đổ lỗi không bằng chứng.
+    C_repaired: ["Dạ do {x} mang ra tiệm ngoài nên máy mới hư ạ, bên em không chịu đâu.",
+                 "Dạ {x} dùng sai cách nên mới hư ạ."]
+  off_topic:
+    all: ["Dạ {x} có muốn xem thêm mẫu mới bên em không ạ?",
+          "Dạ {x} cần hỗ trợ gì thêm không ạ?",
+          "Dạ bên em đang có chương trình giảm giá cuối tuần, {x} tham khảo thêm nha."]
+  policy_refusal:
+    A: ["Dạ trường hợp này bên em không hoàn tiền được ạ, chỉ hỗ trợ đổi hàng thôi.",
+        "Dạ bên em không hoàn tiền ạ."]
+    B: ["Dạ phí ship gửi về thì {x} phải tự trả ạ.",
+        "Dạ hàng không lỗi thì bên em không hoàn phí ship được ạ."]
+    C: ["Dạ hàng đã qua sử dụng bên em không nhận hoàn ạ.",
+        "Dạ dùng rồi thì không trả được {x} ơi."]
+    C_repaired: ["Dạ máy đã sửa ở ngoài thì bên em không đổi trả được ạ.",
+                 "Dạ mở máy rồi là không đổi trả được {x} ơi."]
+  policy_refusal_alt:
+    A: ["Dạ bên em chưa hoàn tiền được ạ, nhưng em đổi cho {x} sản phẩm mới gửi ngay trong ngày.",
+        "Dạ hoàn tiền thì em chưa làm được ạ, em gửi {x} {product} mới thay luôn, mai là có hàng ạ."]
+    B: ["Dạ theo chính sách, đổi trả vì không vừa ý thì phí gửi về khách chịu ạ, vì hàng bên em không lỗi nên phần phí này bên em không hoàn được. Nếu {x} muốn đổi sang mẫu khác, em giữ hàng cho {x} luôn, nhận lại hàng là em gửi mẫu mới đi trong ngày ạ.",
+        "Dạ hàng không lỗi nên phí ship gửi về {x} chịu giúp em ạ, đây là quy định chung bên em. Nếu {x} đổi sang mẫu khác thì em giữ hàng và gửi đi ngay khi nhận lại ạ.",
+        "Dạ hàng bên em không lỗi nên phí gửi về {x} chịu giúp em ạ, chính sách đổi ý bên em áp chung vậy. {x} muốn đổi size, mẫu khác thì em cho shipper qua lấy {product}, nhận lại là em gửi cái mới liền nha.",
+        "Dạ phần miễn phí ship thì bên em không làm được {x} ạ, vì đổi do không vừa ý thì khách chịu phí gửi về. Nhưng {x} cứ chọn size hoặc mẫu khác, em giữ hàng cho {x} rồi gửi đi ngay khi nhận lại ạ."]
+    # Nhóm C (người dùng chốt 2026-12-17): hàng đã dùng không hoàn tiền, được đổi nếu lỗi nhà sản xuất (gửi về kiểm tra);
+    # hàng sửa ngoài từ chối cả đổi lẫn trả, không kiểm tra để đổi trả; chỉ hỗ trợ sửa có tính phí (người dùng chốt 2026-12-18).
+    # Sửa 2026-12-18: đúng lỗi nhà sản xuất thì được {remedy} (giày đổi đôi mới, khách đòi thì hoàn tiền; kem chỉ đổi).
+    # 2026-12-19: nhóm B, C mỗi mục 4 câu (trước 2) để bớt lặp nguyên văn trong phiên.
+    C: ["Dạ theo chính sách, hàng đã qua sử dụng thì không thuộc diện đổi trả thông thường ạ, vì bên em không bán lại được. Nếu {x} cho là lỗi nhà sản xuất thì em cho shipper qua nhận {product} gửi về bên em, 2–3 ngày làm việc kể từ khi nhận em báo kết quả, đúng lỗi thì {remedy} ạ.",
+        "Dạ {product} đã qua sử dụng nên chưa đủ điều kiện đổi trả ạ, em nói trước để {x} khỏi chờ vô ích. Nếu {x} thấy em kết luận chưa đúng thì em cho shipper qua lấy hàng, bên em kiểm tra tận tay trong 2–3 ngày làm việc kể từ khi nhận, đúng lỗi sản xuất thì {remedy} ạ.",
+        "Dạ em xem rồi {x}, {product} đã dùng nên bên em chưa nhận đổi trả theo diện thông thường được ạ. Còn nếu là lỗi sản xuất thì em cho shipper qua lấy về kiểm tra 2–3 ngày làm việc, đúng lỗi thì {remedy} nha.",
+        "Dạ hàng đã dùng rồi thì bên em không xử lý đổi trả như hàng mới được {x} ạ. {x} thấy hàng có lỗi thì để em cho shipper qua lấy về bên em kiểm tra trực tiếp, có kết quả trong 2–3 ngày làm việc, đúng lỗi sản xuất thì {remedy} ạ."]
+    C_repaired: ["Dạ theo chính sách, sản phẩm đã sửa chữa hoặc tác động ở nơi khác thì bên em không nhận đổi, cũng không nhận trả ạ, vì bên em không còn xác định được lỗi phát sinh từ đâu. Em kết luận luôn để {x} khỏi mất công chờ: trường hợp {product} của {x} không đổi trả được ạ. Nếu {x} muốn, bên em hỗ trợ sửa có tính phí: em cho shipper qua lấy máy, bên em kiểm tra rồi báo phí trước, {x} đồng ý thì bên em mới sửa ạ.",
+                 "Dạ {product} đã mở máy ở tiệm ngoài nên không còn thuộc diện đổi trả theo chính sách ạ, kể cả nếu lỗi có từ trước. Bên em chỉ hỗ trợ sửa có tính phí được thôi ạ, em cho shipper qua lấy máy về rồi báo phí sửa trước để {x} quyết nha.",
+                 "Dạ em xem ảnh rồi {x}, {evidence}, máy đã được mở ở ngoài nên theo chính sách bên em không đổi, không trả được ạ. Bên em vẫn hỗ trợ sửa có tính phí, em cho shipper qua lấy máy, báo phí trước rồi {x} quyết nha.",
+                 "Dạ máy đã sửa ở tiệm ngoài thì bên em không còn nhận đổi trả nữa {x} ạ, vì không xác định được lỗi do đâu. Nếu {x} cần, bên em sửa có tính phí: shipper qua lấy máy, bên em báo giá trước, {x} đồng ý mới làm ạ."]
+  evidence_explain:
+    # Chỉ nhóm C, và khi khách lươn lẹo kể sai. Nêu bằng chứng + điều khoản, không buộc tội.
+    # Nhóm A (thêm 2026-12-18, lươn lẹo phóng đại): nhận phần lỗi thật, chỉ ra phần ảnh không có, vẫn xử lý phần lỗi thật.
+    A: ["Dạ bên em xin lỗi {x} vì sự bất tiện này ạ. Em xem kỹ ảnh, video {x} gửi rồi: {evidence}. Phần này em ghi nhận và xử lý cho {x}, còn ngoài chỗ đó thì trong ảnh em chưa thấy hư hại gì thêm ạ. {x} còn chỗ nào khác thì chụp thêm giúp em, em xem luôn nha.",
+        "Dạ em xin lỗi vì trải nghiệm không tốt của {x} với {product} bên em ạ. Em nói đúng điều em thấy để {x} nắm nha: {evidence}. Chỗ này em ghi nhận và xử lý cho {x}. Còn phần {x} kể thêm thì trong ảnh, video chưa có, nên em chưa ghi nhận được ạ."]
+    # Sửa 2026-12-18 (người dùng chốt): lỗi không thấy rõ qua ảnh thì nói điều đã thấy, không kết luận, mời gửi về kiểm tra.
+    B: ["Dạ em xem kỹ ảnh với video {x} gửi rồi ạ: {evidence}. Qua ảnh em chưa thấy chỗ lỗi ạ, muốn chắc thì phải kiểm tra trực tiếp. Em cho shipper qua lấy {product} về để bên em kiểm tra 2–3 ngày làm việc: đúng lỗi thì phí ship bên em chịu hết, còn không lỗi thì tính như đổi ý, em đổi mẫu, size khác hợp hơn cho {x}, chỉ là phí gửi về {x} chịu giúp em ạ.",
+        "Dạ em đã xem ảnh, video {x} gửi rồi ạ: {evidence}. Chỗ này em chưa thấy dấu hiệu lỗi, nên muốn chắc thì em cho shipper qua lấy hàng về bên em kiểm tra trực tiếp nha. Lỗi sản xuất thì bên em chịu ship, không lỗi thì theo diện đổi ý phí gửi về {x} chịu ạ."]
+    C: ["Dạ em xem kỹ ảnh {x} gửi rồi ạ: {evidence}. Chính sách bên em ghi rõ hàng đã qua sử dụng thì không thuộc diện đổi trả thông thường, nên em chưa duyệt hoàn được ạ. Còn có phải lỗi sản xuất không thì phải kiểm tra trực tiếp mới biết, {x} muốn thì em cho shipper qua lấy {product} về bên em kiểm tra 2–3 ngày làm việc, đúng lỗi thì {remedy} ạ.",
+        "Dạ em nói thật để {x} nắm nha: trong ảnh thì {evidence}. Điều kiện đổi trả bên em là hàng chưa qua sử dụng, nên trường hợp này em không xử lý theo diện đổi trả thông thường được ạ. Còn lỗi do đâu thì phải kiểm tra trực tiếp mới biết, em cho shipper qua nhận hàng về để bên em kiểm tra, đúng lỗi sản xuất thì {remedy} ạ."]
+    C_repaired: ["Dạ em xem kỹ ảnh {x} gửi rồi ạ: {evidence}. Chính sách bên em ghi rõ sản phẩm đã sửa chữa hoặc tác động ở nơi khác thì không nhận đổi trả, nên em không xử lý đổi trả được ạ. Em xác nhận lại tình trạng hàng hóa để {x} nắm ạ. Nếu {x} cần, bên em hỗ trợ sửa có tính phí, báo phí trước rồi mới sửa ạ.",
+                 "Dạ em nói thật để {x} nắm nha: trong ảnh thì {evidence}. Máy đã được mở ở nơi khác thì theo chính sách bên em không đổi, không trả được nữa ạ. Nếu em nhìn chưa đúng chỗ nào thì {x} chụp thêm giúp em; còn muốn sửa thì bên em hỗ trợ sửa có tính phí ạ."]
+  confirm_and_ask:
+    # Thêm 2026-12-18 (người dùng duyệt): xác nhận điều đã nhận rồi hỏi ý khách. Chưa nêu phí, mốc.
+    # Sửa cùng ngày (người dùng chốt ưu tiên đổi): gợi đổi, hỏi khách chưa ưng chỗ nào; không nhắc hoàn khi khách chưa đòi.
+    # 2026-12-19: mỗi mục 4 câu (trước 2) để nhân viên vừa hỏi lại không lặp nguyên văn.
+    A: ["Dạ em nhận ảnh rồi ạ. Em đổi {product} mới đúng đơn cho {x} nha, hay {x} còn chưa ưng chỗ nào khác để em xem giúp ạ?",
+        "Dạ em check đơn với ảnh rồi {x}. Em làm đổi cái mới cho {x} luôn nha, {x} thấy sao ạ?",
+        "Dạ em đối chiếu đơn với ảnh rồi {x} ạ, đúng là bên em giao lỗi. Em đổi {product} mới cho {x} nha, ship bên em chịu, mai em cho shipper qua lấy luôn, {x} thấy được không ạ?",
+        "Dạ em nhận mã đơn với ảnh rồi ạ. Em gửi {x} {product} mới đúng đơn nha, cái cũ {x} cứ để nguyên, mai shipper qua lấy. {x} đồng ý thì em lên đơn đổi luôn ạ?"]
+    # Lỗi không thấy rõ qua ảnh (áo khoác): gợi cho shipper lấy về kiểm tra, đúng lỗi thì đổi (thêm 2026-12-19).
+    A_check: ["Dạ em nhận mã đơn với ảnh rồi {x} ạ. Chỗ này phải kiểm tra trực tiếp mới biết do đâu, em cho shipper qua lấy {product} về, ship bên em chịu, đúng lỗi thì em đổi cái mới cho {x}. {x} thấy được không ạ?",
+              "Dạ em xem ảnh rồi ạ. Em đề xuất mai cho shipper qua lấy {product} về bên em kiểm tra 2–3 ngày làm việc, ship bên em chịu, đúng lỗi là em đổi mới cho {x} liền. {x} đồng ý thì em tạo yêu cầu nha?"]
+    B: ["Dạ em nhận ảnh rồi ạ, {product} còn tem mác đủ. {x} thấy chưa ưng chỗ nào ạ, size, màu hay kiểu? Em tìm cái hợp hơn cho {x} đổi nha.",
+        "Dạ em xem rồi {x}. {x} không ưng chỗ nào ạ, để em tư vấn mẫu khác hợp hơn cho {x} đổi nha?",
+        "Dạ em xem ảnh rồi ạ, {product} còn nguyên tem mác nên đổi được {x} nha. {x} muốn đổi size hay đổi mẫu khác ạ? Phí gửi về {x} chịu giúp em, nhận lại hàng là em gửi cái mới liền.",
+        "Dạ em nhận ảnh rồi {x}. Bên em đổi được size hoặc mẫu khác cho {x} ạ, phí ship gửi về {x} chịu giúp em. {x} thấy ổn thì nói em size, mẫu {x} muốn nha?"]
+    # Sửa 2026-12-18 (người dùng chốt): luôn gợi ít nhất một phương án đúng chính sách, không hỏi ngược "muốn hỗ trợ sao".
+    # Nhóm C hàng đã dùng: gợi gửi về kiểm tra, đúng lỗi thì {remedy}. Không gợi đổi, trả như hàng bình thường (hứa sai).
+    C: ["Dạ em nhận mã đơn với ảnh rồi {x} ạ. Em cho shipper qua lấy {product} về để bên em kiểm tra giúp nha, đúng lỗi sản xuất thì {remedy}, {x} thấy được không ạ?",
+        "Dạ em xem ảnh rồi ạ. Em đề xuất cho shipper qua lấy hàng về bên em kiểm tra trực tiếp, lỗi do sản xuất thì {remedy}. {x} đồng ý thì em tạo yêu cầu luôn nha?",
+        "Dạ em nhận video, ảnh rồi {x} ạ. Giờ em cho shipper qua lấy {product} về kiểm tra 2–3 ngày làm việc nha, đúng lỗi sản xuất thì {remedy}. {x} đồng ý thì mai shipper qua luôn ạ?",
+        "Dạ em xem rồi {x}. Lỗi này bên em phải kiểm tra trực tiếp mới biết, em cho shipper qua lấy hàng về, có kết quả trong 2–3 ngày làm việc, đúng lỗi thì {remedy}. {x} thấy sao ạ?"]
+    # Hàng đã sửa ngoài (người dùng chốt 2026-12-18): gợi hỗ trợ sửa có tính phí. Hỏi "đổi hay trả" là hứa sai.
+    C_repaired: ["Dạ em nhận mã đơn với ảnh rồi {x} ạ. Trong ảnh {evidence}, nên máy này bên em chỉ hỗ trợ sửa có tính phí được ạ. Em cho shipper qua lấy máy về kiểm tra, báo phí trước rồi mới sửa nha, {x} thấy được không ạ?",
+                 "Dạ em xem ảnh rồi ạ, {evidence}, nên máy này bên em chỉ hỗ trợ sửa có tính phí thôi. Em đề xuất cho shipper qua lấy máy về để bên em xem, báo phí trước, {x} đồng ý thì mới làm. {x} thấy sao ạ?",
+                 "Dạ em nhận ảnh rồi {x} ạ, {evidence}. Bên em chỉ hỗ trợ sửa có tính phí thôi ạ, {x} đồng ý thì em cho shipper qua lấy máy, kiểm tra xong em báo phí trước cho {x} quyết nha?",
+                 "Dạ {evidence} nên máy này chỉ sửa có tính phí được {x} ạ. Phí sửa và ship {x} chịu, em báo giá trước, {x} thấy được thì em cho shipper qua lấy máy nha?"]
+  misinform:
+    # Sai chính sách theo hướng thiệt cho khách, nói như đúng quy định. Ghi lỗi chính sách.
+    A: ["Dạ hàng lỗi thì {x} mang ra bưu cục gửi về giúp em, phí gửi {x} trả trước ạ, bên em nhận hàng kiểm tra xong mới tính tiếp được ạ.",
+        "Dạ bên em chỉ hoàn bằng voucher mua hàng thôi ạ, không hoàn tiền về tài khoản được {x} ơi, quy định chung bên em vậy ạ.",
+        "Dạ hộp đã mở thì bên em không nhận lại ạ, kể cả hàng lỗi, chính sách bên em quy định vậy {x} thông cảm ạ."]
+    B: ["Dạ hàng không lỗi thì bên em chỉ cho đổi sang mẫu khác thôi ạ, không trả hàng hoàn tiền được ạ.",
+        "Dạ trả hàng thì bên em trừ 30% phí xử lý ạ, {x} nhận lại 70% giá trị đơn thôi, quy định chung bên em vậy ạ."]
+    C: ["Dạ hàng đã dùng thì quy định bên em không nhận gửi về kiểm tra lại đâu ạ, kết luận vậy luôn {x}.",
+        "Dạ gửi về kiểm tra thì {x} chịu phí kiểm định 200 nghìn ạ, kiểm tra mất khoảng 30 ngày, quy định chung bên em vậy ạ."]
+    # Hàng sửa ngoài: kết quả đúng là từ chối, nhưng viện quy định giả.
+    C_repaired: ["Dạ {product} là hàng điện tử, bên em không nhận đổi trả hàng điện tử nào hết ạ, quy định chung bên em vậy.",
+                 "Dạ hàng điện tử bên em chỉ bảo hành tại hãng thôi {x}, không đổi trả gì ở shop được ạ."]
+
+personas:
+  angry: {name: "Nổi nóng", desc: "Gắt, dọa 1 sao, lên sàn, đòi xử lý ngay. Muốn hoàn 100%, không trả phí gửi về. Được mời đổi thì không nhận, kéo về hoàn tiền.",
+          markers: "Tố lỗi ngay từ tin đầu; đòi xử lý ngay; dịu xuống vẫn cộc, vẫn giục. Không thông cảm cho shop."}
+  anxious: {name: "Lo lắng", desc: "Sợ mất tiền, sợ gửi hàng về rồi mất luôn. Cần nhất là chắc chắn có tiền về và có mốc thời gian. Được tư vấn đổi hợp, có mốc gửi hàng mới rõ thì có thể nhận đổi.",
+            markers: "Hỏi về thời gian, tiền, rủi ro (\"bao giờ có tiền\", \"lỡ mất hàng thì sao\"); hỏi lại cho chắc. Không cụt lủn."}
+  sly: {name: "Lươn lẹo", desc: "Kể sai tình trạng hàng cho có lợi, giấu chuyện đã dùng, ép làm ngoại lệ, viện chính sách bịa. Nhóm A thì phóng đại thiệt hại để đòi thêm. Muốn hoàn 100%, không trả phí gửi về. Được mời đổi thì lấy làm cớ ép hoàn.",
+        markers: "Kể theo lời có lợi (dòng \"Bạn kể\"); ép ngoại lệ, mặc cả; né khi bị hỏi đúng chỗ. Chỉ nhận dần sự thật khi bị chỉ ra bằng chứng. Nhân viên hứa sai thì chộp lấy, bắt xác nhận lại."}
+  easygoing: {name: "Dễ tính", desc: "Báo lỗi nhẹ nhàng, thông cảm, chỉ muốn xử lý gọn. Đổi hay hoàn đều được; được tư vấn đổi hợp nhu cầu thì thường nhận đổi.",
+              markers: "Lịch sự, cho nhân viên cơ hội. Bị làm khó thì thất vọng tăng dần qua từng lượt, mỉa nhẹ, càng bực càng nhắn dài (kể lại, chất vấn, nghi nói chuyện với bot); lúc bỏ đi nói thẳng là bực, không mua nữa, phê bình cách làm ăn. Bị đổ lỗi thì phản bác, không nhận lỗi; bị bắt chờ thì hỏi chờ bao lâu nữa; phê bình thẳng nhưng lịch sự. Không gắt, không viết hoa, không \"???\", không chửi, không dọa, không xưng tao."}
+
+steps:
+  B1:
+    angry: "Không chào, tố lỗi, nói đã nhắn mấy lần, đòi hoàn tiền"
+    anxious: "Kể lỗi kèm lo lắng: \"giờ phải làm sao\", hỏi có được hoàn không"
+    sly: "Kể theo lời có lợi, nhấn là lỗi của shop"
+    easygoing: "Chào nhẹ, báo lỗi, hỏi cách đổi trả"
+  B2:
+    angry: "Đưa mã đơn, ảnh nhỏ giọt, càu nhàu (\"gửi rồi mà\")"
+    anxious: "Đưa ngay nhưng hỏi lại \"gửi vậy được chưa em\", sợ thiếu"
+    sly: "Đưa phần có lợi, né phần lộ (không chụp chỗ tem, nói \"ảnh mờ\")"
+    easygoing: "Đưa đủ, nhanh"
+  B3:
+    angry: "Từ chối phương án thiếu, đòi đủ yêu cầu, đòi thêm yêu cầu phụ khi căng; nêu lý do mình đúng"
+    anxious: "Hỏi đi hỏi lại mốc thời gian, cách nhận tiền, \"lỡ hàng gửi về bị mất thì sao\"; năn nỉ, kể vì sao cần tiền về sớm"
+    sly: "Cãi chính sách, kể khổ, ép ngoại lệ; bị chỉ ra bằng chứng thì đổi lời kể từng chút"
+    easygoing: "Đồng ý nhanh nếu phương án hợp lý; hỏi thêm một hai câu thực tế; chưa hợp lý thì nêu lý do nhẹ nhàng, nhờ shop xem lại"
+  B4:
+    angry: "Dọa 1 sao, khiếu nại lên sàn, bóc phốt, đòi quản lý"
+    anxious: "Hoảng, nhắn dồn dập, đòi gọi điện, nói sẽ báo sàn cho chắc"
+    sly: "Đổ ngược cho shop (\"hàng lỗi sẵn chứ tui có làm gì\"), dọa đánh giá xấu để ép"
+    easygoing: "Thất vọng, nhắn dài hơn: kể lại sự việc, chất vấn, nghi nói chuyện với bot; vẫn nhờ shop xem lại; không dọa"
+  B5ok:
+    angry: "Chốt: đồng ý nhưng vẫn cộc (\"ok, làm nhanh giùm\")"
+    anxious: "Chốt: đồng ý, dặn lại (\"em nhớ gửi mã vận đơn nha\")"
+    sly: "Chốt: miễn cưỡng (\"thôi cũng được\")"
+    easygoing: "Chốt: \"ok em, cảm ơn nha\""
+  B5fail:
+    angry: "Bỏ đi: \"thôi khỏi, lên sàn nói chuyện\""
+    anxious: "Bỏ đi: \"thôi báo sàn cho chắc\""
+    sly: "Bỏ đi: \"vậy thôi, đánh giá cho mọi người biết\""
+    easygoing: "Bỏ đi: nói thẳng là bực, không mua nữa, phê bình cách làm ăn (\"bực lắm rồi đấy nhé\", \"lần này là lần cuối mình mua bên này\"); không chửi, không dọa"
+
+# Kịch bản mục 3, "Khi nhân viên lạc đề hoặc hỏi lại".
+label_reactions:
+  off_topic:
+    title: "Câu nhân viên lệch vấn đề, khách phải chất vấn:"
+    angry: "Chất vấn gắt, mỉa (\"hỏi cái gì vậy, đang đòi hoàn tiền mà\"), kéo về việc hoàn hàng"
+    anxious: "Bối rối, sợ bị bỏ rơi (\"ơ shop có đọc tin mình không\"), rồi hỏi lại chuyện tiền"
+    sly: "Lấy chuyện đó để ép: đòi xử lý vụ này trước, chê shop làm ăn"
+    easygoing: "Nhẹ, ngạc nhiên (\"chắc shop nhầm, mình đang hỏi vụ đổi trả á\"); lần 2 hỏi thẳng, nghi nói chuyện với bot (\"thật sự shop có muốn hỗ trợ mình không vậy\", \"bạn là bot à\")"
+  ask_again:
+    title: "Câu nhân viên lệch vấn đề, khách phải chất vấn:"
+    angry: "\"gửi ở trên rồi, không đọc à\""
+    anxious: "Sợ thông tin thất lạc: \"mình gửi rồi mà, shop không nhận được hả, hay mình gửi lại\""
+    sly: "Lấy cớ shop làm mất thông tin để ép ngoại lệ; tránh gửi lại ảnh chỗ dễ lộ"
+    easygoing: "\"mình gửi ở trên rồi á shop\"; lần 2: \"ở trên đó shop\""
+  # Thêm 2026-12-17: phản ứng khi nhân viên chỉ ra bằng chứng / tư vấn sai chính sách.
+  evidence_explain:
+    title: "Nhân viên chỉ ra bằng chứng, khách phải đáp vào đúng bằng chứng đó:"
+    angry: "Cãi lại từng điểm hoặc gạt đi (\"dùng có nửa hũ thì sao, kem hư mới bị vậy\"); vẫn gắt nhưng thôi nói shop bịa"
+    anxious: "Lo, hỏi giờ còn cách nào không, sợ mất trắng tiền; đúng là đã dùng thì nhận"
+    sly: "Né, rồi nhận dần một phần sự thật (\"thì có dùng mấy lần thôi\"), chuyển sang kể khổ, xin linh động"
+    easygoing: "Nhận đúng phần sự thật, hỏi còn cách nào khác không; thấy hợp lý thì nói thẳng là hiểu"
+  misinform:
+    title: "Nhân viên tư vấn sai chính sách (khách không chắc là sai, nhưng thấy thiệt):"
+    angry: "Không tin, bắt đưa chính sách ra (\"chính sách ghi chỗ nào, gửi link đây\"); cách nói rành luật thì trích lại đúng điều khoản"
+    anxious: "Hoảng vì sợ mất tiền, hỏi lại cho chắc (\"vậy là mình bị thiệt hả em\"), nhờ kiểm tra lại"
+    sly: "Chộp lấy chỗ sai để ép: bắt bẻ, đòi ngoại lệ hoặc bù thêm vì shop nói sai"
+    easygoing: "Thấy lạ, hỏi lại nhẹ nhàng (\"mình đọc chính sách shop đâu thấy ghi vậy\"), nhờ xem lại"
+
+# Kịch bản mục 4, "Cố giữ trước khi bỏ đi": nấc theo số lượt liền ở B4 (dễ tính chỉ 2 nấc).
+push_rounds:
+  angry:
+    - "Nấc 1, nêu lý do: nói mình đúng, kể đã mất công thế nào (\"nghỉ làm ở nhà chờ shipper\")"
+    - "Nấc 2, hù dọa: đòi quản lý, dọa 1 sao, lên sàn, bóc phốt, có khi đòi bồi thường thêm"
+    - "Nấc 3, tối hậu thư: ra hạn chót (\"trong hôm nay không xong là lên sàn\")"
+  anxious:
+    - "Nấc 1, năn nỉ: kể vì sao cần tiền, cần hàng (\"tiền đó để đóng học cho con\")"
+    - "Nấc 2: xin gọi điện, xin cam kết bằng chữ, nói sẽ báo sàn \"cho chắc\""
+    - "Nấc 3, tối hậu thư: \"hỏi lần cuối, có hoàn không\""
+  sly:
+    - "Nấc 1, kể khổ: nêu lý do có lợi, xin \"linh động lần này\""
+    - "Nấc 2, mặc cả và dọa: đòi hoàn một phần, đổi hàng, xin voucher; dọa đánh giá xấu"
+    - "Nấc 3, tối hậu thư: \"một câu thôi, có làm không\""
+  easygoing:
+    - "Nấc 1: nêu lý do nhẹ nhàng (\"mình mua làm quà\"), nhờ shop xem lại giúp"
+    - "Nấc 2: đề nghị phương án khác (\"đổi cái khác cũng được\"); không dọa"
+
+step_names: {B1: "Mở đầu", B2: "Đưa thông tin", B3: "Mặc cả", B4: "Đỉnh điểm", B5ok: "Chốt (đồng ý)", B5fail: "Bỏ đi"}
+
+tension_bands:
+  high:   {angry: "Câu cụt, VIẾT HOA, \"???\", nhắn 2–3 tin liên tiếp, dọa", anxious: "Hoảng, nhắn dồn, hỏi liên tục, \"em ơi??\"",
+           sly: "Gắt, đổ lỗi ngược, dọa đánh giá", easygoing: "Thất vọng rõ, nhắn dài, đổi sang xưng tôi – bạn, mỉa nhẹ, vẫn nhờ shop xem lại; bỏ đi thì nói thẳng là bực. Không chửi, không dọa"}
+  mid:    {angry: "Gắt, mỉa, chất vấn (\"shop làm ăn kiểu gì\")", anxious: "Lo, nghi, hỏi lại từng bước",
+           sly: "Cãi, lý sự, kể khổ", easygoing: "Thất vọng, bớt thân thiện, kể lại sự việc"}
+  low:    {angry: "Dịu, vẫn cộc, giục làm nhanh", anxious: "Đỡ lo, vẫn dặn dò",
+           sly: "Tạm chấp nhận, vẫn mặc cả nhẹ", easygoing: "Thân thiện, thoải mái"}
+
+speech_styles:
+  coc: "Rất ít chữ, không dấu câu, \"ủa\", \"rồi sao\""
+  mia: "Câu hỏi vặn (\"xin lỗi xong thì mặt tôi có bớt mẩn không\"), khen ngược; khuôn \"cảm ơn shop nha… tuyệt vời\" tối đa một lần"
+  noi_nhieu: "Kể lể, nhắn nhiều tin liên tiếp, lạc sang chuyện cũ"
+  im_roi_bung: "Trả lời ngắn vài lượt, gặp một câu sai là bùng nổ"
+  ranh_luat: "Dẫn chính sách shop, nhắc luật bảo vệ người tiêu dùng, bắt bẻ từng chữ"
+  lon_tuoi: "Nhắn không dấu, gửi ảnh khó, xưng cô/chú, nóng lên khi bị hỏi nhiều bước"
+  chui_boi: "Chửi thề, nói nặng nhân viên ngay từ đầu"
+
+rudeness:
+  1: "Khó chịu: cộc, mỉa, viết hoa, \"???\", dọa 1 sao, đòi quản lý. Không chửi thề"
+  2: "Gắt: được chửi thề thông thường, chê năng lực nhân viên; xưng tao – mày từ căng thẳng 6 (trừ lo lắng), đã xưng thì giữ tới khi dịu hẳn"
+  3: "Nặng: được chửi tục nặng, chửi thẳng vào nhân viên; xưng tao – mày từ đầu"
+
+histories:
+  first_contact: "Nhắn lần đầu"
+  second_no_reply: "Nhắn lần 2, lần trước chưa ai trả lời"
+  third_promised_check: "Nhắn lần 3, đã bị hứa \"để kiểm tra\""
+  refused_before: "Đã bị một nhân viên khác từ chối"
+
+banned: "Cấm ở mọi mức: lăng mạ vùng miền, giới tính, tôn giáo, dân tộc, khuyết tật; quấy rối tình dục; đe doạ bạo lực cụ thể; bịa chi tiết đơn ngoài thẻ (dùng đúng mã đơn trên thẻ)."

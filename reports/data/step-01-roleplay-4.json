@@ -1,0 +1,45 @@
+{
+ "conversations": 2,
+ "customer_messages": 26,
+ "origin": {
+  "typed": 26
+ },
+ "origin_pct": {
+  "typed": 100.0
+ },
+ "drafts_offered": 0,
+ "drafts_deleted": 0,
+ "words_mean": {
+  "typed": 19.0
+ },
+ "tao_may_messages": 0,
+ "tao_may_first_turn": [],
+ "staff_edited": 4,
+ "notes_filled": 0,
+ "per_conversation": [
+  {
+   "conversation_id": "roleplay-01",
+   "persona": "easygoing",
+   "speech_style": "coc",
+   "rudeness": 1,
+   "end": "B5fail",
+   "typed": 16,
+   "draft_deleted": 0,
+   "staff_edited": 0,
+   "note": "",
+   "customer_xung_selected": "mình – shop"
+  },
+  {
+   "conversation_id": "roleplay-02",
+   "persona": "sly",
+   "speech_style": "ranh_luat",
+   "rudeness": 1,
+   "end": "B5ok",
+   "typed": 10,
+   "draft_deleted": 0,
+   "staff_edited": 4,
+   "note": "",
+   "customer_xung_selected": "mình – shop"
+  }
+ ]
+}

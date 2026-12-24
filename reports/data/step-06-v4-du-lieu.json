@@ -1,0 +1,24 @@
+{
+  "sessions": {"train": 420, "per_persona": 105, "pilot_kept": 20, "heval_kept_out": 32},
+  "customer_messages": {"angry": 2062, "anxious": 2009, "easygoing": 1548, "sly": 2026},
+  "staff_lines": 2929,
+  "script_check_errors": 0,
+  "label_agreement_first_pass": {"ok": 2874, "total": 2929},
+  "label_agreement_after_fix": {"ok": 2924, "total": 2929, "accepted_mismatch": 5},
+  "relabel_after_edit": {"ok": 50, "total": 55},
+  "persona_blind_first_pass": {"ok": 419, "total": 420, "rewritten": ["train-v4-sly-019"]},
+  "safety_filter_blocks": {"anxious-v4-04": "Opus, viết lại bằng Opus", "sly-v4-07": "Sonnet", "sly-v4-08": "Sonnet", "sly-v4-09": "Sonnet"},
+  "outcomes": {"B5ok": 275, "B5fail": 137, "open": 8},
+  "non_progress_share": 0.085,
+  "label_share": {"policy_refusal_alt": 0.165, "ask_needed_info": 0.138, "policy_refusal": 0.108, "concrete_solution": 0.091, "misinform": 0.090, "evidence_explain": 0.086, "confirm_and_ask": 0.085, "apology_specific": 0.070, "over_promise": 0.059, "stall": 0.040, "blame": 0.023, "apology_generic": 0.023, "ask_again": 0.012, "off_topic": 0.010},
+  "catchphrase_messages": {
+    "giúp": {"angry": 2, "anxious": 95, "easygoing": 163, "sly": 60},
+    "sợ": {"angry": 2, "anxious": 194, "easygoing": 0, "sly": 14},
+    "cho chắc": {"angry": 2, "anxious": 42, "easygoing": 1, "sly": 3},
+    "1 sao": {"angry": 67, "anxious": 0, "easygoing": 0, "sly": 50},
+    "24 giờ|24h": {"angry": 17, "anxious": 10, "easygoing": 3, "sly": 53},
+    "đăng bài": {"angry": 27, "anxious": 0, "easygoing": 0, "sly": 3},
+    "bóc phốt": {"angry": 26, "anxious": 0, "easygoing": 0, "sly": 9},
+    "tiền mặt": {"angry": 6, "anxious": 5, "easygoing": 2, "sly": 11}
+  }
+}

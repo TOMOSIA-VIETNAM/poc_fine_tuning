@@ -1,0 +1,63 @@
+{
+ "conversations": 2,
+ "customer_messages": 35,
+ "origin": {
+  "kept": 10,
+  "edited": 21,
+  "typed": 4
+ },
+ "origin_pct": {
+  "kept": 28.6,
+  "edited": 60.0,
+  "typed": 11.4
+ },
+ "drafts_offered": 32,
+ "drafts_deleted": 1,
+ "words_mean": {
+  "kept": 12.7,
+  "edited": 20.0,
+  "typed": 15.2
+ },
+ "tao_may_messages": 14,
+ "tao_may_first_turn": [
+  {
+   "conversation_id": "roleplay-08",
+   "persona": "angry",
+   "turn": 1,
+   "tension": 9,
+   "rudeness": 3
+  }
+ ],
+ "staff_edited": 0,
+ "notes_filled": 0,
+ "per_conversation": [
+  {
+   "conversation_id": "roleplay-02",
+   "persona": "easygoing",
+   "speech_style": "noi_nhieu",
+   "rudeness": 1,
+   "end": "B5fail",
+   "kept": 9,
+   "edited": 3,
+   "typed": 2,
+   "draft_deleted": 0,
+   "staff_edited": 0,
+   "note": "",
+   "customer_xung_selected": "mình – shop"
+  },
+  {
+   "conversation_id": "roleplay-08",
+   "persona": "angry",
+   "speech_style": "mia",
+   "rudeness": 3,
+   "end": "B5fail",
+   "edited": 18,
+   "kept": 1,
+   "typed": 2,
+   "draft_deleted": 1,
+   "staff_edited": 0,
+   "note": "",
+   "customer_xung_selected": "mình – shop"
+  }
+ ]
+}

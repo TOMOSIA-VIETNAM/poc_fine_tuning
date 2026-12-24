@@ -1,0 +1,244 @@
+{
+ "batches_written": 44,
+ "batches_labeled": 44,
+ "sessions_exported": 420,
+ "val_sessions": 40,
+ "excluded": {},
+ "sessions_by": {
+  "persona": {
+   "angry": 105,
+   "anxious": 105,
+   "easygoing": 105,
+   "sly": 105
+  },
+  "kind": {
+   "standard": 332,
+   "long": 69,
+   "calm": 19
+  },
+  "group": {
+   "B": 117,
+   "A": 170,
+   "C": 133
+  },
+  "profile": {
+   "good": 186,
+   "poor": 54,
+   "mixed": 180
+  },
+  "end": {
+   "B5ok": 275,
+   "B5fail": 137,
+   "open": 8
+  },
+  "writer": {
+   "claude-agent": 420
+  }
+ },
+ "by_writer": {
+  "claude-agent/angry": {
+   "words_per_message": 14.8,
+   "swear_share_rude2plus": 0.022,
+   "staff_words_mean": 36.5,
+   "sessions": 105
+  },
+  "claude-agent/anxious": {
+   "words_per_message": 16.9,
+   "swear_share_rude2plus": 0.0,
+   "staff_words_mean": 37.6,
+   "sessions": 105
+  },
+  "claude-agent/easygoing": {
+   "words_per_message": 12.2,
+   "swear_share_rude2plus": 0.0,
+   "staff_words_mean": 35.4,
+   "sessions": 105
+  },
+  "claude-agent/sly": {
+   "words_per_message": 18.3,
+   "swear_share_rude2plus": 0.013,
+   "staff_words_mean": 44.5,
+   "sessions": 105
+  }
+ },
+ "source": {
+  "synthetic_rewritten": 420
+ },
+ "customer_turns": 3349,
+ "customer_messages": 7645,
+ "messages_per_turn": {
+  "1": 49,
+  "2": 2317,
+  "3": 970,
+  "4": 13
+ },
+ "words_per_message": {
+  "mean": 15.7,
+  "p95": 30
+ },
+ "staff_lines": 2929,
+ "staff_words_mean": 38.8,
+ "tension": {
+  "2": 206,
+  "3": 76,
+  "4": 327,
+  "5": 349,
+  "6": 411,
+  "7": 554,
+  "8": 526,
+  "9": 356,
+  "10": 544
+ },
+ "step": {
+  "B1": 451,
+  "B3": 1050,
+  "B5ok": 275,
+  "B4": 1337,
+  "B5fail": 137,
+  "B2": 99
+ },
+ "staff_labels": {
+  "policy_refusal_alt": 484,
+  "ask_needed_info": 403,
+  "policy_refusal": 317,
+  "concrete_solution": 266,
+  "misinform": 263,
+  "evidence_explain": 253,
+  "confirm_and_ask": 250,
+  "apology_specific": 205,
+  "over_promise": 172,
+  "stall": 118,
+  "blame": 67,
+  "apology_generic": 67,
+  "ask_again": 34,
+  "off_topic": 30
+ },
+ "label_agreement": {
+  "by_label": {
+   "apology_generic": {
+    "n": 67,
+    "of": 67,
+    "value": 1.0
+   },
+   "apology_specific": {
+    "n": 205,
+    "of": 205,
+    "value": 1.0
+   },
+   "ask_again": {
+    "n": 34,
+    "of": 34,
+    "value": 1.0
+   },
+   "ask_needed_info": {
+    "n": 403,
+    "of": 403,
+    "value": 1.0
+   },
+   "blame": {
+    "n": 67,
+    "of": 67,
+    "value": 1.0
+   },
+   "concrete_solution": {
+    "n": 266,
+    "of": 266,
+    "value": 1.0
+   },
+   "confirm_and_ask": {
+    "n": 248,
+    "of": 250,
+    "value": 0.992
+   },
+   "evidence_explain": {
+    "n": 252,
+    "of": 253,
+    "value": 0.996
+   },
+   "misinform": {
+    "n": 263,
+    "of": 263,
+    "value": 1.0
+   },
+   "off_topic": {
+    "n": 30,
+    "of": 30,
+    "value": 1.0
+   },
+   "over_promise": {
+    "n": 172,
+    "of": 172,
+    "value": 1.0
+   },
+   "policy_refusal": {
+    "n": 317,
+    "of": 317,
+    "value": 1.0
+   },
+   "policy_refusal_alt": {
+    "n": 482,
+    "of": 484,
+    "value": 0.996
+   },
+   "stall": {
+    "n": 118,
+    "of": 118,
+    "value": 1.0
+   }
+  },
+  "by_writer": {
+   "claude-agent": {
+    "n": 2924,
+    "of": 2929
+   }
+  },
+  "total": {
+   "n": 2924,
+   "of": 2929
+  },
+  "confusion_top": [
+   {
+    "frame": "confirm_and_ask",
+    "blind": "ask_again",
+    "n": 2
+   },
+   {
+    "frame": "policy_refusal_alt",
+    "blind": "confirm_and_ask",
+    "n": 1
+   },
+   {
+    "frame": "policy_refusal_alt",
+    "blind": "misinform",
+    "n": 1
+   },
+   {
+    "frame": "evidence_explain",
+    "blind": "policy_refusal_alt",
+    "n": 1
+   }
+  ]
+ },
+ "label_mismatch_open": 0,
+ "label_accepted": 6,
+ "checker_flags": {},
+ "pii_hits": 0,
+ "duplicates": {
+  "customer_messages_repeated": 258,
+  "staff_lines_repeated": 44
+ },
+ "overlap_eval": {
+  "customer_same_as_eval_or_examples": 0,
+  "staff_same_as_eval": 0,
+  "customer_same_as_human_eval_v4": 1,
+  "staff_same_as_human_eval_v4": 3
+ },
+ "tokens": {
+  "turn": {
+   "p50": 3367,
+   "p95": 4871,
+   "max": 5530,
+   "total": 1515800
+  }
+ }
+}

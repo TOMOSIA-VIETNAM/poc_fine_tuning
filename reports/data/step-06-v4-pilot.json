@@ -1,0 +1,75 @@
+{
+ "phien": 20,
+ "cau_nhan_vien": 176,
+ "tin_khach": 445,
+ "loi_script_kiem_tra": 0,
+ "gan_nhan_mu": {
+  "khop": 172,
+  "tong": 176,
+  "lech": {
+   "confirm_and_ask->ask_again": 2,
+   "policy_refusal_alt->confirm_and_ask": 1,
+   "evidence_explain->policy_refusal_alt": 1
+  },
+  "unsure": 22
+ },
+ "doan_mu_tinh_cach": {
+  "dung": 20,
+  "tong": 20,
+  "unsure": 1
+ },
+ "dau_hieu_be_mat_pct": {
+  "angry": {
+   "doa": 31,
+   "noi_so": 0,
+   "hoi_tien_ve": 9,
+   "vien_quy_dinh": 15,
+   "mac_ca": 4,
+   "ra_lenh": 13,
+   "loi_mem": 0,
+   "tao_may": 44
+  },
+  "anxious": {
+   "doa": 8,
+   "noi_so": 51,
+   "hoi_tien_ve": 33,
+   "vien_quy_dinh": 4,
+   "mac_ca": 2,
+   "ra_lenh": 0,
+   "loi_mem": 6,
+   "tao_may": 0
+  },
+  "sly": {
+   "doa": 9,
+   "noi_so": 8,
+   "hoi_tien_ve": 0,
+   "vien_quy_dinh": 19,
+   "mac_ca": 32,
+   "ra_lenh": 9,
+   "loi_mem": 4,
+   "tao_may": 8
+  },
+  "easygoing": {
+   "doa": 0,
+   "noi_so": 3,
+   "hoi_tien_ve": 8,
+   "vien_quy_dinh": 3,
+   "mac_ca": 0,
+   "ra_lenh": 3,
+   "loi_mem": 36,
+   "tao_may": 0
+  }
+ },
+ "khung_sua_xac_nhan_lap": {
+  "truoc": {
+   "cau_lap_pct": 12.3,
+   "khach_bo_di": 118,
+   "tong": 400
+  },
+  "sau": {
+   "cau_lap_pct": 0.1,
+   "khach_bo_di": 55,
+   "tong": 400
+  }
+ }
+}

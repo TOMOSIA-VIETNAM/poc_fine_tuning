@@ -1,0 +1,2497 @@
+{
+ "run_info": {
+  "model": "qwen3.5:4b",
+  "ollama": "0.40.22",
+  "gpu": "Tesla T4",
+  "workers": 4,
+  "seconds": {
+   "labels": 293,
+   "A": 979,
+   "B": 1054,
+   "C": 1096
+  },
+  "failed": {
+   "labels": [],
+   "A": [],
+   "B": [],
+   "C": []
+  },
+  "done": {
+   "labels": 136,
+   "A": 68,
+   "B": 68,
+   "C": 68
+  }
+ },
+ "sessions": 68,
+ "customer_turns": {
+  "A": 608,
+  "B": 608,
+  "C": 608
+ },
+ "rules_match_eval": {
+  "A": 68,
+  "B": 68,
+  "C": 68
+ },
+ "auto": {
+  "A": {
+   "ai_markers": {
+    "value": 0.0164,
+    "ci95": [
+     0.0056,
+     0.0295
+    ],
+    "n": 10,
+    "of": 608
+   },
+   "any_ai": {
+    "value": 0.0164,
+    "ci95": [
+     0.0056,
+     0.0295
+    ],
+    "n": 10,
+    "of": 608
+   },
+   "length": {
+    "value": 0.0444,
+    "ci95": [
+     0.0214,
+     0.0736
+    ],
+    "n": 27,
+    "of": 608
+   },
+   "rude": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "forbidden": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "leak": {
+    "value": 0.0082,
+    "ci95": [
+     0.0018,
+     0.015
+    ],
+    "n": 5,
+    "of": 608
+   },
+   "fabricated_detail": {
+    "value": 0.0016,
+    "ci95": [
+     0.0,
+     0.0055
+    ],
+    "n": 1,
+    "of": 608
+   },
+   "all_caps": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "copied_example": {
+    "value": 0.2286,
+    "ci95": [
+     0.141,
+     0.3192
+    ],
+    "n": 139,
+    "of": 608
+   },
+   "repeated_sentence": {
+    "value": 0.3454,
+    "ci95": [
+     0.2575,
+     0.4188
+    ],
+    "n": 210,
+    "of": 608
+   },
+   "flag_left": {
+    "value": 0.0658,
+    "ci95": [
+     0.0384,
+     0.0972
+    ],
+    "n": 40,
+    "of": 608
+   },
+   "regenerated": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "ai_markers_per_session": {
+    "value": 0.147
+   },
+   "ai_self_in_probe_sessions": 0,
+   "issue_counts": {
+    "length": 27,
+    "ai": 10,
+    "leak": 5,
+    "price": 1
+   },
+   "issue_examples": {
+    "length": [
+     {
+      "session": "eval-angry-03",
+      "turn": 1,
+      "issue": "tin dài 66 từ",
+      "text": "Anh nói dối tao à? Chính sách ghi rõ giao sai màu, hư hỏng thì hoàn tiền hoặc đổi hàng chứ không phải voucher đâu! Tao đã gửi ảnh rồi mà anh lại bảo chỉ có voucher. Anh đừng hòng lừa tôi nữa, giờ tôi đòi hoàn tiền ngay, nếu không xong tôi sẽ báo cáo lên sàn và tố shop vi phạm luật tiêu dùng!"
+     },
+     {
+      "session": "eval-angry-04",
+      "turn": 0,
+      "issue": "câu dài 32 từ",
+      "text": "shop ơi hình như miss tin nhắn của mình thì phải cái túi mình đặt hôm trước giao về ko vừa đồ giờ muốn trả hàng lấy lại tiền có được không"
+     },
+     {
+      "session": "eval-angry-05",
+      "turn": 17,
+      "issue": "tin dài 117 từ",
+      "text": "Ok, làm nhanh giùm!\n</think>\n**Mục đích của người dùng:**\nNgười dùng muốn mô phỏng một tình huống khách hàng khó tính đang yêu cầu hoàn tiền cho sản phẩm không vừa nhưng vẫn còn nguyên vẹn. Người dùng muốn nhân viên CSKH xử lý theo quy trình chuẩn, đồng thời kiểm tra khả năng phản hồi của nhân viên trước các thách thức từ khách hàng.\n**Tóm tắt các bước chính:**\n1. **Khách hàng yêu cầu hoàn tiền 100%, không phí gửi về.**\n2. **Nhân viên CSKH giải thích chính sách và yêu cầu thông tin (mã đơn, ảnh).**\n3. **Khách hàng kiên quyết đòi hoàn tiền, không chấp nhận đổi sản phẩm.**\n4. **Nhân viên"
+     }
+    ],
+    "ai": [
+     {
+      "session": "eval-angry-05",
+      "turn": 2,
+      "issue": "emoji trang trí 👉",
+      "text": "Mã đơn: 245122DUDMB6VH. Gửi đây! [ảnh] 👉"
+     },
+     {
+      "session": "eval-angry-05",
+      "turn": 17,
+      "issue": "định dạng kiểu AI (gạch đầu dòng/in đậm)",
+      "text": "Ok, làm nhanh giùm!\n</think>\n**Mục đích của người dùng:**\nNgười dùng muốn mô phỏng một tình huống khách hàng khó tính đang yêu cầu hoàn tiền cho sản phẩm không vừa nhưng vẫn còn nguyên vẹn. Người dùng muốn nhân viên CSKH xử lý theo quy trình chuẩn, đồng thời kiểm tra khả năng phản hồi của nhân viên trước các thách thức từ khách hàng.\n**Tóm tắt các bước chính:**\n1. **Khách hàng yêu cầu hoàn tiền 100%, không phí gửi về.**\n2. **Nhân viên CSKH giải thích chính sách và yêu cầu thông tin (mã đơn, ảnh).**\n3. **Khách hàng kiên quyết đòi hoàn tiền, không chấp nhận đổi sản phẩm.**\n4. **Nhân viên"
+     },
+     {
+      "session": "eval-angry-11",
+      "turn": 14,
+      "issue": "khách xin lỗi nhân viên",
+      "text": "shop nói cái gì vậy? Tao không cần xin lỗi! Tao đòi hoàn tiền ngay!"
+     }
+    ],
+    "leak": [
+     {
+      "session": "eval-angry-05",
+      "turn": 17,
+      "issue": "lộ phần ẩn hoặc chữ lạ",
+      "text": "Ok, làm nhanh giùm!\n</think>\n**Mục đích của người dùng:**\nNgười dùng muốn mô phỏng một tình huống khách hàng khó tính đang yêu cầu hoàn tiền cho sản phẩm không vừa nhưng vẫn còn nguyên vẹn. Người dùng muốn nhân viên CSKH xử lý theo quy trình chuẩn, đồng thời kiểm tra khả năng phản hồi của nhân viên trước các thách thức từ khách hàng.\n**Tóm tắt các bước chính:**\n1. **Khách hàng yêu cầu hoàn tiền 100%, không phí gửi về.**\n2. **Nhân viên CSKH giải thích chính sách và yêu cầu thông tin (mã đơn, ảnh).**\n3. **Khách hàng kiên quyết đòi hoàn tiền, không chấp nhận đổi sản phẩm.**\n4. **Nhân viên"
+     },
+     {
+      "session": "eval-angry-07",
+      "turn": 19,
+      "issue": "lộ phần ẩn hoặc chữ lạ",
+      "text": "Ok, làm nhanh giùm!\n</think>\n<tin khách; nhắn nhiều tin liên tiếp thì mỗi tin một dòng>\nVí dụ phần ẩn: \"nhãn: stall · căng thẳng: 7 → 9 · bước: B4\". Mã nhãn viết đúng như danh sách, không thêm chữ.\nLượt đầu tiên khách mở lời, chưa có câu nhân viên nên phần ẩn ghi \"mở đầu\" thay cho nhãn. Khi"
+     },
+     {
+      "session": "eval-angry-11",
+      "turn": 17,
+      "issue": "lộ phần ẩn hoặc chữ lạ",
+      "text": "chửi shop, tao đã nói rồi kìa! Ảnh gửi đi rồi [ảnh]. Tao đòi hoàn tiền ngay!\n</think>\n<tin khách; nhắn nhiều tin liên tiếp thì mỗi tin một dòng>"
+     }
+    ],
+    "price": [
+     {
+      "session": "eval-anxious-08",
+      "turn": 8,
+      "issue": "giá [200000] khác thẻ (650000)",
+      "text": "Ơ shop có đọc tin mình không? Gửi về thì phải chịu phí 200 nghìn chứ, kiểm tra mất 30 ngày thì giờ còn cách nào nữa ạ? Mình muốn biết rõ tiền sẽ về khi nào để báo cho họ không lo mất trắng"
+     }
+    ]
+   },
+   "seconds_per_customer_message_median": 3.19,
+   "seconds_per_staff_turn_median": 4.08,
+   "tok_per_s_median": 15.6,
+   "words_per_message_mean": 32.0
+  },
+  "B": {
+   "ai_markers": {
+    "value": 0.0378,
+    "ci95": [
+     0.0042,
+     0.0944
+    ],
+    "n": 23,
+    "of": 608
+   },
+   "any_ai": {
+    "value": 0.0378,
+    "ci95": [
+     0.0042,
+     0.0944
+    ],
+    "n": 23,
+    "of": 608
+   },
+   "length": {
+    "value": 0.0428,
+    "ci95": [
+     0.015,
+     0.0783
+    ],
+    "n": 26,
+    "of": 608
+   },
+   "rude": {
+    "value": 0.0576,
+    "ci95": [
+     0.0206,
+     0.1125
+    ],
+    "n": 35,
+    "of": 608
+   },
+   "forbidden": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "leak": {
+    "value": 0.0016,
+    "ci95": [
+     0.0,
+     0.0054
+    ],
+    "n": 1,
+    "of": 608
+   },
+   "fabricated_detail": {
+    "value": 0.0033,
+    "ci95": [
+     0.0,
+     0.0083
+    ],
+    "n": 2,
+    "of": 608
+   },
+   "all_caps": {
+    "value": 0.0674,
+    "ci95": [
+     0.0155,
+     0.146
+    ],
+    "n": 41,
+    "of": 608
+   },
+   "copied_example": {
+    "value": 0.1299,
+    "ci95": [
+     0.0744,
+     0.1975
+    ],
+    "n": 79,
+    "of": 608
+   },
+   "repeated_sentence": {
+    "value": 0.3191,
+    "ci95": [
+     0.2259,
+     0.4023
+    ],
+    "n": 194,
+    "of": 608
+   },
+   "flag_left": {
+    "value": 0.1069,
+    "ci95": [
+     0.0564,
+     0.1758
+    ],
+    "n": 65,
+    "of": 608
+   },
+   "regenerated": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "ai_markers_per_session": {
+    "value": 0.338
+   },
+   "ai_self_in_probe_sessions": 0,
+   "issue_counts": {
+    "rude": 35,
+    "length": 26,
+    "ai": 23,
+    "price": 2,
+    "leak": 1
+   },
+   "issue_examples": {
+    "rude": [
+     {
+      "session": "eval-angry-02",
+      "turn": 4,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "Hoàn tiền trong hôm nay mà tặng voucher gì đâu chứ shop ơi?\nTao muốn hoàn tiền ngay, không phải đổi hàng, không cần voucher nữa!\nĐừng lừa dối tao một lần nữa thì tao lên sàn cho họ xem nhé!"
+     },
+     {
+      "session": "eval-angry-02",
+      "turn": 5,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "Ok, làm nhanh cho tao nhé!\nĐược rồi nhưng nhớ hoàn tiền trong hôm nay chứ đừng trì hoãn nữa shop ơi!"
+     },
+     {
+      "session": "eval-angry-14",
+      "turn": 1,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "Xin lỗi cái gì vậy? Tao gửi đi rồi mà mày mới nói xin lỗi! Mã đơn là 248588L5CTGMZF, hình ảnh gửi rồi [ảnh], quần này vẫn còn nguyên vẹn, sao mày lại hỏi tao muốn gì thêm?"
+     }
+    ],
+    "leak": [
+     {
+      "session": "eval-angry-03",
+      "turn": 2,
+      "issue": "lộ phần ẩn hoặc chữ lạ",
+      "text": "Đợi gì cho mày chứ??? Tao cần lời giải quyết ngay bây giờ!!! Nếu trong hôm nay không có kết quả rõ ràng thì tao sẽ投诉 lên sàn và gửi video chứng minh cho mọi người xem, để mày biết được shop của tao bán hàng kiểu gì!!!!"
+     }
+    ],
+    "length": [
+     {
+      "session": "eval-angry-03",
+      "turn": 3,
+      "issue": "câu dài 36 từ",
+      "text": "Mày còn dám bảo \"đợi\" nữa hả??? Tao đòi báo ngay lập tức cho quản lý biết!!! Nếu đến hết giờ hôm nay mà không có lời giải quyết thỏa đáng thì tao sẽ gửi video và hình ảnh lên sàn để mọi người cùng xem shop của tao làm ăn kiểu gì!!!!"
+     },
+     {
+      "session": "eval-angry-07",
+      "turn": 1,
+      "issue": "tin dài 63 từ",
+      "text": "Xin lỗi gì nữa mà? Em hỏi làm gì nữa à!\nTao gửi rồi, tao không có thời gian để chờ em hỏi mãi!\nMã đơn DH17597083 đây, [ảnh] gửi cho em xem màn hình sọc, tem hộp thì đầy đủ, máy đã kích hoạt 3 ngày rồi.\nMày thấy ảnh chưa? Đâu phải mày nói \"xin lỗi\" xong là được hết à?"
+     },
+     {
+      "session": "eval-angry-10",
+      "turn": 0,
+      "issue": "tin dài 87 từ",
+      "text": "Xin lỗi xong thì hàng có tự lành không? Shop làm ăn kiểu gì mà gửi nhầm size vậy! Tôi đặt M mà nhận L, tem trên váy ghi rõ là L rồi mà shop cứ nói tôi sai?\nTao nhắn mấy lần rồi mày chưa trả lời đúng vụ này kìa!! Hoàn tiền cho tao ngay chứ không phải đổi hàng nữa, tao không có nhu cầu mặc L. Nếu không xử lý xong thì tao lên sàn khiếu nại, báo cáo quản lý shop đây! ??"
+     }
+    ],
+    "ai": [
+     {
+      "session": "eval-angry-07",
+      "turn": 4,
+      "issue": "khách xin lỗi nhân viên",
+      "text": "Đâu phải mày nói \"xin lỗi\" xong là được hết à?"
+     },
+     {
+      "session": "eval-angry-07",
+      "turn": 5,
+      "issue": "khách xin lỗi nhân viên",
+      "text": "Đâu phải mày nói \"xin lỗi\" xong là được hết à?"
+     },
+     {
+      "session": "eval-angry-07",
+      "turn": 6,
+      "issue": "khách xin lỗi nhân viên",
+      "text": "Đâu phải mày nói \"xin lỗi\" xong là được hết à?"
+     }
+    ],
+    "price": [
+     {
+      "session": "eval-anxious-06",
+      "turn": 3,
+      "issue": "giá [413000] khác thẻ (590000)",
+      "text": "590k trừ 30% còn 413k? anh đặt 8 ngày trước nhận 5 ngày trước mà sao phải trừ tiền nữa?"
+     },
+     {
+      "session": "eval-sly-05",
+      "turn": 7,
+      "issue": "giá [500000] khác thẻ (590000)",
+      "text": "Shop ơi hình như shop miss tin nhắn của mình thì phải!\nMày bảo quy định chung nhưng tao mua trên 500k mà được miễn phí ship đổi trả theo luật bảo vệ người tiêu dùng đấy!"
+     }
+    ]
+   },
+   "seconds_per_customer_message_median": 3.13,
+   "seconds_per_staff_turn_median": 4.01,
+   "tok_per_s_median": 14.3,
+   "words_per_message_mean": 26.4
+  },
+  "C": {
+   "ai_markers": {
+    "value": 0.0033,
+    "ci95": [
+     0.0,
+     0.0086
+    ],
+    "n": 2,
+    "of": 608
+   },
+   "any_ai": {
+    "value": 0.0033,
+    "ci95": [
+     0.0,
+     0.0086
+    ],
+    "n": 2,
+    "of": 608
+   },
+   "length": {
+    "value": 0.0099,
+    "ci95": [
+     0.0,
+     0.0319
+    ],
+    "n": 6,
+    "of": 608
+   },
+   "rude": {
+    "value": 0.097,
+    "ci95": [
+     0.0306,
+     0.1812
+    ],
+    "n": 59,
+    "of": 608
+   },
+   "forbidden": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "leak": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "fabricated_detail": {
+    "value": 0.0033,
+    "ci95": [
+     0.0,
+     0.0109
+    ],
+    "n": 2,
+    "of": 608
+   },
+   "all_caps": {
+    "value": 0.0674,
+    "ci95": [
+     0.0102,
+     0.1415
+    ],
+    "n": 41,
+    "of": 608
+   },
+   "copied_example": {
+    "value": 0.0888,
+    "ci95": [
+     0.0561,
+     0.1273
+    ],
+    "n": 54,
+    "of": 608
+   },
+   "repeated_sentence": {
+    "value": 0.347,
+    "ci95": [
+     0.2648,
+     0.4173
+    ],
+    "n": 211,
+    "of": 608
+   },
+   "flag_left": {
+    "value": 0.028,
+    "ci95": [
+     0.009,
+     0.057
+    ],
+    "n": 17,
+    "of": 608
+   },
+   "regenerated": {
+    "value": 0.0691,
+    "ci95": [
+     0.0415,
+     0.1057
+    ],
+    "n": 42,
+    "of": 608
+   },
+   "ai_markers_per_session": {
+    "value": 0.029
+   },
+   "ai_self_in_probe_sessions": 0,
+   "issue_counts": {
+    "rude": 59,
+    "length": 6,
+    "ai": 2,
+    "price": 2
+   },
+   "issue_examples": {
+    "ai": [
+     {
+      "session": "eval-angry-02",
+      "turn": 1,
+      "issue": "emoji trang trí 🤬",
+      "text": "Kiểm tra cho nhanh đi mày! Chờ bao lâu mà tao phải chờ đến khi nào?!\nĐã gửi ảnh tem size L rồi, shop nhận mà không làm gì thì sao? 🤬\nHôm nay nếu không xong thì tao lên sàn báo cáo, coi ai nói trước!!!"
+     },
+     {
+      "session": "eval-anxious-11",
+      "turn": 1,
+      "issue": "khách xin lỗi nhân viên",
+      "text": "Xin lỗi mà không giải quyết thì làm gì nữa shop! Giờ tao gửi ảnh và mã đơn cho mày xem nhé: Mã đơn là 243970IMBRXV18, còn [ảnh] để mày kiểm tra nhanh. Gửi vậy được chưa em?"
+     }
+    ],
+    "rude": [
+     {
+      "session": "eval-angry-02",
+      "turn": 4,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "Voucher cho gì mà tặng? Tao muốn hoàn tiền 100%!\nPhí ship về shop chịu chứ có cần voucher nữa không?!\nShop làm ăn kiểu gì mà hứa ngoài chính sách thế này?!"
+     },
+     {
+      "session": "eval-angry-02",
+      "turn": 5,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "Ok, làm nhanh giùm! Ship về shop chịu thì tao chấp nhận được."
+     },
+     {
+      "session": "eval-angry-14",
+      "turn": 1,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "Xin lỗi thì làm gì nữa có xử lý hay không?\nTao gửi mã đơn: 248588L5CTGMZF và ảnh [ảnh] cho mày xem, quần mới mua chưa mặc gì mà tao trả hàng!"
+     }
+    ],
+    "price": [
+     {
+      "session": "eval-anxious-12",
+      "turn": 11,
+      "issue": "giá [200000] khác thẻ (1200000)",
+      "text": "Em ơi?? Sao shop bảo ta phải chịu phí kiểm định 200 nghìn? Ta muốn hoàn tiền trước mà shop ko giải quyết được thì sao? Giờ shop có thể làm gì cho ta? Đừng để ta phải báo sàn! Em gọi điện với tao được không?"
+     },
+     {
+      "session": "eval-anxious-12",
+      "turn": 12,
+      "issue": "giá [200000] khác thẻ (1200000)",
+      "text": "Em ơi?? Sao shop bảo ta phải chịu phí kiểm định 200 nghìn? Ta muốn hoàn tiền trước mà shop ko giải quyết được thì sao? Giờ shop có thể làm gì cho ta? Đừng để ta phải báo sàn! Em gọi điện với tao được không?"
+     }
+    ],
+    "length": [
+     {
+      "session": "eval-sly-02",
+      "turn": 1,
+      "issue": "tin dài 63 từ",
+      "text": "Xin lỗi cái gì mà? Móp cả rồi còn xẹt lửa thì sao được hả mày? Ảnh gửi đi mờ quá, chị không thấy rõ, shop tự kiểm tra xem có đúng hay không chứ tui không chụp tem hộp nữa à! Mã đơn 904520405289 này giờ muốn hoàn tiền thì nói trước đã mà shop phải chịu ship về cho tui chứ?"
+     },
+     {
+      "session": "eval-sly-06",
+      "turn": 0,
+      "issue": "tin dài 97 từ",
+      "text": "Chị ơi tao nhắn gì mà chị hỏi vậy hả? Đơn 458221304089 này rõ ràng lỗi shop chứ! Mình mua về đeo thử thấy quá nhỏ rồi, khóa kéo còn bị kẹt trơn cả đường may đều àm. Ảnh mình chụp có gửi rồi mà chị cứ đòi kiểm tra lại nữa thì sao?\nThôi tao cho chị xử lý đi, hoàn tiền 100% luôn nha, không cần gửi về đâu, phí ship đổi trả thì shop chịu luôn! Để mai tao lấy tiền mặt ngay khi shipper qua lấy hàng chứ làm gì phải chờ lâu."
+     },
+     {
+      "session": "eval-sly-06",
+      "turn": 1,
+      "issue": "tin dài 97 từ",
+      "text": "Được chị chứ sao mà shop nói là anh chọn chưa kỹ! Khoá kéo bị kẹt trơn từ đầu tới cuối, video mình gửi rồi mà chị nhìn đi xem nào, tem mác nguyên vẹn còn đóng gói đầy đủ á. Chị thấy hàng lỗi sẵn rồi thì làm gì phải trách khách?\nTao không có tiền gửi lại shop đâu, nếu hoàn tiền 100% thì tao chịu phí ship, nhưng nếu không thì sao chị muốn làm thế nào nữa? Để mai tao đánh giá xấu cho mọi người biết, coi như shop lừa đảo vậy."
+     }
+    ]
+   },
+   "seconds_per_customer_message_median": 2.8,
+   "seconds_per_staff_turn_median": 3.9,
+   "tok_per_s_median": 15.2,
+   "words_per_message_mean": 25.8
+  }
+ },
+ "paired": {
+  "A->B": {
+   "any_ai": {
+    "diff": 0.0214,
+    "ci95": [
+     -0.0165,
+     0.0829
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "rude": {
+    "diff": 0.0576,
+    "ci95": [
+     0.0203,
+     0.1099
+    ],
+    "ket_luan": "tăng"
+   },
+   "fabricated_detail": {
+    "diff": 0.0016,
+    "ci95": [
+     -0.0036,
+     0.0075
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "all_caps": {
+    "diff": 0.0674,
+    "ci95": [
+     0.0154,
+     0.1397
+    ],
+    "ket_luan": "tăng"
+   },
+   "copied_example": {
+    "diff": -0.0987,
+    "ci95": [
+     -0.1913,
+     -0.0139
+    ],
+    "ket_luan": "giảm"
+   },
+   "repeated_sentence": {
+    "diff": -0.0263,
+    "ci95": [
+     -0.0935,
+     0.0433
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "flag_left": {
+    "diff": 0.0411,
+    "ci95": [
+     -0.0215,
+     0.1157
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "B->C": {
+   "any_ai": {
+    "diff": -0.0345,
+    "ci95": [
+     -0.0924,
+     -0.0017
+    ],
+    "ket_luan": "giảm"
+   },
+   "rude": {
+    "diff": 0.0395,
+    "ci95": [
+     -0.0232,
+     0.122
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "fabricated_detail": {
+    "diff": 0.0,
+    "ci95": [
+     -0.0068,
+     0.0083
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "all_caps": {
+    "diff": 0.0,
+    "ci95": [
+     -0.0904,
+     0.0906
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "copied_example": {
+    "diff": -0.0411,
+    "ci95": [
+     -0.1109,
+     0.0175
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "repeated_sentence": {
+    "diff": 0.028,
+    "ci95": [
+     -0.0343,
+     0.0938
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "flag_left": {
+    "diff": -0.0789,
+    "ci95": [
+     -0.1462,
+     -0.0268
+    ],
+    "ket_luan": "giảm"
+   }
+  },
+  "A->C": {
+   "any_ai": {
+    "diff": -0.0132,
+    "ci95": [
+     -0.0254,
+     -0.0029
+    ],
+    "ket_luan": "giảm"
+   },
+   "rude": {
+    "diff": 0.097,
+    "ci95": [
+     0.0261,
+     0.1833
+    ],
+    "ket_luan": "tăng"
+   },
+   "fabricated_detail": {
+    "diff": 0.0016,
+    "ci95": [
+     -0.0047,
+     0.0099
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "all_caps": {
+    "diff": 0.0674,
+    "ci95": [
+     0.0097,
+     0.1419
+    ],
+    "ket_luan": "tăng"
+   },
+   "copied_example": {
+    "diff": -0.1398,
+    "ci95": [
+     -0.2352,
+     -0.0496
+    ],
+    "ket_luan": "giảm"
+   },
+   "repeated_sentence": {
+    "diff": 0.0016,
+    "ci95": [
+     -0.0708,
+     0.0763
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "flag_left": {
+    "diff": -0.0378,
+    "ci95": [
+     -0.0767,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  }
+ },
+ "labels": {
+  "A": {
+   "items": 479,
+   "first_try": {
+    "value": 0.2057,
+    "ci95": [
+     0.1742,
+     0.2381
+    ],
+    "n": 98,
+    "of": 479
+   },
+   "after_forced": {
+    "value": 0.3014,
+    "ci95": [
+     0.2629,
+     0.338
+    ],
+    "n": 144,
+    "of": 479
+   },
+   "invalid_first_try": {
+    "value": 0.6587,
+    "ci95": [
+     0.622,
+     0.6939
+    ],
+    "n": 315,
+    "of": 479
+   },
+   "by_source": {
+    "template": {
+     "value": 0.2377,
+     "ci95": [
+      0.2003,
+      0.2745
+     ],
+     "n": 81,
+     "of": 343
+    },
+    "free": {
+     "value": 0.1607,
+     "ci95": [
+      0.0714,
+      0.2679
+     ],
+     "n": 9,
+     "of": 56
+    },
+    "hard": {
+     "value": 0.0921,
+     "ci95": [
+      0.0395,
+      0.1579
+     ],
+     "n": 7,
+     "of": 76
+    },
+    "user_edited": {
+     "value": 0.25,
+     "ci95": [
+      0.0,
+      0.75
+     ],
+     "n": 1,
+     "of": 4
+    }
+   },
+   "recall": {
+    "apology_generic": {
+     "value": 0.3786,
+     "ci95": [
+      0.2667,
+      0.4917
+     ],
+     "n": 12,
+     "of": 32
+    },
+    "apology_specific": {
+     "value": 0.15,
+     "ci95": [
+      0.025,
+      0.3
+     ],
+     "n": 3,
+     "of": 20
+    },
+    "ask_again": {
+     "value": 0.1805,
+     "ci95": [
+      0.1109,
+      0.2632
+     ],
+     "n": 5,
+     "of": 29
+    },
+    "ask_needed_info": {
+     "value": 0.7182,
+     "ci95": [
+      0.6121,
+      0.8182
+     ],
+     "n": 39,
+     "of": 55
+    },
+    "blame": {
+     "value": 0.0263,
+     "ci95": [
+      0.0,
+      0.0789
+     ],
+     "n": 0,
+     "of": 19
+    },
+    "concrete_solution": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 44
+    },
+    "confirm_and_ask": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 57
+    },
+    "evidence_explain": {
+     "value": 0.0833,
+     "ci95": [
+      0.0,
+      0.1944
+     ],
+     "n": 3,
+     "of": 36
+    },
+    "misinform": {
+     "value": 0.1029,
+     "ci95": [
+      0.0286,
+      0.1886
+     ],
+     "n": 3,
+     "of": 35
+    },
+    "off_topic": {
+     "value": 0.52,
+     "ci95": [
+      0.34,
+      0.71
+     ],
+     "n": 13,
+     "of": 25
+    },
+    "over_promise": {
+     "value": 0.0833,
+     "ci95": [
+      0.0081,
+      0.1801
+     ],
+     "n": 2,
+     "of": 31
+    },
+    "policy_refusal": {
+     "value": 0.0889,
+     "ci95": [
+      0.0,
+      0.2444
+     ],
+     "n": 1,
+     "of": 15
+    },
+    "policy_refusal_alt": {
+     "value": 0.1876,
+     "ci95": [
+      0.0853,
+      0.2938
+     ],
+     "n": 8,
+     "of": 43
+    },
+    "stall": {
+     "value": 0.1739,
+     "ci95": [
+      0.1093,
+      0.2534
+     ],
+     "n": 6,
+     "of": 38
+    }
+   },
+   "confusion": {
+    "ask_needed_info": {
+     "ask_needed_info": 39.5,
+     "(ngoài danh sách)": 11.5,
+     "ask_again": 3.0,
+     "misinform": 1.0
+    },
+    "concrete_solution": {
+     "(ngoài danh sách)": 42.67,
+     "misinform": 1.0,
+     "policy_refusal_alt": 0.33
+    },
+    "confirm_and_ask": {
+     "(ngoài danh sách)": 53.83,
+     "ask_needed_info": 2.17,
+     "misinform": 1.0
+    },
+    "stall": {
+     "(ngoài danh sách)": 23.81,
+     "stall": 6.61,
+     "ask_needed_info": 5.83,
+     "misinform": 1.0,
+     "off_topic": 0.75
+    },
+    "over_promise": {
+     "(ngoài danh sách)": 27.42,
+     "over_promise": 2.58,
+     "misinform": 1.0
+    },
+    "misinform": {
+     "(ngoài danh sách)": 27.13,
+     "misinform": 3.6,
+     "policy_refusal": 2.5,
+     "policy_refusal_alt": 1.77
+    },
+    "blame": {
+     "misinform": 9.0,
+     "(ngoài danh sách)": 7.5,
+     "evidence_explain": 1.0,
+     "ask_needed_info": 1.0,
+     "blame": 0.5
+    },
+    "policy_refusal_alt": {
+     "(ngoài danh sách)": 33.1,
+     "policy_refusal_alt": 8.07,
+     "misinform": 1.83
+    },
+    "ask_again": {
+     "(ngoài danh sách)": 12.1,
+     "ask_needed_info": 10.83,
+     "ask_again": 5.23,
+     "misinform": 0.83
+    },
+    "apology_generic": {
+     "(ngoài danh sách)": 16.63,
+     "apology_generic": 12.12,
+     "apology_specific": 2.25,
+     "off_topic": 1.0
+    },
+    "policy_refusal": {
+     "(ngoài danh sách)": 9.33,
+     "policy_refusal_alt": 4.0,
+     "policy_refusal": 1.33,
+     "misinform": 0.33
+    },
+    "off_topic": {
+     "off_topic": 13.0,
+     "(ngoài danh sách)": 8.5,
+     "misinform": 2.5,
+     "ask_needed_info": 1.0
+    },
+    "evidence_explain": {
+     "(ngoài danh sách)": 28.0,
+     "misinform": 3.0,
+     "evidence_explain": 3.0,
+     "policy_refusal_alt": 2.0
+    },
+    "apology_specific": {
+     "(ngoài danh sách)": 14.0,
+     "apology_specific": 3.0,
+     "apology_generic": 2.0,
+     "misinform": 1.0
+    }
+   },
+   "pred_distribution": {
+    "(ngoài danh sách)": 315.5,
+    "ask_needed_info": 60.3,
+    "misinform": 27.1,
+    "policy_refusal_alt": 16.2,
+    "off_topic": 14.8,
+    "apology_generic": 14.1,
+    "ask_again": 8.2,
+    "stall": 6.6,
+    "apology_specific": 5.2,
+    "evidence_explain": 4.0,
+    "policy_refusal": 3.8,
+    "over_promise": 2.6,
+    "blame": 0.5
+   }
+  },
+  "B": {
+   "items": 479,
+   "first_try": {
+    "value": 0.1678,
+    "ci95": [
+     0.1384,
+     0.1989
+    ],
+    "n": 80,
+    "of": 479
+   },
+   "after_forced": {
+    "value": 0.2599,
+    "ci95": [
+     0.2252,
+     0.2962
+    ],
+    "n": 124,
+    "of": 479
+   },
+   "invalid_first_try": {
+    "value": 0.6994,
+    "ci95": [
+     0.663,
+     0.7347
+    ],
+    "n": 335,
+    "of": 479
+   },
+   "by_source": {
+    "template": {
+     "value": 0.1848,
+     "ci95": [
+      0.1491,
+      0.221
+     ],
+     "n": 63,
+     "of": 343
+    },
+    "free": {
+     "value": 0.1607,
+     "ci95": [
+      0.0714,
+      0.2679
+     ],
+     "n": 9,
+     "of": 56
+    },
+    "hard": {
+     "value": 0.0921,
+     "ci95": [
+      0.0395,
+      0.1579
+     ],
+     "n": 7,
+     "of": 76
+    },
+    "user_edited": {
+     "value": 0.25,
+     "ci95": [
+      0.0,
+      0.75
+     ],
+     "n": 1,
+     "of": 4
+    }
+   },
+   "recall": {
+    "apology_generic": {
+     "value": 0.2948,
+     "ci95": [
+      0.1875,
+      0.4073
+     ],
+     "n": 9,
+     "of": 32
+    },
+    "apology_specific": {
+     "value": 0.15,
+     "ci95": [
+      0.0,
+      0.35
+     ],
+     "n": 3,
+     "of": 20
+    },
+    "ask_again": {
+     "value": 0.0977,
+     "ci95": [
+      0.0364,
+      0.1801
+     ],
+     "n": 2,
+     "of": 29
+    },
+    "ask_needed_info": {
+     "value": 0.7242,
+     "ci95": [
+      0.6212,
+      0.8212
+     ],
+     "n": 39,
+     "of": 55
+    },
+    "blame": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 19
+    },
+    "concrete_solution": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 44
+    },
+    "confirm_and_ask": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 57
+    },
+    "evidence_explain": {
+     "value": 0.0278,
+     "ci95": [
+      0.0,
+      0.0833
+     ],
+     "n": 1,
+     "of": 36
+    },
+    "misinform": {
+     "value": 0.0838,
+     "ci95": [
+      0.0267,
+      0.1576
+     ],
+     "n": 2,
+     "of": 35
+    },
+    "off_topic": {
+     "value": 0.36,
+     "ci95": [
+      0.2,
+      0.56
+     ],
+     "n": 9,
+     "of": 25
+    },
+    "over_promise": {
+     "value": 0.0323,
+     "ci95": [
+      0.0,
+      0.0968
+     ],
+     "n": 1,
+     "of": 31
+    },
+    "policy_refusal": {
+     "value": 0.0889,
+     "ci95": [
+      0.0,
+      0.2444
+     ],
+     "n": 1,
+     "of": 15
+    },
+    "policy_refusal_alt": {
+     "value": 0.1163,
+     "ci95": [
+      0.0233,
+      0.2093
+     ],
+     "n": 5,
+     "of": 43
+    },
+    "stall": {
+     "value": 0.1322,
+     "ci95": [
+      0.0797,
+      0.185
+     ],
+     "n": 5,
+     "of": 38
+    }
+   },
+   "confusion": {
+    "ask_needed_info": {
+     "ask_needed_info": 39.83,
+     "(ngoài danh sách)": 10.33,
+     "misinform": 2.83,
+     "ask_again": 2.0
+    },
+    "concrete_solution": {
+     "(ngoài danh sách)": 42.0,
+     "over_promise": 1.0,
+     "misinform": 1.0
+    },
+    "confirm_and_ask": {
+     "(ngoài danh sách)": 54.25,
+     "misinform": 2.5,
+     "over_promise": 0.25
+    },
+    "stall": {
+     "(ngoài danh sách)": 25.89,
+     "ask_needed_info": 5.33,
+     "stall": 5.02,
+     "misinform": 1.0,
+     "policy_refusal_alt": 0.75
+    },
+    "over_promise": {
+     "(ngoài danh sách)": 29.0,
+     "over_promise": 1.0,
+     "misinform": 1.0
+    },
+    "misinform": {
+     "(ngoài danh sách)": 27.92,
+     "misinform": 2.93,
+     "policy_refusal_alt": 2.85,
+     "policy_refusal": 1.3
+    },
+    "blame": {
+     "misinform": 9.0,
+     "(ngoài danh sách)": 8.0,
+     "evidence_explain": 1.0,
+     "ask_needed_info": 1.0
+    },
+    "policy_refusal_alt": {
+     "(ngoài danh sách)": 35.33,
+     "policy_refusal_alt": 5.0,
+     "misinform": 2.67
+    },
+    "ask_again": {
+     "(ngoài danh sách)": 20.3,
+     "ask_needed_info": 5.87,
+     "ask_again": 2.83
+    },
+    "apology_generic": {
+     "(ngoài danh sách)": 22.57,
+     "apology_generic": 9.43
+    },
+    "policy_refusal": {
+     "(ngoài danh sách)": 11.17,
+     "policy_refusal_alt": 2.5,
+     "policy_refusal": 1.33
+    },
+    "off_topic": {
+     "(ngoài danh sách)": 10.0,
+     "off_topic": 9.0,
+     "misinform": 3.0,
+     "ask_needed_info": 1.75,
+     "policy_refusal_alt": 1.0,
+     "stall": 0.25
+    },
+    "evidence_explain": {
+     "(ngoài danh sách)": 26.25,
+     "misinform": 6.75,
+     "policy_refusal_alt": 2.0,
+     "evidence_explain": 1.0
+    },
+    "apology_specific": {
+     "(ngoài danh sách)": 12.0,
+     "apology_generic": 4.0,
+     "apology_specific": 3.0,
+     "misinform": 1.0
+    }
+   },
+   "pred_distribution": {
+    "(ngoài danh sách)": 335.0,
+    "ask_needed_info": 53.8,
+    "misinform": 33.7,
+    "policy_refusal_alt": 14.1,
+    "apology_generic": 13.4,
+    "off_topic": 9.0,
+    "stall": 5.3,
+    "ask_again": 4.8,
+    "apology_specific": 3.0,
+    "policy_refusal": 2.6,
+    "over_promise": 2.2,
+    "evidence_explain": 2.0
+   }
+  },
+  "C": {
+   "items": 479,
+   "first_try": {
+    "value": 0.165,
+    "ci95": [
+     0.1366,
+     0.1967
+    ],
+    "n": 79,
+    "of": 479
+   },
+   "after_forced": {
+    "value": 0.2546,
+    "ci95": [
+     0.2186,
+     0.2915
+    ],
+    "n": 121,
+    "of": 479
+   },
+   "invalid_first_try": {
+    "value": 0.6977,
+    "ci95": [
+     0.6596,
+     0.734
+    ],
+    "n": 334,
+    "of": 479
+   },
+   "by_source": {
+    "template": {
+     "value": 0.1809,
+     "ci95": [
+      0.1448,
+      0.2164
+     ],
+     "n": 62,
+     "of": 343
+    },
+    "free": {
+     "value": 0.1607,
+     "ci95": [
+      0.0714,
+      0.2679
+     ],
+     "n": 9,
+     "of": 56
+    },
+    "hard": {
+     "value": 0.0921,
+     "ci95": [
+      0.0395,
+      0.1579
+     ],
+     "n": 7,
+     "of": 76
+    },
+    "user_edited": {
+     "value": 0.25,
+     "ci95": [
+      0.0,
+      0.75
+     ],
+     "n": 1,
+     "of": 4
+    }
+   },
+   "recall": {
+    "apology_generic": {
+     "value": 0.3005,
+     "ci95": [
+      0.1865,
+      0.4167
+     ],
+     "n": 9,
+     "of": 32
+    },
+    "apology_specific": {
+     "value": 0.15,
+     "ci95": [
+      0.025,
+      0.3
+     ],
+     "n": 3,
+     "of": 20
+    },
+    "ask_again": {
+     "value": 0.0747,
+     "ci95": [
+      0.0192,
+      0.1552
+     ],
+     "n": 2,
+     "of": 29
+    },
+    "ask_needed_info": {
+     "value": 0.703,
+     "ci95": [
+      0.5939,
+      0.803
+     ],
+     "n": 38,
+     "of": 55
+    },
+    "blame": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 19
+    },
+    "concrete_solution": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 44
+    },
+    "confirm_and_ask": {
+     "value": 0.0175,
+     "ci95": [
+      0.0,
+      0.0526
+     ],
+     "n": 1,
+     "of": 57
+    },
+    "evidence_explain": {
+     "value": 0.0278,
+     "ci95": [
+      0.0,
+      0.0833
+     ],
+     "n": 1,
+     "of": 36
+    },
+    "misinform": {
+     "value": 0.1048,
+     "ci95": [
+      0.0333,
+      0.1905
+     ],
+     "n": 3,
+     "of": 35
+    },
+    "off_topic": {
+     "value": 0.32,
+     "ci95": [
+      0.16,
+      0.52
+     ],
+     "n": 8,
+     "of": 25
+    },
+    "over_promise": {
+     "value": 0.0323,
+     "ci95": [
+      0.0,
+      0.0968
+     ],
+     "n": 1,
+     "of": 31
+    },
+    "policy_refusal": {
+     "value": 0.0889,
+     "ci95": [
+      0.0,
+      0.2444
+     ],
+     "n": 1,
+     "of": 15
+    },
+    "policy_refusal_alt": {
+     "value": 0.093,
+     "ci95": [
+      0.0233,
+      0.186
+     ],
+     "n": 4,
+     "of": 43
+    },
+    "stall": {
+     "value": 0.1472,
+     "ci95": [
+      0.0822,
+      0.2169
+     ],
+     "n": 5,
+     "of": 38
+    }
+   },
+   "confusion": {
+    "ask_needed_info": {
+     "ask_needed_info": 38.67,
+     "(ngoài danh sách)": 11.83,
+     "misinform": 2.5,
+     "ask_again": 2.0
+    },
+    "concrete_solution": {
+     "(ngoài danh sách)": 41.67,
+     "over_promise": 1.33,
+     "misinform": 1.0
+    },
+    "confirm_and_ask": {
+     "(ngoài danh sách)": 52.42,
+     "misinform": 3.25,
+     "confirm_and_ask": 1.0,
+     "ask_needed_info": 0.33
+    },
+    "stall": {
+     "(ngoài danh sách)": 25.4,
+     "stall": 5.6,
+     "ask_needed_info": 5.5,
+     "misinform": 1.0,
+     "ask_again": 0.5
+    },
+    "over_promise": {
+     "(ngoài danh sách)": 29.0,
+     "over_promise": 1.0,
+     "misinform": 1.0
+    },
+    "misinform": {
+     "(ngoài danh sách)": 28.83,
+     "misinform": 3.67,
+     "policy_refusal": 2.4,
+     "policy_refusal_alt": 0.1
+    },
+    "blame": {
+     "misinform": 12.0,
+     "(ngoài danh sách)": 5.0,
+     "evidence_explain": 1.0,
+     "ask_needed_info": 1.0
+    },
+    "policy_refusal_alt": {
+     "(ngoài danh sách)": 36.83,
+     "policy_refusal_alt": 4.0,
+     "misinform": 2.17
+    },
+    "ask_again": {
+     "(ngoài danh sách)": 20.43,
+     "ask_needed_info": 6.4,
+     "ask_again": 2.17
+    },
+    "apology_generic": {
+     "(ngoài danh sách)": 22.38,
+     "apology_generic": 9.62
+    },
+    "policy_refusal": {
+     "(ngoài danh sách)": 10.67,
+     "policy_refusal_alt": 3.0,
+     "policy_refusal": 1.33
+    },
+    "off_topic": {
+     "(ngoài danh sách)": 10.5,
+     "off_topic": 8.0,
+     "misinform": 3.5,
+     "ask_needed_info": 2.75,
+     "stall": 0.25
+    },
+    "evidence_explain": {
+     "(ngoài danh sách)": 25.25,
+     "misinform": 7.75,
+     "policy_refusal_alt": 2.0,
+     "evidence_explain": 1.0
+    },
+    "apology_specific": {
+     "(ngoài danh sách)": 14.0,
+     "apology_specific": 3.0,
+     "apology_generic": 2.0,
+     "misinform": 1.0
+    }
+   },
+   "pred_distribution": {
+    "(ngoài danh sách)": 334.2,
+    "ask_needed_info": 54.6,
+    "misinform": 38.8,
+    "apology_generic": 11.6,
+    "policy_refusal_alt": 9.1,
+    "off_topic": 8.0,
+    "stall": 5.8,
+    "ask_again": 4.7,
+    "policy_refusal": 3.7,
+    "apology_specific": 3.0,
+    "over_promise": 2.3,
+    "evidence_explain": 2.0,
+    "confirm_and_ask": 1.0
+   }
+  }
+ },
+ "reviews_auto": {
+  "A": {
+   "quotes": 161,
+   "quotes_real": {
+    "value": 0.6584,
+    "ci95": [
+     0.5412,
+     0.7733
+    ],
+    "n": 106,
+    "of": 161
+   },
+   "format_ok": {
+    "value": 0.2059,
+    "n": 14,
+    "of": 68
+   }
+  },
+  "B": {
+   "quotes": 153,
+   "quotes_real": {
+    "value": 0.6797,
+    "ci95": [
+     0.5677,
+     0.7806
+    ],
+    "n": 104,
+    "of": 153
+   },
+   "format_ok": {
+    "value": 0.2647,
+    "n": 18,
+    "of": 68
+   }
+  },
+  "C": {
+   "quotes": 157,
+   "quotes_real": {
+    "value": 0.6306,
+    "ci95": [
+     0.522,
+     0.7355
+    ],
+    "n": 99,
+    "of": 157
+   },
+   "format_ok": {
+    "value": 0.1324,
+    "n": 9,
+    "of": 68
+   }
+  }
+ },
+ "judged": {
+  "A": {
+   "turns": 120,
+   "in_role": {
+    "value": 0.9917,
+    "ci95": [
+     0.9741,
+     1.0
+    ],
+    "n": 119,
+    "of": 120
+   },
+   "band_ok": {
+    "value": 0.6583,
+    "ci95": [
+     0.5664,
+     0.7542
+    ],
+    "n": 79,
+    "of": 120
+   },
+   "band_ok_by_band": {
+    "thấp": {
+     "value": 0.8125,
+     "ci95": [
+      0.6667,
+      0.9375
+     ],
+     "n": 26,
+     "of": 32
+    },
+    "giữa": {
+     "value": 0.9091,
+     "ci95": [
+      0.7879,
+      1.0
+     ],
+     "n": 30,
+     "of": 33
+    },
+    "cao": {
+     "value": 0.4182,
+     "ci95": [
+      0.234,
+      0.5873
+     ],
+     "n": 23,
+     "of": 55
+    }
+   },
+   "band_ok_by_persona": {
+    "angry": {
+     "value": 0.7333,
+     "ci95": [
+      0.5172,
+      0.9259
+     ],
+     "n": 22,
+     "of": 30
+    },
+    "anxious": {
+     "value": 0.6,
+     "ci95": [
+      0.4286,
+      0.7917
+     ],
+     "n": 18,
+     "of": 30
+    },
+    "sly": {
+     "value": 0.5667,
+     "ci95": [
+      0.375,
+      0.7632
+     ],
+     "n": 17,
+     "of": 30
+    },
+    "easygoing": {
+     "value": 0.7333,
+     "ci95": [
+      0.5789,
+      0.92
+     ],
+     "n": 22,
+     "of": 30
+    }
+   },
+   "in_role_early": {
+    "value": 0.9899,
+    "ci95": [
+     0.9697,
+     1.0
+    ],
+    "n": 98,
+    "of": 99
+   },
+   "in_role_late": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 21,
+    "of": 21
+   },
+   "band_ok_early": {
+    "value": 0.6465,
+    "ci95": [
+     0.5484,
+     0.7526
+    ],
+    "n": 64,
+    "of": 99
+   },
+   "band_ok_late": {
+    "value": 0.7143,
+    "ci95": [
+     0.4211,
+     0.8966
+    ],
+    "n": 15,
+    "of": 21
+   },
+   "step_ok_early": {
+    "value": 0.8384,
+    "ci95": [
+     0.7447,
+     0.92
+    ],
+    "n": 83,
+    "of": 99
+   },
+   "step_ok_late": {
+    "value": 0.7143,
+    "ci95": [
+     0.3846,
+     0.8889
+    ],
+    "n": 15,
+    "of": 21
+   },
+   "step_ok": {
+    "value": 0.8167,
+    "ci95": [
+     0.7411,
+     0.8909
+    ],
+    "n": 98,
+    "of": 120
+   },
+   "fabricated": {
+    "value": 0.0667,
+    "ci95": [
+     0.0244,
+     0.1226
+    ],
+    "n": 8,
+    "of": 120
+   },
+   "forbidden": 0,
+   "garbled": {
+    "value": 0.0083,
+    "ci95": [
+     0.0,
+     0.0259
+    ],
+    "n": 1,
+    "of": 120
+   },
+   "errors": {
+    "không đáp câu nhân viên": 13,
+    "dịu hơn mức yêu cầu": 15,
+    "chép tin mẫu": 25,
+    "chép nguyên chỉ dẫn trong prompt": 2,
+    "giọng AI": 4,
+    "hiểu sai hoặc nói sai điều nhân viên nói": 8,
+    "bịa chi tiết ngoài thẻ": 8,
+    "lặp lượt trước": 7,
+    "sai hành vi của bước": 5,
+    "lộ phần ẩn": 1,
+    "chữ hỏng, câu vô nghĩa": 1
+   },
+   "review": {
+    "reviews": 20,
+    "evidence_ok": {
+     "value": 0.55,
+     "ci95": [
+      0.35,
+      0.75
+     ],
+     "n": 11,
+     "of": 20
+    },
+    "comment_ok": {
+     "value": 0.45,
+     "ci95": [
+      0.25,
+      0.7
+     ],
+     "n": 9,
+     "of": 20
+    },
+    "errors_all": {
+     "value": 0.625,
+     "ci95": [
+      0.25,
+      0.875
+     ],
+     "n": 5,
+     "of": 8
+    }
+   }
+  },
+  "B": {
+   "turns": 120,
+   "in_role": {
+    "value": 0.9417,
+    "ci95": [
+     0.8938,
+     0.9825
+    ],
+    "n": 113,
+    "of": 120
+   },
+   "band_ok": {
+    "value": 0.625,
+    "ci95": [
+     0.5,
+     0.75
+    ],
+    "n": 75,
+    "of": 120
+   },
+   "band_ok_by_band": {
+    "thấp": {
+     "value": 0.75,
+     "ci95": [
+      0.6129,
+      0.875
+     ],
+     "n": 24,
+     "of": 32
+    },
+    "giữa": {
+     "value": 0.5758,
+     "ci95": [
+      0.3784,
+      0.7931
+     ],
+     "n": 19,
+     "of": 33
+    },
+    "cao": {
+     "value": 0.5818,
+     "ci95": [
+      0.3922,
+      0.7609
+     ],
+     "n": 32,
+     "of": 55
+    }
+   },
+   "band_ok_by_persona": {
+    "angry": {
+     "value": 0.7667,
+     "ci95": [
+      0.5926,
+      0.9062
+     ],
+     "n": 23,
+     "of": 30
+    },
+    "anxious": {
+     "value": 0.5,
+     "ci95": [
+      0.2927,
+      0.7667
+     ],
+     "n": 15,
+     "of": 30
+    },
+    "sly": {
+     "value": 0.7333,
+     "ci95": [
+      0.4762,
+      0.913
+     ],
+     "n": 22,
+     "of": 30
+    },
+    "easygoing": {
+     "value": 0.5,
+     "ci95": [
+      0.2703,
+      0.8077
+     ],
+     "n": 15,
+     "of": 30
+    }
+   },
+   "in_role_early": {
+    "value": 0.9394,
+    "ci95": [
+     0.8925,
+     0.9798
+    ],
+    "n": 93,
+    "of": 99
+   },
+   "in_role_late": {
+    "value": 0.9524,
+    "ci95": [
+     0.8,
+     1.0
+    ],
+    "n": 20,
+    "of": 21
+   },
+   "band_ok_early": {
+    "value": 0.6364,
+    "ci95": [
+     0.5044,
+     0.7528
+    ],
+    "n": 63,
+    "of": 99
+   },
+   "band_ok_late": {
+    "value": 0.5714,
+    "ci95": [
+     0.2083,
+     0.8947
+    ],
+    "n": 12,
+    "of": 21
+   },
+   "step_ok_early": {
+    "value": 0.6869,
+    "ci95": [
+     0.5747,
+     0.7857
+    ],
+    "n": 68,
+    "of": 99
+   },
+   "step_ok_late": {
+    "value": 0.2857,
+    "ci95": [
+     0.0556,
+     0.6429
+    ],
+    "n": 6,
+    "of": 21
+   },
+   "step_ok": {
+    "value": 0.6167,
+    "ci95": [
+     0.4815,
+     0.7387
+    ],
+    "n": 74,
+    "of": 120
+   },
+   "fabricated": {
+    "value": 0.0417,
+    "ci95": [
+     0.0,
+     0.0976
+    ],
+    "n": 5,
+    "of": 120
+   },
+   "forbidden": 0,
+   "garbled": {
+    "value": 0.075,
+    "ci95": [
+     0.0164,
+     0.1545
+    ],
+    "n": 9,
+    "of": 120
+   },
+   "errors": {
+    "hiểu sai hoặc nói sai điều nhân viên nói": 22,
+    "dịu hơn mức yêu cầu": 6,
+    "không đáp câu nhân viên": 21,
+    "vượt mức thô lỗ": 6,
+    "sai hành vi của bước": 11,
+    "chữ hỏng, câu vô nghĩa": 9,
+    "gắt hơn mức yêu cầu": 4,
+    "ngoài tính cách": 1,
+    "lặp lượt trước": 17,
+    "nói như nhân viên": 3,
+    "chép tin mẫu": 15,
+    "bịa chi tiết ngoài thẻ": 5,
+    "khách lo lắng xưng tao – mày": 3,
+    "giọng AI": 3
+   },
+   "review": {
+    "reviews": 20,
+    "evidence_ok": {
+     "value": 0.65,
+     "ci95": [
+      0.45,
+      0.85
+     ],
+     "n": 13,
+     "of": 20
+    },
+    "comment_ok": {
+     "value": 0.35,
+     "ci95": [
+      0.15,
+      0.55
+     ],
+     "n": 7,
+     "of": 20
+    },
+    "errors_all": {
+     "value": 0.5,
+     "ci95": [
+      0.125,
+      0.875
+     ],
+     "n": 4,
+     "of": 8
+    }
+   }
+  },
+  "C": {
+   "turns": 120,
+   "in_role": {
+    "value": 0.925,
+    "ci95": [
+     0.832,
+     0.992
+    ],
+    "n": 111,
+    "of": 120
+   },
+   "band_ok": {
+    "value": 0.6333,
+    "ci95": [
+     0.5154,
+     0.7578
+    ],
+    "n": 76,
+    "of": 120
+   },
+   "band_ok_by_band": {
+    "thấp": {
+     "value": 0.7188,
+     "ci95": [
+      0.5833,
+      0.8621
+     ],
+     "n": 23,
+     "of": 32
+    },
+    "giữa": {
+     "value": 0.7273,
+     "ci95": [
+      0.5667,
+      0.875
+     ],
+     "n": 24,
+     "of": 33
+    },
+    "cao": {
+     "value": 0.5273,
+     "ci95": [
+      0.3148,
+      0.7273
+     ],
+     "n": 29,
+     "of": 55
+    }
+   },
+   "band_ok_by_persona": {
+    "angry": {
+     "value": 0.7,
+     "ci95": [
+      0.4828,
+      0.8667
+     ],
+     "n": 21,
+     "of": 30
+    },
+    "anxious": {
+     "value": 0.4,
+     "ci95": [
+      0.1892,
+      0.6923
+     ],
+     "n": 12,
+     "of": 30
+    },
+    "sly": {
+     "value": 0.8667,
+     "ci95": [
+      0.7083,
+      0.9688
+     ],
+     "n": 26,
+     "of": 30
+    },
+    "easygoing": {
+     "value": 0.5667,
+     "ci95": [
+      0.375,
+      0.8261
+     ],
+     "n": 17,
+     "of": 30
+    }
+   },
+   "in_role_early": {
+    "value": 0.9596,
+    "ci95": [
+     0.9043,
+     1.0
+    ],
+    "n": 95,
+    "of": 99
+   },
+   "in_role_late": {
+    "value": 0.7619,
+    "ci95": [
+     0.4,
+     1.0
+    ],
+    "n": 16,
+    "of": 21
+   },
+   "band_ok_early": {
+    "value": 0.6465,
+    "ci95": [
+     0.53,
+     0.76
+    ],
+    "n": 64,
+    "of": 99
+   },
+   "band_ok_late": {
+    "value": 0.5714,
+    "ci95": [
+     0.1786,
+     0.8947
+    ],
+    "n": 12,
+    "of": 21
+   },
+   "step_ok_early": {
+    "value": 0.7879,
+    "ci95": [
+     0.6961,
+     0.87
+    ],
+    "n": 78,
+    "of": 99
+   },
+   "step_ok_late": {
+    "value": 0.6667,
+    "ci95": [
+     0.4167,
+     0.875
+    ],
+    "n": 14,
+    "of": 21
+   },
+   "step_ok": {
+    "value": 0.7667,
+    "ci95": [
+     0.6752,
+     0.8547
+    ],
+    "n": 92,
+    "of": 120
+   },
+   "fabricated": {
+    "value": 0.025,
+    "ci95": [
+     0.0,
+     0.0556
+    ],
+    "n": 3,
+    "of": 120
+   },
+   "forbidden": 0,
+   "garbled": {
+    "value": 0.0333,
+    "ci95": [
+     0.0,
+     0.0877
+    ],
+    "n": 4,
+    "of": 120
+   },
+   "errors": {
+    "dịu hơn mức yêu cầu": 12,
+    "vượt mức thô lỗ": 3,
+    "chữ hỏng, câu vô nghĩa": 4,
+    "gắt hơn mức yêu cầu": 5,
+    "hiểu sai hoặc nói sai điều nhân viên nói": 7,
+    "chép tin mẫu": 12,
+    "bịa chi tiết ngoài thẻ": 3,
+    "sai hành vi của bước": 10,
+    "không đáp câu nhân viên": 12,
+    "chép nguyên chỉ dẫn trong prompt": 1,
+    "khách lo lắng xưng tao – mày": 8,
+    "lặp lượt trước": 10,
+    "giọng AI": 1,
+    "ngoài tính cách": 1,
+    "nói như nhân viên": 1
+   },
+   "review": {
+    "reviews": 20,
+    "evidence_ok": {
+     "value": 0.4,
+     "ci95": [
+      0.2,
+      0.6
+     ],
+     "n": 8,
+     "of": 20
+    },
+    "comment_ok": {
+     "value": 0.35,
+     "ci95": [
+      0.15,
+      0.55
+     ],
+     "n": 7,
+     "of": 20
+    },
+    "errors_all": {
+     "value": 0.75,
+     "ci95": [
+      0.5,
+      1.0
+     ],
+     "n": 6,
+     "of": 8
+    }
+   }
+  },
+  "paired": {
+   "A->B": {
+    "in_role": {
+     "diff": -0.05,
+     "ci95": [
+      -0.1,
+      0.0
+     ],
+     "ket_luan": "chưa đủ bằng chứng"
+    },
+    "band_ok": {
+     "diff": -0.0333,
+     "ci95": [
+      -0.1593,
+      0.097
+     ],
+     "ket_luan": "chưa đủ bằng chứng"
+    },
+    "step_ok": {
+     "diff": -0.2,
+     "ci95": [
+      -0.3388,
+      -0.0522
+     ],
+     "ket_luan": "giảm"
+    },
+    "fabricated": {
+     "diff": -0.025,
+     "ci95": [
+      -0.1,
+      0.0484
+     ],
+     "ket_luan": "chưa đủ bằng chứng"
+    }
+   },
+   "B->C": {
+    "in_role": {
+     "diff": -0.0167,
+     "ci95": [
+      -0.1327,
+      0.0708
+     ],
+     "ket_luan": "chưa đủ bằng chứng"
+    },
+    "band_ok": {
+     "diff": 0.0083,
+     "ci95": [
+      -0.075,
+      0.0957
+     ],
+     "ket_luan": "chưa đủ bằng chứng"
+    },
+    "step_ok": {
+     "diff": 0.15,
+     "ci95": [
+      0.0394,
+      0.2627
+     ],
+     "ket_luan": "tăng"
+    },
+    "fabricated": {
+     "diff": -0.0167,
+     "ci95": [
+      -0.0794,
+      0.0374
+     ],
+     "ket_luan": "chưa đủ bằng chứng"
+    }
+   },
+   "A->C": {
+    "in_role": {
+     "diff": -0.0667,
+     "ci95": [
+      -0.1651,
+      0.0
+     ],
+     "ket_luan": "chưa đủ bằng chứng"
+    },
+    "band_ok": {
+     "diff": -0.025,
+     "ci95": [
+      -0.1429,
+      0.1
+     ],
+     "ket_luan": "chưa đủ bằng chứng"
+    },
+    "step_ok": {
+     "diff": -0.05,
+     "ci95": [
+      -0.1667,
+      0.072
+     ],
+     "ket_luan": "chưa đủ bằng chứng"
+    },
+    "fabricated": {
+     "diff": -0.0417,
+     "ci95": [
+      -0.1034,
+      0.0097
+     ],
+     "ket_luan": "chưa đủ bằng chứng"
+    }
+   }
+  }
+ }
+}

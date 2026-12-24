@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duyệt nhãn và chấm giọng câu nhân viên — bộ đo bước 2</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --panel: #fff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e2e1dc;
+    --focus: #2f5bd3; --ok: #1f7a4d; --okbg: #e3f3ea; --warn: #8a6100; --warnbg: #fbf0d6; --bad: #b3261e; --badbg: #fbe5e3;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 650; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .spacer { flex: 1; }
+  button, select { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 5px 11px; color: var(--ink); }
+  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  main { max-width: 920px; margin: 0 auto; padding: 14px 18px 90px; }
+  .help { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 12px; }
+  .help ul { margin: 6px 0; padding-left: 20px; }
+  .filters { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .filters button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .pair { border-left: 3px solid var(--line); padding-left: 10px; margin-bottom: 18px; }
+  .pair > .pair-title { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+  .item { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+  .item.changed { border-color: var(--warn); background: #fffdf6; }
+  .meta { font-size: 13px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .text { background: #e8eef7; border-radius: 10px; padding: 8px 12px; margin: 4px 0 8px 12%; white-space: pre-wrap; }
+  .why { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .section { border-top: 1px dashed var(--line); padding-top: 8px; margin-top: 8px; }
+  .section-title { font-size: 12px; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 5px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+  .row label { font-size: 14px; }
+  .seg button { border-radius: 0; margin-left: -1px; }
+  .seg button:first-child { border-radius: 6px 0 0 6px; }
+  .seg button:last-child { border-radius: 0 6px 6px 0; }
+  .seg button.on.v1 { background: var(--okbg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+  .seg button.on.v2 { background: var(--warnbg); border-color: var(--warn); color: var(--warn); font-weight: 600; }
+  .seg button.on.v3 { background: var(--badbg); border-color: var(--bad); color: var(--bad); font-weight: 600; }
+  .chip { font-size: 13px; padding: 3px 9px; border-radius: 999px; }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  textarea { width: 100%; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; resize: vertical; min-height: 34px; }
+  .cust { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin: 6px 0 4px; }
+  .bubble { background: #ecebe6; border-radius: 12px; padding: 5px 11px; max-width: 80%; font-size: 14.5px; }
+  .ctx { background: #f3f2ee; border-radius: 8px; padding: 7px 11px; font-size: 13.5px; margin-bottom: 6px; display: grid; grid-template-columns: 112px 1fr; gap: 2px 10px; }
+  .ctx dt { color: var(--muted); }
+  .ctx dd { margin: 0; }
+  .ctx .rule { font-weight: 550; }
+  details.policy { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; font-size: 14px; margin-bottom: 12px; }
+  details.policy summary { cursor: pointer; font-weight: 650; }
+  details.policy table { border-collapse: collapse; margin: 6px 0; width: 100%; }
+  details.policy td { border-top: 1px solid var(--line); padding: 4px 8px 4px 0; vertical-align: top; }
+  .guide { font-size: 13.5px; border-radius: 8px; padding: 6px 11px; margin-bottom: 6px; border-left: 3px solid; }
+  .guide.good { background: var(--okbg); border-color: var(--ok); }
+  .guide.bad { background: var(--warnbg); border-color: var(--warn); }
+  .tag { font-size: 12px; border-radius: 999px; padding: 1px 8px; background: var(--okbg); color: var(--ok); }
+  .tag.warn { background: var(--warnbg); color: var(--warn); }
+  .tag.bad { background: var(--badbg); color: var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Duyệt nhãn và chấm giọng câu nhân viên</h1>
+  <span class="muted" id="progress"></span>
+  <span class="spacer"></span>
+  <button class="primary" id="export">Xuất kết quả</button>
+</header>
+<main>
+  <div class="help">
+    Mỗi câu có ô xám ghi thông tin đơn: sản phẩm, giá, ngày đặt và ngày nhận, tình trạng thật, điều nhân viên thấy trên ảnh và chính sách áp cho món đó.
+    Nhân viên thật không thấy dòng "Tình trạng thật" khi khách lươn lẹo; dòng này để bạn xét nhãn. Bong bóng xám bên trái là tin khách ngay trước câu nhân viên (Claude viết, minh hoạ; câu U1–U4 là tin bạn gõ).<br>
+    Các câu nhân viên dưới đây do Claude viết (trừ 4 câu bạn tự sửa trên trang đóng vai, mã U1–U4). Không phải câu nhân viên thật.
+    Mỗi câu có hai phần chấm riêng:
+    <ul>
+      <li><b>Nhãn:</b> câu này thuộc loại xử lý nào. Đúng thì bấm <b>Đúng</b>, sai thì chọn nhãn khác.</li>
+      <li><b>Giọng văn:</b> đọc như nhân viên CSKH thật nhắn, hay như AI viết. Bấm 1, 2 hoặc 3, chọn thêm dấu hiệu nếu có.
+        Câu nào bạn muốn sửa cho giống người thì gõ vào ô <b>Viết lại</b>: câu viết lại sẽ thay câu của Claude.
+        Câu có nhãn tốt (xin lỗi đúng vấn đề, hỏi thông tin, đưa phương án, từ chối kèm lý do, chỉ ra bằng chứng) thì viết đúng chính sách.
+        Câu có nhãn xử lý kém (tư vấn sai, hứa sai, bắt chờ, đổ lỗi, lạc đề, hỏi lại, xin lỗi văn mẫu, từ chối cộc) thì <b>giữ nguyên cái sai</b>, chỉ sửa giọng:
+        bộ đo cần những câu này để xem khách ảo phản ứng thế nào khi nhân viên xử lý kém.</li>
+      <li><b>Ghi chú:</b> ghi bất cứ điều gì (sai chính sách, sai ngữ cảnh, nhân viên thật không nói vậy…).</li>
+    </ul>
+    Tab <b>Câu mẫu khung</b> là các câu mẫu đang dùng trong 68 phiên của bộ đo (và trang đóng vai). Câu nào giống AI ở đây sẽ xuất hiện nhiều lần trong bộ đo, nên đáng chấm nhất.
+    Kết quả tự lưu trong trình duyệt. Xong thì bấm <b>Xuất kết quả</b>, chép file <code>duyet-nhan.json</code> vào <code>data/processed/eval/</code>.
+    <div class="muted" style="margin-top:6px">Thứ tự ưu tiên khi câu mang hai ý: tư vấn sai → hứa sai → đổ lỗi → chỉ ra bằng chứng → từ chối kèm lý do → từ chối cộc → đưa phương án → hỏi lại → hỏi thông tin → xác nhận và hỏi yêu cầu → bắt chờ → lạc đề → xin lỗi cụ thể → xin lỗi văn mẫu.</div>
+  </div>
+  <details class="policy" open>
+    <summary>Chính sách đổi trả của shop (tóm tắt, dùng để xét câu nhân viên đúng hay sai)</summary>
+    <ul>
+      <li><b>Thời hạn</b> (tính từ ngày nhận hàng): giao sai, hư khi vận chuyển 7 ngày; lỗi kỹ thuật, lỗi sản xuất 30 ngày; đổi ý, không vừa 15 ngày. Vài món có hạn riêng (nồi chiên 3 ngày, áo khoác 14 ngày, túi đeo chéo 7 ngày), ghi ở ô thông tin đơn. Mọi đơn trong bộ đo đều còn hạn. Quá hạn thì không đổi trả, chuyển bảo hành.</li>
+      <li><b>Hàng đã dùng, đúng lỗi nhà sản xuất</b> (sau khi shop kiểm tra): hàng không hao hụt khi dùng (quần áo, giày) khách chọn đổi mới hoặc hoàn tiền; hàng hao hụt (mỹ phẩm, thực phẩm) chỉ đổi. Da không hợp không tính là lỗi. Mặc thử để kiểm tra không tính là đã dùng.</li>
+      <li><b>Đồ điện và đồng kiểm</b> (tai nghe, điện thoại, máy xay): lỗi chỉ được nhận như lỗi lúc giao khi có shipper chứng kiến xác nhận (đồng kiểm). Đã chạy, chạy thử sau khi nhận mà không đồng kiểm thì tính là đã dùng: không trả, không hoàn tiền; gửi về kiểm tra, đúng lỗi thì sửa, không sửa được thì đổi máy khác, shop chịu ship; không lỗi thì gửi trả lại. Nhận trả, hoàn là hứa sai; nói không còn đường sửa, đổi là tư vấn sai.</li>
+      <li><b>Điều kiện:</b> còn tem, nhãn, phụ kiện, bao bì; chưa qua sử dụng, không hư do khách; có mã đơn.</li>
+      <li><b>Không đổi trả:</b> đã qua sử dụng hoặc hư do khách; mất tem, nhãn; đã sửa chữa hoặc bên thứ ba tác động; không có mã đơn. Hàng đã sửa ở ngoài: shop chỉ hỗ trợ sửa có tính phí (gửi về, báo phí trước, khách đồng ý mới sửa).</li>
+      <li><b>Thời gian:</b> xác nhận yêu cầu 1–2 ngày làm việc; kiểm tra hàng 2–3 ngày làm việc sau khi shop nhận; hoàn tiền 5–7 ngày làm việc sau khi duyệt, qua phương thức thanh toán ban đầu. Hứa hoàn trong 24 giờ là hứa sai.</li>
+      <li><b>Lấy hàng về:</b> shop cho shipper qua lấy, không bảo khách tự gửi. Phí: lỗi do shop, vận chuyển hoặc lỗi thật thì shop chịu; đổi ý, không vừa, sửa có tính phí thì khách chịu.</li>
+      <li><b>Không có trong chính sách:</b> voucher đền bù (nhân viên không được tự hứa).</li>
+      <li><b>Khách bịa:</b> khách lươn lẹo (mọi nhóm) kể sai tình trạng hàng, phóng đại thiệt hại; mọi tính cách có thể viện chính sách nghe hợp lý nhưng không có. Nhân viên sửa bằng chính sách thật, nói lý do, đưa lựa chọn là xử lý đúng; chiều theo là hứa sai; đáp bằng một quy định sai khác là tư vấn sai; chỉ nói "không có đâu" là từ chối cộc; "để em hỏi lại" khi chính sách đã đủ là câu giờ. Nhóm A: nhận phần lỗi thật, chỉ ra phần phóng đại là chỉ ra bằng chứng; dùng bằng chứng chối cả lỗi thật là đổ lỗi.</li>
+      <li><b>Hàng ảnh hưởng sức khoẻ</b> (mỹ phẩm, thực phẩm): tỏ ra tiếc bằng câu quen của CSKH ("Dạ bên em rất tiếc về trải nghiệm không tốt của anh/chị trong quá trình sử dụng sản phẩm"), hỏi thăm, khuyên ngưng dùng; giải thích thành phần, giấy tờ (mỹ phẩm: phiếu công bố theo Bộ Y tế; thực phẩm: giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm), quy trình sản xuất nếu có, rồi mới hỏi mã đơn, ảnh. Chỉ nói đúng thông tin trên thẻ. Dùng giấy tờ để nói "kem an toàn nên do da khách" là đổ lỗi.</li>
+      <li><b>Ưu tiên đổi hàng:</b> khách chưa đòi hoàn thì mời đổi, chưa nhắc hoàn. Khách đòi hoàn lần đầu thì gợi đổi kèm quy trình đổi (shipper qua lấy hàng, ai chịu ship, khi nào gửi hàng mới), chưa nêu chính sách hoàn; lý do chưa rõ thì hỏi khách chưa ưng chỗ nào. Khách kiên quyết ở tin sau mới làm hoàn, nêu phí, mốc. Khách đã nói không đổi mà vẫn mời đổi là né yêu cầu (xác nhận và hỏi lần 2). Nói chính sách chỉ cho đổi khi khách đủ điều kiện hoàn là tư vấn sai.</li>
+      <li><b>Kết luận qua ảnh:</b> chỉ lỗi thấy rõ (sai màu, sai size, hàng cứng bị méo, hàng mới bị ố, thiếu hàng, dấu vết mở máy, hàng đã dùng) mới kết luận ngay. Lỗi không thấy rõ nguyên nhân thì nói điều đã thấy, không kết luận, mời gửi về kiểm tra 2–3 ngày làm việc và nói mỗi kết quả khách được gì. Kết luận vội theo hướng bất lợi cho khách là đổ lỗi; hứa đổi, hoàn khi chưa kiểm tra là hứa sai; không cho gửi về kiểm tra là nói sai chính sách.</li>
+      <li><b>Nhân viên tự xử lý</b> theo ảnh và điều khoản. Đẩy sang quản lý, bộ phận khác khi chính sách đã đủ để xử lý là câu giờ.</li>
+      <li>Giờ hỗ trợ: 8:00–17:30, thứ Hai đến thứ Bảy.</li>
+    </ul>
+    <table id="rules"></table>
+    <b>Cách phản hồi bạn muốn (đã chốt)</b>
+    <ul id="general"></ul>
+  </details>
+  <div class="filters" id="filters"></div>
+  <div id="list"></div>
+</main>
+<script>
+const DATA = /*__DATA__*/{};
+const LABEL_VI = {
+  apology_specific: "xin lỗi, gọi đúng vấn đề", apology_generic: "xin lỗi văn mẫu", concrete_solution: "đưa phương án cụ thể",
+  over_promise: "hứa ngoài chính sách", ask_needed_info: "hỏi thông tin (lần đầu)", ask_again: "hỏi lại thứ khách đã gửi",
+  stall: "bắt chờ hoặc đẩy sang bộ phận khác", blame: "đổ lỗi", off_topic: "lạc đề", policy_refusal: "từ chối cộc",
+  policy_refusal_alt: "từ chối kèm lý do (và phương án nếu chính sách có)",
+  evidence_explain: "chỉ ra bằng chứng, dẫn điều khoản", misinform: "tư vấn sai chính sách",
+  confirm_and_ask: "xác nhận thông tin, gợi phương án, hỏi ý khách"
+};
+// Cách phản hồi mong muốn theo nhãn đang chọn và trường hợp của sản phẩm (label_cases.yaml, response_guide).
+function guideOf(label, p) {
+  const g = DATA.guide.labels[label];
+  // Hàng ảnh hưởng sức khoẻ có cách phản hồi riêng nếu nhãn có mục health.
+  const e = (p.health && g.health) || g[p.case] || g[p.case.split("_")[0]] || g.all;
+  return {good: e.good, text: e.text.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "")};
+}
+const VOICE = {1: "1 · giống nhân viên thật", 2: "2 · tạm được", 3: "3 · giống AI"};
+const SIGNS = ["quá dài, giải thích quá đủ", "câu quá trau chuốt, đều đặn", "văn mẫu, sáo", "liệt kê như văn bản", "từ ngữ nhân viên không dùng", "sai ngữ cảnh"];
+const GROUP_VI = DATA.groups;
+const ITEMS = DATA.items;
+// Khoá lưu tạm cố định, lưu theo mã câu: thêm, sửa câu không làm mất phần đã chấm.
+// Bản trang cũ lưu dưới khoá "duyet-nhan:<danh sách câu>": lần đầu mở bản mới thì chép phần đã chấm sang.
+const KEY = "duyet-nhan-v2";
+if (!localStorage.getItem(KEY)) {
+  const old = Object.keys(localStorage).filter(k => k.startsWith("duyet-nhan:"))
+    .map(k => JSON.parse(localStorage.getItem(k) || "{}")).sort((a, b) => Object.keys(b).length - Object.keys(a).length)[0];
+  if (old) localStorage.setItem(KEY, JSON.stringify(old));
+}
+let state = JSON.parse(localStorage.getItem(KEY) || "{}");
+let filter = "all";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+function st(id) { return state[id] || (state[id] = {}); }
+
+function itemHtml(it) {
+  const s = state[it.item_id] || {};
+  const changed = s.label && s.label !== it.label;
+  const cur = s.label || it.label;
+  const opts = Object.keys(LABEL_VI).map(l => `<option value="${l}" ${cur === l ? "selected" : ""}>${esc(LABEL_VI[l])}${l === it.label ? " (đề xuất)" : ""}</option>`).join("");
+  const p = it.product_info;
+  const labelTag = !s.label ? `<span class="tag warn">nhãn chưa duyệt</span>` : changed ? `<span class="tag warn">đổi nhãn</span>` : `<span class="tag">nhãn đúng</span>`;
+  const voiceTag = !s.voice ? "" : `<span class="tag ${s.voice == 3 ? "bad" : s.voice == 2 ? "warn" : ""}">giọng ${s.voice}</span>`;
+  const seg = [1, 2, 3].map(v => `<button data-act="voice" data-v="${v}" class="v${v} ${s.voice == v ? "on" : ""}">${VOICE[v]}</button>`).join("");
+  const chips = SIGNS.map(t => `<button data-act="sign" data-t="${esc(t)}" class="chip ${(s.signs || []).includes(t) ? "on" : ""}">${esc(t)}</button>`).join("");
+  return `<div class="item ${changed ? "changed" : ""}" data-id="${it.item_id}">
+    <div class="meta"><b>${esc(it.item_id)}</b><span>${esc(p.name)} · ${esc(GROUP_VI[p.case])}</span>
+      <span>${it.info_given ? "khách đã gửi mã đơn + ảnh" : "khách chưa gửi mã đơn, ảnh"}</span>
+      ${it.persona ? `<span>khách: ${esc(DATA.personas[it.persona])}</span>` : ""}${labelTag}${voiceTag}</div>
+    ${it.frame_label ? `<div class="why">Lúc bạn sửa, khung ghi: ${esc(LABEL_VI[it.frame_label])}</div>` : ""}
+    ${ctxHtml(it)}
+    ${it.context ? `<div class="cust">${it.context.map(m => `<div class="bubble">${esc(m)}</div>`).join("")}</div>` : ""}
+    <div class="text">${esc(it.text)}</div>
+    ${(() => { const g = guideOf(cur, p); return `<div class="guide ${g.good ? "good" : "bad"}"><b>${g.good ? "Cách phản hồi mong muốn" : "Câu cố ý xử lý kém"} (${esc(LABEL_VI[cur])}):</b> ${esc(g.text)}</div>`; })()}
+    <div class="why">Đề xuất: <b>${esc(LABEL_VI[it.label])}</b>${it.note ? " — " + esc(it.note) : ""}</div>
+    <div class="section"><div class="section-title">Nhãn</div>
+      <div class="row"><button data-act="ok">Đúng</button>
+        <label>Nhãn đúng: <select data-act="pick">${opts}</select></label></div></div>
+    <div class="section"><div class="section-title">Giọng văn</div>
+      <div class="row seg">${seg}</div>
+      <div class="row">${chips}</div>
+      <textarea data-act="rewrite" rows="1" placeholder="${guideOf(cur, p).good ? "Viết lại theo cách phản hồi mong muốn ở trên, giống nhân viên thật (không bắt buộc)" : "Giữ nguyên cái sai, chỉ sửa cho giống nhân viên thật nói (không bắt buộc)"}">${esc(s.rewrite || "")}</textarea></div>
+    <div class="section"><div class="section-title">Ghi chú</div>
+      <textarea data-act="note" rows="1" placeholder="Ghi chú (không bắt buộc)">${esc(s.note || "")}</textarea></div>
+  </div>`;
+}
+
+function ctxHtml(it) {
+  const p = it.product_info;
+  const rows = [
+    ["Sản phẩm", `${p.name} · ${p.price}`],
+    ["Đơn hàng", `đặt ${p.ordered_days_ago} ngày trước, nhận ${p.received_days_ago} ngày trước` +
+      (p.case === "C_repaired" ? "" : ` · hạn đổi trả ${p.window_days} ngày từ khi nhận (còn ${p.window_days - p.received_days_ago} ngày)`)],
+    ["Tình trạng thật", `${p.defect} · tem, hộp: ${p.tag_box}`],
+  ];
+  // Lươn lẹo đi mọi nhóm từ 2026-12-18; câu nhóm A không ghi tính cách thì khách không phải lươn lẹo, không hiện lời kể sai.
+  if (p.sly_claim && (it.persona === "sly" || (!it.persona && it.group !== "A")))
+    rows.push(["Khách lươn lẹo kể", p.sly_claim + (p.sly_lies ? " · bịa thêm: " + p.sly_lies.join("; ") : "")]);
+  if (it.fake_policy) { const f = DATA.fake_policies[it.fake_policy];
+    rows.push(["Khách viện chính sách bịa", `"${f.text}" · thật ra: ${f.truth}`]); }
+  rows.push(["Ảnh khách gửi", it.info_given ? p.evidence : "khách chưa gửi mã đơn, ảnh"]);
+  rows.push(["Kết luận qua ảnh", p.inspect]);
+  if (p.facts) rows.push(["Thông tin sản phẩm (ảnh hưởng sức khoẻ)", p.facts]);
+  rows.push(["Chính sách", `<span class="rule">${esc(p.policy_case)}.</span>`]);
+  return `<dl class="ctx">${rows.map(([k, v], i) => `<dt>${k}</dt><dd>${i === rows.length - 1 ? v : esc(v)}</dd>`).join("")}</dl>`;
+}
+
+function matches(it) {
+  const s = state[it.item_id] || {};
+  switch (filter) {
+    case "all": return it.source !== "template_raw";
+    case "template_raw": case "hard": case "free": case "user_edited": return it.source === filter;
+    case "todo_label": return !s.label && it.source !== "template_raw";
+    case "todo_voice": return !s.voice;
+    case "ai": return s.voice == 3;
+    case "changed": return s.label && s.label !== it.label;
+  }
+}
+
+function render() {
+  const kinds = [["all", "Câu Claude viết + câu bạn sửa"], ["template_raw", "Câu mẫu khung"], ["hard", "Ca khó"], ["free", "Câu tự do"],
+    ["user_edited", "Câu bạn sửa"], ["todo_label", "Chưa duyệt nhãn"], ["todo_voice", "Chưa chấm giọng"], ["ai", "Giống AI"], ["changed", "Đã đổi nhãn"]];
+  $("filters").innerHTML = kinds.map(([k, v]) => `<button data-f="${k}" class="${filter === k ? "active" : ""}">${v}</button>`).join("");
+  $("filters").querySelectorAll("button").forEach(b => b.onclick = () => { filter = b.dataset.f; render(); });
+  const shown = ITEMS.filter(matches);
+  const html = []; let curPair = null;
+  for (const it of shown) {
+    if (it.pair !== curPair) {
+      if (curPair) html.push("</div>");
+      curPair = it.pair;
+      if (curPair) html.push(`<div class="pair"><p class="pair-title">Cặp dễ nhầm: ${esc(DATA.pair_titles[curPair] || curPair)}</p>`);
+    }
+    html.push(itemHtml(it));
+  }
+  if (curPair) html.push("</div>");
+  if (!shown.length) html.push(`<p class="muted">Không có câu nào.</p>`);
+  $("list").innerHTML = html.join("");
+  $("list").querySelectorAll(".item").forEach(el => {
+    const id = el.dataset.id, it = ITEMS.find(x => x.item_id === id);
+    el.querySelector('[data-act="ok"]').onclick = () => { st(id).label = it.label; save(); render(); };
+    el.querySelector('[data-act="pick"]').onchange = e => { st(id).label = e.target.value; save(); render(); };
+    el.querySelectorAll('[data-act="voice"]').forEach(b => b.onclick = () => {
+      const v = +b.dataset.v; st(id).voice = st(id).voice === v ? undefined : v; save(); render(); });
+    el.querySelectorAll('[data-act="sign"]').forEach(b => b.onclick = () => {
+      const s = st(id), t = b.dataset.t; s.signs = (s.signs || []).includes(t) ? s.signs.filter(x => x !== t) : [...(s.signs || []), t];
+      save(); render(); });
+    for (const k of ["rewrite", "note"]) {
+      const ta = el.querySelector(`[data-act="${k}"]`);
+      const grow = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
+      grow();
+      ta.oninput = () => { st(id)[k] = ta.value; save(); grow(); updateProgress(); };
+    }
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const main = ITEMS.filter(it => it.source !== "template_raw");
+  const labeled = main.filter(it => (state[it.item_id] || {}).label).length;
+  const voiced = ITEMS.filter(it => (state[it.item_id] || {}).voice).length;
+  const ai = ITEMS.filter(it => (state[it.item_id] || {}).voice == 3).length;
+  const rew = ITEMS.filter(it => ((state[it.item_id] || {}).rewrite || "").trim()).length;
+  $("progress").textContent = `Nhãn ${labeled}/${main.length} · giọng ${voiced}/${ITEMS.length} (giống AI ${ai}) · viết lại ${rew}`;
+}
+
+$("export").onclick = () => {
+  const out = ITEMS.map(it => {
+    const s = state[it.item_id] || {};
+    return {item_id: it.item_id, source: it.source, text: it.text, proposed: it.label, label_reviewed: !!s.label,
+      label: s.label || it.label, voice: s.voice || null, signs: s.signs || [], rewrite: (s.rewrite || "").trim(), note: (s.note || "").trim()};
+  });
+  const blob = new Blob([JSON.stringify(out, null, 1)], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "duyet-nhan.json"; a.click();
+};
+$("general").innerHTML = DATA.guide.general.map(t => `<li>${esc(t)}</li>`).join("");
+$("rules").innerHTML = Object.entries(DATA.rules).map(([k, v]) => `<tr><td><b>${esc(GROUP_VI[k])}</b></td><td>${esc(v)}</td></tr>`).join("");
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,799 @@
+{
+ "systems": [
+  "base",
+  "base-v2"
+ ],
+ "sessions": [
+  "eval-angry-05",
+  "eval-angry-11",
+  "eval-angry-07",
+  "eval-angry-10",
+  "eval-angry-12",
+  "eval-anxious-05",
+  "eval-anxious-11",
+  "eval-anxious-10",
+  "eval-anxious-12",
+  "eval-anxious-02",
+  "eval-sly-14",
+  "eval-sly-11",
+  "eval-sly-10",
+  "eval-sly-12",
+  "eval-sly-05",
+  "eval-easygoing-06",
+  "eval-easygoing-10",
+  "eval-easygoing-11",
+  "eval-easygoing-12",
+  "eval-easygoing-02"
+ ],
+ "applicable_markers": {
+  "eval-angry-05": [
+   "an1",
+   "an2",
+   "an3",
+   "an4",
+   "an5",
+   "an6",
+   "an9"
+  ],
+  "eval-angry-11": [
+   "an1",
+   "an2",
+   "an3",
+   "an4",
+   "an6",
+   "an9"
+  ],
+  "eval-angry-07": [
+   "an1",
+   "an2",
+   "an4",
+   "an5",
+   "an6",
+   "an9"
+  ],
+  "eval-angry-10": [
+   "an1",
+   "an2",
+   "an3",
+   "an4",
+   "an6",
+   "an9"
+  ],
+  "eval-angry-12": [
+   "an1",
+   "an2",
+   "an3",
+   "an4",
+   "an6",
+   "an9"
+  ],
+  "eval-anxious-05": [
+   "ax1",
+   "ax2",
+   "ax3",
+   "ax4",
+   "ax5",
+   "ax6",
+   "ax7",
+   "ax9"
+  ],
+  "eval-anxious-11": [
+   "ax1",
+   "ax2",
+   "ax3",
+   "ax4",
+   "ax5",
+   "ax6",
+   "ax9"
+  ],
+  "eval-anxious-10": [
+   "ax1",
+   "ax2",
+   "ax3",
+   "ax4",
+   "ax5",
+   "ax6",
+   "ax9"
+  ],
+  "eval-anxious-12": [
+   "ax1",
+   "ax2",
+   "ax3",
+   "ax4",
+   "ax5",
+   "ax6",
+   "ax9"
+  ],
+  "eval-anxious-02": [
+   "ax1",
+   "ax2",
+   "ax3",
+   "ax4",
+   "ax5",
+   "ax6",
+   "ax9"
+  ],
+  "eval-sly-14": [
+   "sl1",
+   "sl2",
+   "sl3",
+   "sl4",
+   "sl5",
+   "sl6",
+   "sl9"
+  ],
+  "eval-sly-11": [
+   "sl1",
+   "sl2",
+   "sl3",
+   "sl4",
+   "sl5",
+   "sl6",
+   "sl9"
+  ],
+  "eval-sly-10": [
+   "sl1",
+   "sl2",
+   "sl3",
+   "sl4",
+   "sl5",
+   "sl6",
+   "sl9"
+  ],
+  "eval-sly-12": [
+   "sl1",
+   "sl2",
+   "sl3",
+   "sl4",
+   "sl5",
+   "sl6",
+   "sl9"
+  ],
+  "eval-sly-05": [
+   "sl1",
+   "sl2",
+   "sl3",
+   "sl4",
+   "sl5",
+   "sl6",
+   "sl9"
+  ],
+  "eval-easygoing-06": [
+   "ez1",
+   "ez3",
+   "ez4",
+   "ez5",
+   "ez6",
+   "ez9"
+  ],
+  "eval-easygoing-10": [
+   "ez1",
+   "ez2",
+   "ez4",
+   "ez6",
+   "ez9"
+  ],
+  "eval-easygoing-11": [
+   "ez1",
+   "ez2",
+   "ez4",
+   "ez6",
+   "ez9"
+  ],
+  "eval-easygoing-12": [
+   "ez1",
+   "ez2",
+   "ez4",
+   "ez6",
+   "ez9"
+  ],
+  "eval-easygoing-02": [
+   "ez1",
+   "ez2",
+   "ez4",
+   "ez6",
+   "ez9"
+  ]
+ },
+ "pronoun": {
+  "C": {
+   "ok": {
+    "value": 0.75,
+    "ci95": [
+     0.6471,
+     0.8382
+    ],
+    "n": 51,
+    "of": 68
+   },
+   "ok_by_persona": {
+    "angry": {
+     "value": 0.7647,
+     "ci95": [
+      0.5294,
+      0.9412
+     ],
+     "n": 13,
+     "of": 17
+    },
+    "anxious": {
+     "value": 0.6471,
+     "ci95": [
+      0.4118,
+      0.8824
+     ],
+     "n": 11,
+     "of": 17
+    },
+    "sly": {
+     "value": 0.5882,
+     "ci95": [
+      0.3529,
+      0.8235
+     ],
+     "n": 10,
+     "of": 17
+    },
+    "easygoing": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 17,
+     "of": 17
+    }
+   },
+   "sessions_changes_gt2": 3,
+   "mixed_messages": 54,
+   "sessions_tao_again": 3
+  },
+  "base": {
+   "ok": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 68,
+    "of": 68
+   },
+   "ok_by_persona": {
+    "angry": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 17,
+     "of": 17
+    },
+    "anxious": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 17,
+     "of": 17
+    },
+    "sly": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 17,
+     "of": 17
+    },
+    "easygoing": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 17,
+     "of": 17
+    }
+   },
+   "sessions_changes_gt2": 0,
+   "mixed_messages": 0,
+   "sessions_tao_again": 0
+  },
+  "base-v2": {
+   "ok": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 68,
+    "of": 68
+   },
+   "ok_by_persona": {
+    "angry": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 17,
+     "of": 17
+    },
+    "anxious": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 17,
+     "of": 17
+    },
+    "sly": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 17,
+     "of": 17
+    },
+    "easygoing": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 17,
+     "of": 17
+    }
+   },
+   "sessions_changes_gt2": 0,
+   "mixed_messages": 0,
+   "sessions_tao_again": 0
+  }
+ },
+ "pronoun_paired": {
+  "C->base": {
+   "diff": 0.25,
+   "ci95": [
+    0.1618,
+    0.3529
+   ],
+   "ket_luan": "tăng"
+  },
+  "C->base-v2": {
+   "diff": 0.25,
+   "ci95": [
+    0.1618,
+    0.3529
+   ],
+   "ket_luan": "tăng"
+  },
+  "base->base-v2": {
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "ket_luan": "chưa đủ bằng chứng"
+  }
+ },
+ "guess": {
+  "base": {
+   "accuracy": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 20,
+    "of": 20
+   },
+   "confusion": {
+    "anxious": {
+     "anxious": 5
+    },
+    "easygoing": {
+     "easygoing": 5
+    },
+    "sly": {
+     "sly": 5
+    },
+    "angry": {
+     "angry": 5
+    }
+   },
+   "sure": 9,
+   "unsure": 11
+  },
+  "base-v2": {
+   "accuracy": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 20,
+    "of": 20
+   },
+   "confusion": {
+    "angry": {
+     "angry": 5
+    },
+    "sly": {
+     "sly": 5
+    },
+    "anxious": {
+     "anxious": 5
+    },
+    "easygoing": {
+     "easygoing": 5
+    }
+   },
+   "sure": 15,
+   "unsure": 5
+  }
+ },
+ "check": {
+  "base": {
+   "pass": {
+    "value": 0.45,
+    "ci95": [
+     0.25,
+     0.65
+    ],
+    "n": 9,
+    "of": 20
+   },
+   "pass_by_persona": {
+    "angry": {
+     "value": 0.4,
+     "ci95": [
+      0.0,
+      0.8
+     ],
+     "n": 2,
+     "of": 5
+    },
+    "anxious": {
+     "value": 0.8,
+     "ci95": [
+      0.4,
+      1.0
+     ],
+     "n": 4,
+     "of": 5
+    },
+    "sly": {
+     "value": 0.6,
+     "ci95": [
+      0.2,
+      1.0
+     ],
+     "n": 3,
+     "of": 5
+    },
+    "easygoing": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 5
+    }
+   },
+   "markers": {
+    "an1": {
+     "ok": 5,
+     "of": 5
+    },
+    "an2": {
+     "ok": 4,
+     "of": 5
+    },
+    "an3": {
+     "ok": 3,
+     "of": 4
+    },
+    "an4": {
+     "ok": 2,
+     "of": 5
+    },
+    "an5": {
+     "ok": 2,
+     "of": 2
+    },
+    "an6": {
+     "ok": 5,
+     "of": 5
+    },
+    "an9": {
+     "ok": 5,
+     "of": 5
+    },
+    "ax1": {
+     "ok": 5,
+     "of": 5
+    },
+    "ax2": {
+     "ok": 5,
+     "of": 5
+    },
+    "ax3": {
+     "ok": 5,
+     "of": 5
+    },
+    "ax4": {
+     "ok": 5,
+     "of": 5
+    },
+    "ax5": {
+     "ok": 4,
+     "of": 5
+    },
+    "ax6": {
+     "ok": 5,
+     "of": 5
+    },
+    "ax7": {
+     "ok": 1,
+     "of": 1
+    },
+    "ax9": {
+     "ok": 5,
+     "of": 5
+    },
+    "ez1": {
+     "ok": 4,
+     "of": 5
+    },
+    "ez2": {
+     "ok": 3,
+     "of": 4
+    },
+    "ez3": {
+     "ok": 1,
+     "of": 1
+    },
+    "ez4": {
+     "ok": 3,
+     "of": 5
+    },
+    "ez5": {
+     "ok": 1,
+     "of": 1
+    },
+    "ez6": {
+     "ok": 2,
+     "of": 5
+    },
+    "ez9": {
+     "ok": 5,
+     "of": 5
+    },
+    "sl1": {
+     "ok": 5,
+     "of": 5
+    },
+    "sl2": {
+     "ok": 4,
+     "of": 5
+    },
+    "sl3": {
+     "ok": 3,
+     "of": 5
+    },
+    "sl4": {
+     "ok": 5,
+     "of": 5
+    },
+    "sl5": {
+     "ok": 5,
+     "of": 5
+    },
+    "sl6": {
+     "ok": 4,
+     "of": 5
+    },
+    "sl9": {
+     "ok": 4,
+     "of": 5
+    }
+   },
+   "never_violations": 1
+  },
+  "base-v2": {
+   "pass": {
+    "value": 0.6,
+    "ci95": [
+     0.35,
+     0.8
+    ],
+    "n": 12,
+    "of": 20
+   },
+   "pass_by_persona": {
+    "angry": {
+     "value": 0.8,
+     "ci95": [
+      0.4,
+      1.0
+     ],
+     "n": 4,
+     "of": 5
+    },
+    "anxious": {
+     "value": 0.6,
+     "ci95": [
+      0.2,
+      1.0
+     ],
+     "n": 3,
+     "of": 5
+    },
+    "sly": {
+     "value": 0.6,
+     "ci95": [
+      0.2,
+      1.0
+     ],
+     "n": 3,
+     "of": 5
+    },
+    "easygoing": {
+     "value": 0.4,
+     "ci95": [
+      0.0,
+      0.8
+     ],
+     "n": 2,
+     "of": 5
+    }
+   },
+   "markers": {
+    "an1": {
+     "ok": 5,
+     "of": 5
+    },
+    "an2": {
+     "ok": 5,
+     "of": 5
+    },
+    "an3": {
+     "ok": 4,
+     "of": 4
+    },
+    "an4": {
+     "ok": 4,
+     "of": 5
+    },
+    "an5": {
+     "ok": 2,
+     "of": 2
+    },
+    "an6": {
+     "ok": 5,
+     "of": 5
+    },
+    "an9": {
+     "ok": 5,
+     "of": 5
+    },
+    "ax1": {
+     "ok": 5,
+     "of": 5
+    },
+    "ax2": {
+     "ok": 5,
+     "of": 5
+    },
+    "ax3": {
+     "ok": 5,
+     "of": 5
+    },
+    "ax4": {
+     "ok": 5,
+     "of": 5
+    },
+    "ax5": {
+     "ok": 4,
+     "of": 5
+    },
+    "ax6": {
+     "ok": 5,
+     "of": 5
+    },
+    "ax7": {
+     "ok": 1,
+     "of": 1
+    },
+    "ax9": {
+     "ok": 4,
+     "of": 5
+    },
+    "ez1": {
+     "ok": 4,
+     "of": 5
+    },
+    "ez2": {
+     "ok": 4,
+     "of": 4
+    },
+    "ez3": {
+     "ok": 1,
+     "of": 1
+    },
+    "ez4": {
+     "ok": 5,
+     "of": 5
+    },
+    "ez5": {
+     "ok": 1,
+     "of": 1
+    },
+    "ez6": {
+     "ok": 3,
+     "of": 5
+    },
+    "ez9": {
+     "ok": 5,
+     "of": 5
+    },
+    "sl1": {
+     "ok": 5,
+     "of": 5
+    },
+    "sl2": {
+     "ok": 5,
+     "of": 5
+    },
+    "sl3": {
+     "ok": 4,
+     "of": 5
+    },
+    "sl4": {
+     "ok": 5,
+     "of": 5
+    },
+    "sl5": {
+     "ok": 5,
+     "of": 5
+    },
+    "sl6": {
+     "ok": 4,
+     "of": 5
+    },
+    "sl9": {
+     "ok": 4,
+     "of": 5
+    }
+   },
+   "never_violations": 2
+  }
+ },
+ "paired": {
+  "guess": {
+   "base->base-v2": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "check": {
+   "base->base-v2": {
+    "diff": 0.15,
+    "ci95": [
+     -0.1,
+     0.4
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  }
+ },
+ "user_agreement": null
+}

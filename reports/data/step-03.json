@@ -1,0 +1,54 @@
+{
+ "model": "qwen3.5:4b",
+ "sessions": 4,
+ "customer_messages": 22,
+ "staff_turns": 18,
+ "label_correct": 6,
+ "label_invalid_first_try": 11,
+ "label_confusion": {
+  "ask_needed_info → concrete_solution": 3,
+  "off_topic → concrete_solution": 2,
+  "stall → concrete_solution": 1,
+  "blame → concrete_solution": 1,
+  "confirm_and_ask → concrete_solution": 1,
+  "evidence_explain → misinform": 1,
+  "policy_refusal_alt → concrete_solution": 1,
+  "misinform → policy_refusal_alt": 1,
+  "apology_generic → concrete_solution": 1
+ },
+ "messages_regenerated": 1,
+ "generations_total": 24,
+ "flags_all_tries": {
+  "tin dài từ": 2
+ },
+ "messages_sent_with_flags": 0,
+ "flags_sent": {},
+ "messages_flagged_by_current_checker": {
+  "ngày tháng cụ thể ngoài thẻ": 1
+ },
+ "rules_mismatch_turns": 0,
+ "system_prompt_tokens": [
+  2459,
+  2546,
+  2776,
+  2560
+ ],
+ "tok_per_s_median": 4.73,
+ "seconds_per_generation_median": 12.719999999999999,
+ "seconds_opening": [
+  58.24,
+  144.16,
+  164.01,
+  145.86
+ ],
+ "customer_messages_repeated_verbatim": 0,
+ "seconds_per_staff_turn_median": 18.119999999999997,
+ "seconds_per_staff_turn_max": 56.8,
+ "words_per_message_mean": 35.0,
+ "ends": {
+  "eval-angry-03": "B5fail",
+  "eval-anxious-01": "B5ok",
+  "eval-sly-07": "B5ok",
+  "eval-easygoing-03": "B5fail"
+ }
+}

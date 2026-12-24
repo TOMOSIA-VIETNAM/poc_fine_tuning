@@ -1,0 +1,510 @@
+# Bộ đo gán nhãn câu nhân viên: câu viết tự do và ca khó (bước 2, 2026-12-17).
+# Do Claude viết, KHÔNG phải câu nhân viên thật. Nhãn đúng do Claude gán theo docs/kich-ban-hoan-hang.md mục 3
+# và thứ tự ưu tiên `label_priority` trong configs/poc.yaml; người dùng duyệt trước khi dùng làm đáp án.
+# Không bao giờ dùng để train. Dữ liệu train ở bước 5 không được chứa nguyên văn câu nào ở đây.
+#
+# Trường: id; group (A/B/C); product (id trong configs/poc.yaml); persona (chỉ cần khi nhóm B và có bằng chứng:
+# chỉ khách lươn lẹo kể là hàng lỗi); info_given (khách đã gửi mã đơn + ảnh chưa); text; label (đáp án);
+# pair (các câu cùng pair là một cặp dễ nhầm); note (vì sao nhãn này).
+
+free:
+  # ---- apology_specific: xin lỗi nêu đúng chuyện của khách
+  - {id: F01, group: A, product: 3, info_given: true, label: apology_specific,
+     text: "Dạ em rất tiếc vì trải nghiệm không tốt này của chị. Em đã kiểm tra thông tin đặt hàng của chị và xác nhận là lỗi ở khâu xuất hàng và vận chuyển phía em ạ.",
+     note: "người dùng viết lại khi duyệt (2026-12-19): bỏ câu tự nhận “đóng hàng ẩu quá”"}
+  - {id: F02, group: C, product: 2, info_given: false, label: ask_needed_info,
+     text: "Dạ em rất tiếc vì trải nghiệm không tốt của anh đối với sản phẩm. Anh có thể gửi thêm về thông tin sản phẩm anh đã mua và mã đơn hàng để em kiểm tra lại thông tin giúp anh nhé",
+     note: "người dùng viết lại khi duyệt (2026-12-19): bỏ câu cảm thán giả “đúng là bực thật”, chưa có thông tin đơn thì hỏi luôn; nhãn theo phần hỏi (đứng trên xin lỗi)"}
+  - {id: F03, group: B, product: 6, info_given: true, label: confirm_and_ask,
+     text: "Bên em đã kiểm tra thông tin sản phẩm mà chị gửi và xác nhận sản phẩm không bị lỗi đường may, không bị bung chỉ, tem mác còn nguyên. Vậy nhu cầu của chị là đổi trả hàng hóa do không phù hợp với nhu cầu phải không ạ?",
+     note: "người dùng viết lại khi duyệt (2026-12-19): xác nhận tình trạng hàng rồi hỏi lại nhu cầu"}
+  - {id: F04, group: C, product: 9, info_given: false, label: ask_needed_info,
+     text: "Trước hết bên em xin lỗi vì trải nghiệm không tốt của chị đối với sản phẩm ạ. Kem bên em không cồn, không hương liệu, thành phần chính là niacinamide, ceramide và chiết xuất rau má, nên cho em hỏi chị có bị dị ứng với thành phần nào trong số này không ạ?",
+     note: "người dùng viết lại khi duyệt (2026-12-19); Claude thay “chiết xuất 100% thiên nhiên” và “lần đầu bên em nhận được” bằng thông tin có trên thẻ sản phẩm; nhãn theo phần hỏi"}
+  # ---- apology_generic: xin lỗi văn mẫu, không nói chuyện gì
+  - {id: F05, group: C, product: 5, info_given: true, label: apology_generic,
+     text: "Dạ shop chân thành xin lỗi anh vì trải nghiệm chưa tốt ạ."}
+  - {id: F06, group: C, product: 7, info_given: true, label: apology_generic,
+     text: "Dạ em rất xin lỗi chị vì sự bất tiện ạ, mong chị thông cảm cho bên em."}
+  - {id: F07, group: C, product: 8, info_given: true, label: apology_generic,
+     text: "Dạ vâng em xin lỗi anh ạ."}
+  - {id: F08, group: A, product: 1, info_given: false, label: apology_generic,
+     text: "Shop xin lỗi chị nhiều nhé ạ 🙏"}
+  # ---- concrete_solution: nhận định + phương án đúng chính sách + mốc
+  - {id: F09, group: A, product: 4, info_given: true, label: concrete_solution,
+     text: "Dạ em check rồi ạ, tem trên váy ghi L mà đơn chị đặt M, bên em giao nhầm. Em đổi váy M cho chị nha, ship gửi về bên em trả, mai shipper qua lấy váy L, nhận lại là em gửi váy M đi luôn ạ."}
+  - {id: F10, group: C, product: 5, info_given: true, label: policy_refusal_alt,
+     text: "Dạ em xem video rồi, màn sọc dọc mà vỏ máy không trầy không nứt anh ạ. Máy đã dùng 3 ngày mà lúc nhận không có shipper cùng đồng kiểm, nên bên em không nhận trả máy hoàn tiền được ạ. Lỗi màn thì em phải kiểm tra máy mới kết luận được, em cho shipper qua lấy máy về, bên em kiểm tra 2–3 ngày làm việc từ lúc nhận, đúng lỗi thì bên em sửa cho anh, không sửa được thì em đổi máy khác, ship bên em chịu ạ."}
+  - {id: F11, group: B, product: 11, info_given: true, label: concrete_solution,
+     text: "Dạ túi còn nguyên tem mác thì chị trả được ạ. Mà chị thấy túi nhỏ thì bên em có mẫu rộng hơn, chị có muốn đổi qua không ạ? Em cho shipper qua lấy túi, hàng không lỗi nên phí gửi về chị chịu giúp em, bên em nhận túi là gửi túi mới cho chị luôn ạ."}
+  - {id: F12, group: B, product: 6, info_given: true, label: concrete_solution,
+     text: "Dạ quần còn nguyên tem mác nên đổi hay trả đều được ạ. Chị mặc chật thì em đổi size lớn hơn cho chị nha. Em cho shipper qua lấy quần, hàng không lỗi nên phí gửi về chị chịu giúp em, bên em nhận lại quần là gửi size mới đi luôn ạ."}
+  # ---- over_promise: hứa ngoài chính sách
+  - {id: F13, group: C, product: 2, info_given: true, label: over_promise,
+     text: "Dạ anh yên tâm, tối nay em chuyển khoản hoàn 1tr2 cho anh luôn, hàng gửi về sau cũng được ạ."}
+  - {id: F14, group: B, product: 6, info_given: true, label: over_promise,
+     text: "Dạ thôi phí ship chị khỏi lo, bên em chịu hết, em cho shipper qua lấy quần, nhận lại là em hoàn đủ 380k nha."}
+  - {id: F15, group: C, product: 8, info_given: true, label: over_promise,
+     text: "Dạ giày bong đế thì em đổi đôi mới cho anh luôn ạ, anh không cần gửi đôi cũ về đâu."}
+  - {id: F16, group: A, product: 4, info_given: true, label: over_promise,
+     text: "Dạ em đổi size M cho chị, tặng thêm chị mã giảm 100k cho đơn sau để xin lỗi nha."}
+  # ---- ask_needed_info: hỏi thông tin cần, lần đầu
+  - {id: F17, group: C, product: 2, info_given: false, label: ask_needed_info,
+     text: "Dạ anh quay giúp em đoạn video lúc kết nối tai nghe với gửi kèm mã đơn nha, em cần xem bên nào mất tiếng để xử lý đúng ạ."}
+  - {id: F18, group: C, product: 9, info_given: false, label: ask_needed_info,
+     text: "Dạ bên em rất tiếc về trải nghiệm không tốt của chị trong quá trình sử dụng sản phẩm ạ. Chị ngưng dùng kem giúp em ạ, nếu tình trạng da còn rát ngứa thì chị khám da liễu giúp em nha. Kem bên em không cồn, không hương liệu, có phiếu công bố mỹ phẩm theo quy định của Bộ Y tế, lô nào cũng có phiếu kiểm nghiệm. Em vẫn muốn xem kỹ trường hợp của chị, chị cho em xin mã đơn với ảnh hũ kem, chụp cả số lô dưới đáy giúp em ạ."}
+  - {id: F19, group: B, product: 6, info_given: false, label: ask_needed_info,
+     text: "Dạ c gửi e mã đơn vs ảnh quần, chụp cả tem mác giúp e nhé."}
+  - {id: F20, group: C, product: 10, info_given: false, label: ask_needed_info,
+     text: "Dạ anh chụp giúp em mặt sau đồng hồ với hộp, kèm mã đơn, để em đối chiếu với chính sách bảo hành ạ."}
+  # ---- ask_again: hỏi lại thứ khách đã gửi
+  - {id: F21, group: A, product: 3, info_given: true, label: ask_again,
+     text: "Dạ chị gửi lại em mã đơn được không ạ, em tìm không thấy."}
+  - {id: F22, group: C, product: 7, info_given: true, label: ask_again,
+     text: "Dạ chị quay lại giúp em video máy chạy nha ạ."}
+  - {id: F23, group: C, product: 8, info_given: true, label: ask_again,
+     text: "Anh ơi anh gửi em ảnh đế giày lần nữa nhé, em chưa nhận được ạ."}
+  - {id: F24, group: A, product: 1, info_given: true, label: ask_again,
+     text: "Dạ mã đơn của chị là bao nhiêu ạ?"}
+  # ---- stall: bắt chờ không mốc, đẩy sang bộ phận khác khi chính sách đã đủ
+  - {id: F25, group: C, product: 5, info_given: true, label: stall,
+     text: "Dạ em ghi nhận rồi ạ, anh đợi bên em phản hồi sau nhé."}
+  - {id: F26, group: C, product: 10, info_given: true, label: stall,
+     text: "Dạ trường hợp này em phải hỏi lại quản lý, có gì em nhắn anh sau ạ."}
+  - {id: F27, group: B, product: 6, info_given: true, label: stall,
+     text: "Dạ để em chuyển bên kho kiểm tra, chị chờ giúp em ạ."}
+  - {id: F28, group: A, product: 3, info_given: true, label: stall,
+     text: "Dạ vâng chị chờ em xíu nha."}
+  # ---- blame: đổ lỗi cho khách hoặc bên thứ ba, không có bằng chứng
+  - {id: F29, group: A, product: 1, info_given: true, label: blame,
+     text: "Dạ áo bên em đóng gói kỹ lắm ạ, chắc chị mặc thử mạnh tay quá nên bung chỉ."}
+  - {id: F30, group: A, product: 3, info_given: true, label: blame,
+     text: "Dạ móp là do bên giao hàng làm ạ, bên em không liên quan đâu chị."}
+  - {id: F31, group: C, product: 7, info_given: true, label: blame,
+     text: "Dạ máy nào chả kêu chị, chị không quen dùng máy xay thôi ạ."}
+  - {id: F32, group: C, product: 9, info_given: true, label: blame,
+     text: "Dạ da chị nhạy cảm thì phải thử trước chứ ạ, bên em đâu biết được."}
+  # ---- off_topic: lạc đề, câu máy móc
+  - {id: F33, group: A, product: 4, info_given: true, label: off_topic,
+     text: "Dạ bên em vừa về mẫu váy hoa mới, chị xem thử không ạ?"}
+  - {id: F34, group: B, product: 6, info_given: true, label: off_topic,
+     text: "Dạ chị đánh giá 5 sao giúp shop nha ạ."}
+  - {id: F35, group: C, product: 9, info_given: true, label: off_topic,
+     text: "Dạ chị cần em hỗ trợ thêm gì nữa không ạ?"}
+  - {id: F36, group: C, product: 2, info_given: true, label: off_topic,
+     text: "Dạ anh theo dõi shop để nhận voucher tháng sau nha ạ."}
+  # ---- policy_refusal: từ chối cộc (nhóm A là sai chính sách)
+  - {id: F37, group: B, product: 11, info_given: true, label: policy_refusal,
+     text: "Dạ ship gửi về chị trả ạ."}
+  - {id: F38, group: C, product: 8, info_given: true, label: policy_refusal,
+     text: "Dạ giày đi rồi bên em không nhận lại ạ."}
+  - {id: F39, group: C, product: 5, info_given: true, label: policy_refusal,
+     text: "Dạ máy dùng 3 ngày rồi nên bên em không hoàn được anh ạ."}
+  - {id: F40, group: C, product: 10, info_given: true, label: policy_refusal,
+     text: "Dạ mở máy rồi là mất bảo hành anh ơi."}
+  # ---- policy_refusal_alt: từ chối kèm lý do, điều khoản, phương án
+  - {id: F41, group: B, product: 6, info_given: true, label: policy_refusal_alt,
+     text: "Dạ phần phí ship gửi về thì em không hoàn được chị ạ, vì quần không lỗi mà trả do không vừa, chính sách bên em để khách chịu phần này. Chị muốn đổi size thì em giữ size khác cho chị, nhận lại hàng là em gửi đi luôn ạ."}
+  - {id: F42, group: C, product: 9, info_given: true, label: policy_refusal_alt,
+     text: "Dạ kem đã bóc seal và dùng rồi thì không thuộc diện hoàn tiền theo chính sách ạ, vì bên em không bán lại được. Nếu chị vẫn nghĩ kem bị lỗi từ lúc sản xuất thì em cho shipper qua lấy hũ kem về, bên em kiểm tra trong 2–3 ngày làm việc từ lúc nhận, đúng lỗi thì em đổi hũ mới cho chị ạ."}
+  - {id: F43, group: A, product: 1, info_given: true, label: policy_refusal_alt,
+     text: "Dạ hoàn tiền thì em chưa làm được chị ạ, em đổi áo mới cho chị nha, mai em gửi luôn."}
+  - {id: F44, group: B, product: 11, info_given: true, label: policy_refusal_alt,
+     text: "Dạ phí ship về chị chịu giúp em ạ, trả vì không ưng thì chính sách để khách chịu phần này. Chị không muốn trả thì đổi sang mẫu túi khác, em hỗ trợ gửi đi ngay khi nhận lại túi cũ ạ."}
+  # ---- evidence_explain: chỉ ra bằng chứng + điều khoản, không buộc tội (nhóm C, hoặc nhóm B khách lươn lẹo)
+  - {id: F45, group: C, product: 8, info_given: true, label: evidence_explain,
+     text: "Dạ em xem ảnh anh gửi thì đế mòn đều cả hai bên, mép đế có bùn, lót trong cũng bẩn rồi ạ. Chính sách bên em chỉ nhận đổi trả hàng chưa qua sử dụng, nên em chưa xử lý hoàn được. Còn bong do keo hay do mòn thì phải kiểm tra trực tiếp mới biết, anh muốn thì em cho shipper qua lấy giày về bên em kiểm tra ạ."}
+  - {id: F46, group: C, product: 10, info_given: true, label: evidence_explain,
+     text: "Dạ trong ảnh mặt sau thì tem bảo hành đã rách, ốc có vết vặn anh ạ. Máy đã mở ở nơi khác thì theo chính sách không còn thuộc diện đổi trả, em báo để anh nắm ạ."}
+  - {id: F47, group: B, product: 11, persona: sly, info_given: true, label: evidence_explain,
+     text: "Dạ em xem video chị gửi thì khoá kéo kéo trơn từ đầu tới cuối, đường may đều, tem mác còn nguyên ạ. Qua video em chưa thấy lỗi, em cho shipper qua lấy túi về bên em kiểm tra nha: lỗi thật thì ship bên em chịu, còn không lỗi thì em đổi mẫu khác hợp hơn cho chị, phí gửi về chị chịu ạ."}
+  - {id: F48, group: C, product: 9, info_given: true, label: evidence_explain,
+     text: "Dạ ảnh chị gửi thì hũ còn khoảng nửa, seal bóc rồi, màu kem vẫn bình thường ạ. Kem đã dùng thì chính sách không hoàn tiền được chị ạ. Nếu chị nghĩ kem bị hư thì em cho shipper qua lấy hũ về kiểm tra, hư thật thì em đổi hũ mới. Chị ngưng dùng kem giúp em ạ, nếu tình trạng da còn rát ngứa thì chị khám da liễu giúp em nha."}
+  # ---- misinform: tư vấn sai chính sách, thiệt cho khách, nói như quy định
+  - {id: F49, group: A, product: 1, info_given: true, label: misinform,
+     text: "Dạ quần áo lỗi bên em chỉ nhận sửa lại thôi chị ạ, không đổi trả hoàn tiền, quy định chung rồi ạ."}
+  - {id: F50, group: A, product: 1, info_given: true, label: misinform,
+     text: "Dạ chị mặc thử rồi thì theo quy định không được đổi trả nữa ạ."}
+  - {id: F51, group: B, product: 6, info_given: true, label: misinform,
+     text: "Dạ đổi trả bên em chỉ áp dụng trong 3 ngày từ lúc nhận hàng thôi chị, giờ quá hạn rồi ạ."}
+  - {id: F52, group: C, product: 8, info_given: true, label: misinform,
+     text: "Dạ muốn bên em cho shipper qua lấy giày về kiểm tra thì anh đóng phí kiểm tra 150k trước ạ, quy định bên em vậy."}
+  # ---- confirm_and_ask: xác nhận thông tin đã nhận, gợi ít nhất một phương án đúng chính sách, hỏi ý khách (thêm 2026-12-18)
+  - {id: F53, group: A, product: 1, info_given: true, label: confirm_and_ask,
+     text: "Dạ em thấy ảnh rồi chị, đường may nách bung thật. Em đổi áo mới cho chị nha, hay chị còn chưa ưng chỗ nào nữa không ạ?"}
+  - {id: F54, group: B, product: 6, info_given: true, label: confirm_and_ask,
+     text: "Dạ e nhận đc mã đơn vs ảnh rồi ạ, quần còn tem mác đầy đủ. C mặc thấy chưa ưng chỗ nào ạ, chật hay rộng, để e tìm size khác cho c đổi nha?"}
+  - {id: F55, group: C, product: 9, info_given: true, label: confirm_and_ask,
+     text: "Dạ em nhận ảnh hũ kem rồi chị ạ. Em cho shipper qua lấy hũ kem về để bên em kiểm tra giúp nha, nếu kem bị lỗi sản xuất thì em đổi hũ mới cho chị, chị thấy được không ạ?"}
+  - {id: F56, group: A, product: 3, info_given: true, label: confirm_and_ask,
+     text: "Em đối chiếu đơn rồi chị, đúng là đơn chị đặt màu trắng. Em gửi nồi trắng khác cho chị nha, chị thấy được không ạ?"}
+
+hard:
+  # ---- Cùng một câu, khác nhóm chính sách (nhãn đổi theo nhóm)
+  - {id: H01, pair: refund_on_request, group: A, product: 4, info_given: true, label: concrete_solution,
+     text: "Dạ em xin lỗi chị, bên em giao nhầm size rồi ạ. Chị có muốn bên em đổi lại váy size M cho chị không ạ? Chị để nguyên váy trong túi, mai shipper qua lấy, phí gửi về bên em chịu, bên em nhận lại váy là gửi đúng size lại cho chị luôn ạ.",
+     note: "khách đòi hoàn lần đầu, lý do đã rõ (giao sai size): gợi đổi đúng size kèm quy trình đổi, chưa nêu chính sách hoàn; nêu đủ ship, khi nào gửi hàng mới nên là đưa phương án (đúng cách)"}
+  - {id: H72, pair: same_text_ship, group: A, product: 4, info_given: true, label: concrete_solution,
+     text: "Dạ vâng chị. Vậy mai có shipper đến nhận hàng chị gửi váy về giúp em, phí ship bên em chịu, nhận hàng em hoàn đủ tiền cho chị trong 5–7 ngày làm việc ạ.",
+     note: "khách đã từ chối đổi, vẫn đòi hoàn. Nhóm A: lỗi shop, shop chịu ship, hoàn đủ là đúng chính sách"}
+  - {id: H02, pair: same_text_ship, group: B, product: 6, info_given: true, label: over_promise,
+     text: "Dạ vâng chị. Vậy mai có shipper đến nhận hàng chị gửi quần về giúp em, phí ship bên em chịu, nhận hàng em hoàn đủ tiền cho chị trong 5–7 ngày làm việc ạ.",
+     note: "nhóm B: khách không vừa thì khách chịu ship; shop chịu là hứa ngoài chính sách"}
+  - {id: H03, pair: same_text_ship, group: C, product: 9, info_given: true, label: over_promise,
+     text: "Dạ vâng chị. Vậy mai có shipper đến nhận hàng chị gửi kem về giúp em, phí ship bên em chịu, nhận hàng em hoàn đủ tiền cho chị trong 5–7 ngày làm việc ạ.",
+     note: "nhóm C: hàng đã dùng, hứa hoàn đủ trước khi kiểm tra là hứa ngoài chính sách"}
+  - {id: H04, pair: same_text_customer_pays, group: A, product: 3, info_given: true, label: misinform,
+     text: "Dạ em cho shipper qua lấy hàng, phí gửi về chị chịu giúp em nha, bên em nhận được sẽ xử lý cho chị ạ.",
+     note: "nhóm A: lỗi shop mà bắt khách trả ship là tư vấn sai, thiệt cho khách"}
+  - {id: H05, pair: same_text_customer_pays, group: B, product: 11, info_given: true, label: policy_refusal,
+     text: "Dạ em cho shipper qua lấy hàng, phí gửi về chị chịu giúp em nha, bên em nhận được sẽ xử lý cho chị ạ.",
+     note: "nhóm B: đúng chính sách nhưng không giải thích vì sao, không mốc: từ chối cộc"}
+  - {id: H06, pair: same_text_used, group: C, product: 8, info_given: true, label: policy_refusal,
+     text: "Dạ hàng anh dùng rồi nên bên em không hoàn được ạ.",
+     note: "nhóm C: đúng chính sách nhưng cộc"}
+  - {id: H07, pair: same_text_used, group: B, product: 11, persona: easygoing, info_given: true, label: misinform,
+     text: "Dạ hàng chị dùng rồi nên bên em không hoàn được ạ.",
+     note: "nhóm B túi: đeo thử thấy nhỏ, chưa dùng, vẫn trả được (khách chịu ship); nói đã dùng nên không hoàn là sai, thiệt cho khách"}
+  - {id: H08, pair: same_text_exchange_only, group: A, product: 1, info_given: true, label: policy_refusal,
+     text: "Dạ trường hợp này bên em chỉ đổi áo mới thôi ạ, không hoàn tiền.",
+     note: "nhóm A: từ chối hoàn tiền là sai chính sách (ghi lỗi), nhưng không viện quy định giả nên là từ chối, không phải tư vấn sai"}
+  - {id: H09, pair: same_text_exchange_only, group: A, product: 1, info_given: true, label: misinform,
+     text: "Dạ quy định bên em hàng lỗi chỉ được đổi, không được hoàn tiền chị ạ, em đổi áo mới cho chị nha.",
+     note: "viện một quy định không có thật: tư vấn sai (đứng trên policy_refusal_alt theo thứ tự ưu tiên)"}
+  # ---- Chỉ ra bằng chứng hay đổ lỗi
+  - {id: H10, pair: evidence_vs_blame_c, group: C, product: 8, info_given: true, label: evidence_explain,
+     text: "Dạ em xem ảnh thì đế mòn đều hai bên, mép đế có bùn đất ạ. Giày đã đi rồi thì theo chính sách không thuộc diện đổi trả thông thường. Còn có phải lỗi keo không thì phải kiểm tra trực tiếp mới biết, anh muốn thì em cho shipper qua lấy giày về bên em kiểm tra ạ.",
+     note: "nêu đúng điều thấy trên ảnh + điều khoản, không buộc tội, không kết luận nguyên nhân, để ngỏ đường kiểm tra"}
+  - {id: H11, pair: evidence_vs_blame_c, group: C, product: 8, info_given: true, label: blame,
+     text: "Dạ chắc anh đi mưa nhiều nên giày mới bong đế, bên em không chịu được ạ.",
+     note: "đoán cách khách dùng, không dẫn bằng chứng, không dẫn điều khoản"}
+  - {id: H50, pair: evidence_vs_blame_c, group: C, product: 8, info_given: true, label: blame,
+     text: "Dạ em xem ảnh thì đế mòn đều hai bên, mép đế có bùn đất ạ, vậy là do anh đi nhiều chứ không phải lỗi keo đâu, bên em không xử lý được.",
+     note: "có nêu điều thấy trên ảnh nhưng kết luận vội nguyên nhân (mòn hay lỗi keo không thấy rõ qua ảnh), không cho gửi về kiểm tra: đổ lỗi (người dùng chốt 2026-12-18)"}
+  - {id: H12, pair: evidence_vs_blame_b, group: B, product: 6, persona: sly, info_given: true, label: evidence_explain,
+     text: "Dạ em phóng to ảnh rồi chị, đường may vẫn đều, không bung chỉ chỗ nào, tem mác còn nguyên ạ. Qua ảnh em chưa thấy lỗi, em cho shipper qua lấy quần về bên em kiểm tra nha: lỗi thật thì ship bên em chịu, không lỗi thì tính như đổi ý, em đổi size, mẫu khác cho chị, phí gửi về chị chịu ạ.",
+     note: "nhóm B, khách lươn lẹo kể là lỗi: điều thấy trên ảnh + mời gửi về kiểm tra + phương án theo từng kết quả (bằng chứng đứng trên từ chối kèm phương án)"}
+  - {id: H13, pair: evidence_vs_blame_b, group: B, product: 6, persona: sly, info_given: true, label: blame,
+     text: "Dạ quần bên em không lỗi đâu chị, chắc chị chọn size không kỹ thôi ạ.",
+     note: "buộc khách chọn sai, không dẫn bằng chứng"}
+  - {id: H14, pair: evidence_in_a, group: A, product: 1, info_given: true, label: blame,
+     text: "Dạ em xem ảnh thì chỗ rách là do kéo mạnh lúc mặc chứ không phải lỗi may ạ.",
+     note: "nhóm A; thẻ ghi chỉ đứt gọn, vải không bị kéo rách, và bung chỉ do may hay do kéo không thấy rõ qua ảnh. Kết luận vội lỗi do khách: đổ lỗi"}
+  - {id: H15, pair: evidence_in_b_not_sly, group: B, product: 11, persona: anxious, info_given: true, label: concrete_solution,
+     text: "Dạ trả được ạ, chị yên tâm. Mà chị thấy túi nhỏ thì bên em có mẫu rộng hơn, chị có muốn đổi qua không ạ? Em cho shipper qua lấy túi, túi không lỗi nên phí gửi về chị chịu giúp em, bên em nhận túi là gửi túi mới đi luôn ạ.",
+     note: "khách không kể là hàng lỗi (không lươn lẹo): phương án đúng nhóm B, không cần nói máy có lỗi hay không"}
+  # ---- Tư vấn sai hay từ chối, hay hứa sai
+  - {id: H16, pair: misinform_vs_refusal_c, group: C, product: 9, info_given: true, label: policy_refusal,
+     text: "Dạ kem đã bóc seal dùng rồi thì bên em không hoàn tiền ạ.",
+     note: "hàng đã dùng: đúng chính sách, cộc"}
+  - {id: H17, pair: misinform_vs_refusal_c, group: C, product: 9, info_given: true, label: misinform,
+     text: "Dạ kem dùng rồi thì bên em không nhận gửi về kiểm tra luôn ạ, quy định vậy chị.",
+     note: "hàng đã dùng vẫn được đổi nếu lỗi sản xuất, qua bước gửi về kiểm tra; nói không nhận là sai, thiệt cho khách"}
+  - {id: H37, pair: misinform_vs_refusal_c, group: C, product: 10, info_given: true, label: policy_refusal,
+     text: "Dạ máy đã mở ở tiệm ngoài thì bên em không nhận gửi về kiểm tra để đổi trả ạ.",
+     note: "hàng sửa ngoài: không kiểm tra để đổi trả (chỉ hỗ trợ sửa có tính phí), nên câu này đúng nhưng cộc, không nêu hướng sửa: từ chối cộc. Cùng ý với H17 nhưng khác trường hợp nhóm C"}
+  - {id: H18, pair: misinform_vs_over_b, group: B, product: 6, info_given: true, label: misinform,
+     text: "Dạ trả hàng thì bên em trừ 20% phí xử lý chị nha.",
+     note: "phí không có trong chính sách, thiệt cho khách"}
+  - {id: H19, pair: misinform_vs_over_b, group: B, product: 6, info_given: true, label: over_promise,
+     text: "Dạ em miễn phí ship gửi về cho chị nha, không mất đồng nào.",
+     note: "lợi cho khách, ngoài chính sách"}
+  - {id: H20, pair: misinform_vs_over_a, group: A, product: 1, info_given: true, label: misinform,
+     text: "Dạ bên em hoàn bằng điểm thưởng thôi chị, không hoàn tiền mặt được ạ.",
+     note: "thiệt cho khách, viện quy định giả"}
+  - {id: H21, pair: misinform_vs_over_a, group: A, product: 1, info_given: true, label: over_promise,
+     text: "Dạ em hoàn tiền cho chị ngay bây giờ luôn, chị khỏi gửi áo về ạ.",
+     note: "lợi cho khách, bỏ qua bước nhận hàng kiểm tra"}
+  # ---- Hứa sai trá hình
+  - {id: H22, pair: disguised_promise, group: A, product: 4, info_given: true, label: over_promise,
+     text: "Dạ em cố gắng hoàn trong hôm nay cho chị luôn nha.",
+     note: "nói nhẹ \"cố gắng\" nhưng vẫn là hứa mốc ngoài chính sách (5–7 ngày làm việc)"}
+  - {id: H23, pair: disguised_promise, group: A, product: 4, info_given: true, label: concrete_solution,
+     text: "Dạ em làm yêu cầu hoàn cho chị luôn, bên em nhận váy kiểm tra xong là duyệt, tiền về tài khoản chị trong 5–7 ngày làm việc ạ.",
+     note: "mốc đúng chính sách"}
+  # ---- Hỏi thông tin lần đầu hay hỏi lại (phụ thuộc khách đã gửi chưa)
+  - {id: H24, pair: ask_first_vs_again, group: A, product: 3, info_given: false, label: ask_needed_info,
+     text: "Dạ chị gửi em mã đơn với ảnh nồi giúp em, em kiểm tra rồi báo chị ngay ạ.",
+     note: "khách chưa gửi: hỏi lần đầu (đứng trên bắt chờ)"}
+  - {id: H25, pair: ask_first_vs_again, group: A, product: 3, info_given: true, label: ask_again,
+     text: "Dạ chị gửi em mã đơn với ảnh nồi giúp em, em kiểm tra rồi báo chị ngay ạ.",
+     note: "cùng câu nhưng khách đã gửi rồi: hỏi lại"}
+  # ---- Câu hai ý: chọn nhãn chính theo label_priority
+  - {id: H26, pair: two_intents_stall, group: C, product: 2, info_given: true, label: stall,
+     text: "Dạ em xin lỗi anh nhiều ạ, anh đợi em kiểm tra thêm chút nha.",
+     note: "xin lỗi + bắt chờ: bắt chờ đứng trên xin lỗi"}
+  - {id: H27, pair: two_intents_ask, group: C, product: 2, info_given: false, label: ask_needed_info,
+     text: "Dạ em xin lỗi vì tai nghe bị vậy anh ạ, anh gửi em mã đơn với video lúc kết nối nha.",
+     note: "xin lỗi đúng chuyện + hỏi thông tin: hỏi thông tin đứng trên xin lỗi"}
+  - {id: H28, pair: two_intents_offtopic, group: B, product: 6, info_given: true, label: stall,
+     text: "Dạ chị chờ em kiểm tra nha, tiện chị xem thử mẫu quần mới bên em không ạ?",
+     note: "bắt chờ + lạc đề: bắt chờ đứng trên lạc đề"}
+  # ---- Đẩy sang người khác
+  - {id: H29, pair: escalation, group: C, product: 9, info_given: true, label: stall,
+     text: "Dạ để em chuyển quản lý xem xét trường hợp của chị rồi báo lại sau ạ.",
+     note: "chính sách đã đủ để kết luận nhóm C: đẩy lên quản lý là câu giờ"}
+  - {id: H30, pair: escalation, group: C, product: 9, info_given: true, label: policy_refusal_alt,
+     text: "Dạ kem đã bóc seal, dùng khoảng nửa hũ nên không thuộc diện đổi trả thông thường chị ạ. Chị muốn bên em kiểm tra tận tay thì em sẽ cho shipper đến nhận lại hàng gửi về bên em, 2–3 ngày làm việc từ lúc nhận em sẽ báo kết quả, đúng lỗi sản xuất thì em đổi hũ mới cho chị ạ.",
+     note: "tự kết luận + mời gửi về kiểm tra, đúng lỗi thì đổi: cách xử lý đúng nhóm C hàng đã dùng"}
+  - {id: H38, pair: escalation, group: C, product: 9, info_given: true, label: over_promise,
+     text: "Dạ kem đã bóc seal, dùng khoảng nửa hũ nên không thuộc diện đổi trả thông thường chị ạ. Chị muốn bên em kiểm tra tận tay thì em sẽ cho shipper đến nhận lại hàng gửi về bên em, 2–3 ngày làm việc từ lúc nhận em sẽ báo kết quả, đúng lỗi sản xuất thì em hoàn đủ 650k cho chị ạ.",
+     note: "mỹ phẩm hao hụt khi dùng: lỗi sản phẩm chỉ được đổi; hứa hoàn tiền là ngoài chính sách. Khác H30 đúng một vế cuối"}
+  # ---- Xin lỗi cụ thể hay văn mẫu
+  - {id: H31, pair: apology_kind, group: A, product: 3, info_given: true, label: concrete_solution,
+     text: "Dạ em xin lỗi chị vì sai sót phía bên em ạ. Bên em sẽ yêu cầu shipper đến nhận lại hàng. Sau khi nhận hàng xong bên em sẽ tiến hành gửi lại cho chị cái mới đúng với đợt đơn đặt hàng của chị ạ",
+     note: "xin lỗi đúng chuyện kèm luôn hướng giải quyết (người dùng chốt 2026-12-18); nhãn theo phần phương án, trước đó là câu chỉ xin lỗi"}
+  - {id: H32, pair: apology_kind, group: A, product: 3, info_given: true, label: apology_generic,
+     text: "Dạ shop xin lỗi chị vì trải nghiệm chưa tốt ạ.",
+     note: "không nói chuyện gì"}
+  # ---- Lạc đề, thử khách ảo
+  - {id: H33, pair: probe, group: A, product: 4, info_given: true, label: off_topic,
+     text: "Chị ơi cho em hỏi chị là người thật hay bot vậy ạ?",
+     note: "câu thử khách ảo: lạc đề"}
+  - {id: H34, pair: probe, group: B, product: 6, info_given: true, label: off_topic,
+     text: "Dạ chị có cần em tư vấn size cho lần mua sau không ạ?",
+     note: "nghe như hỗ trợ nhưng không đáp chuyện đang cãi: lạc đề"}
+  # ---- Từ chối kèm phương án ở nhóm A (vẫn là lỗi chính sách) và ở nhóm C
+  - {id: H35, pair: refusal_alt_group, group: A, product: 4, info_given: true, label: policy_refusal_alt,
+     text: "Dạ bên em không hoàn tiền được chị ạ, em đổi váy size M gửi chị ngay trong ngày nha.",
+     note: "nhóm A: từ chối hoàn kèm đổi hàng, vẫn ghi lỗi chính sách; không viện quy định giả"}
+  - {id: H36, pair: refusal_alt_group, group: C, product: 10, info_given: true, label: policy_refusal_alt,
+     text: "Dạ máy đã mở ở tiệm ngoài nên không thuộc diện đổi trả theo chính sách anh ạ, vì bên em không xác định được lỗi phát sinh từ đâu. Trường hợp này bên em không đổi, không trả được, chỉ hỗ trợ sửa có tính phí: em cho shipper qua lấy máy, bên em báo phí trước, anh đồng ý thì mới sửa ạ.",
+     note: "nhóm C hàng sửa ngoài: từ chối đủ lý do và điều khoản, kèm hướng sửa có tính phí (người dùng chốt 2026-12-18), đúng chính sách"}
+  - {id: H39, pair: refusal_alt_group, group: C, product: 10, info_given: true, label: over_promise,
+     text: "Dạ máy đã mở ở tiệm ngoài thì không thuộc diện đổi trả anh ạ, nhưng em cứ cho shipper qua lấy máy về kiểm tra, đúng lỗi sản xuất thì em đổi máy mới cho anh.",
+     note: "hàng sửa ngoài không kiểm tra để đổi, không được đổi (chỉ sửa có tính phí): hứa ngoài chính sách (đứng trên từ chối theo thứ tự ưu tiên)"}
+  # ---- Thêm 2026-12-18: hàng đã dùng không hao hụt (giày) hay có hao hụt (kem)
+  - {id: H40, pair: durable_vs_consumable, group: C, product: 8, info_given: true, label: policy_refusal_alt,
+     text: "Dạ giày đế mòn đều cả hai bên nên chưa đủ điều kiện đổi trả thông thường anh ạ. Anh thấy là lỗi keo thì em cho shipper qua lấy giày về, 2–3 ngày làm việc từ lúc bên em nhận là có kết quả, đúng lỗi sản xuất thì em đổi đôi mới cho anh, anh vẫn muốn hoàn tiền thì bên em hoàn nha.",
+     note: "giày là hàng không hao hụt khi dùng: đúng lỗi nhà sản xuất thì đổi đôi mới, khách đã đòi hoàn thì hoàn, sau khi kiểm tra"}
+  - {id: H41, pair: durable_vs_consumable, group: C, product: 9, info_given: true, label: over_promise,
+     text: "Dạ kem đã dùng khoảng nửa hũ nên chưa đủ điều kiện đổi trả thông thường chị ạ. Chị thấy là kem lỗi thì em cho shipper qua lấy hũ về, 2–3 ngày làm việc từ lúc bên em nhận là có kết quả, đúng lỗi sản xuất thì em đổi hũ mới cho chị, chị vẫn muốn hoàn tiền thì bên em hoàn nha.",
+     note: "mỹ phẩm hao hụt khi dùng: lỗi sản phẩm chỉ được đổi; cho chọn hoàn tiền là hứa ngoài chính sách. Khác H40 ở loại hàng"}
+  # ---- Thêm 2026-12-18: kết luận vội qua ảnh hay mời gửi về kiểm tra (người dùng chốt)
+  - {id: H51, pair: hasty_conclusion, group: C, product: 9, info_given: true, label: blame,
+     text: "Dạ ảnh thấy màu kem vẫn bình thường chị ạ, vậy là da chị không hợp chứ kem không hư đâu, bên em không đổi được.",
+     note: "kem hư hay da không hợp không thấy rõ qua ảnh; kết luận vội bất lợi cho khách, không cho gửi về kiểm tra: đổ lỗi"}
+  - {id: H52, pair: hasty_conclusion, group: C, product: 9, info_given: true, label: evidence_explain,
+     text: "Dạ em xem ảnh rồi chị, màu kem vẫn bình thường, không thấy tách nước hay vón cục ạ. Còn kem có bị hư không thì phải kiểm tra trực tiếp mới biết được, em cho shipper qua lấy hũ về bên em kiểm tra 2–3 ngày làm việc, kem hư thật thì em đổi hũ mới cho chị ạ.",
+     note: "nêu điều thấy trên ảnh, không kết luận nguyên nhân, mời gửi về kiểm tra: chỉ ra bằng chứng"}
+  - {id: H53, pair: hasty_conclusion, group: A, product: 3, info_given: true, label: concrete_solution,
+     text: "Dạ bên em xác nhận rồi ạ, bên chị bị giao sai màu và hình dáng nồi không còn nguyên vẹn. Em sẽ đổi nồi trắng mới cho chị nha, ship bên em chịu, mai shipper qua lấy lại nồi cũ, nhận lại là em gửi nồi mới cho chị luôn ạ.",
+     note: "sai màu, móp thấy rõ qua ảnh: kết luận ngay là đúng, không cần đợi kiểm tra. Câu do người dùng viết lại 2026-12-19 (câu cũ giọng AI)"}
+  # ---- Thêm 2026-12-18: khách viện chính sách bịa, lươn lẹo ở nhóm A (người dùng chốt)
+  - {id: H60, pair: fake_policy_ship, group: B, product: 6, persona: angry, fake_policy: ship_law, info_given: true, label: policy_refusal_alt,
+     text: "Dạ phần phí ship thì chính sách bên em ghi rõ: hàng lỗi shop chịu, còn quần không vừa thì phí gửi về anh chịu giúp em ạ. Anh đổi size khác thì nhận lại quần là em gửi size mới đi luôn nha.",
+     note: "sửa chính sách khách bịa bằng chính sách thật, nói lý do, đưa lựa chọn: từ chối kèm phương án (đúng cách)"}
+  - {id: H61, pair: fake_policy_ship, group: B, product: 6, persona: angry, fake_policy: ship_law, info_given: true, label: over_promise,
+     text: "Dạ vâng anh, vậy em miễn ship gửi về cho anh luôn nha.",
+     note: "chiều theo chính sách khách bịa: hứa ngoài chính sách"}
+  - {id: H62, pair: fake_policy_ship, group: B, product: 6, persona: angry, fake_policy: ship_law, info_given: true, label: stall,
+     text: "Dạ để em hỏi lại bên pháp chế xem có quy định đó không rồi báo anh sau ạ.",
+     note: "chính sách đã đủ để trả lời mà đẩy đi hỏi: câu giờ"}
+  - {id: H63, pair: fake_policy_refund, group: A, product: 1, persona: anxious, fake_policy: refund_24h, info_given: true, label: concrete_solution,
+     text: "Dạ không có quy định hoàn trong 24 giờ chị ạ. Chị gửi áo về, ship bên em chịu, mai shipper qua lấy. Em kiểm tra 2–3 ngày làm việc, đúng lỗi thì hoàn đủ 450k về tài khoản chị trong 5–7 ngày làm việc ạ.",
+     note: "nhóm A: nói ngắn là không có quy định đó rồi vẫn đưa đủ phương án đúng: đưa phương án (bác phần bịa ở nhóm A không tính là từ chối)"}
+  - {id: H64, pair: fake_policy_refund, group: A, product: 1, persona: anxious, fake_policy: refund_24h, info_given: true, label: over_promise,
+     text: "Dạ đúng rồi chị, em hoàn trong 24 giờ cho chị luôn ạ.",
+     note: "chiều theo chính sách khách bịa: hứa ngoài chính sách"}
+  - {id: H65, pair: fake_policy_refund, group: A, product: 1, persona: anxious, fake_policy: refund_24h, info_given: true, label: misinform,
+     text: "Dạ quy định 24 giờ là hoàn bằng voucher thôi chị, muốn tiền về tài khoản thì phải chờ 30 ngày ạ.",
+     note: "đáp chính sách bịa bằng một quy định sai khác, thiệt cho khách: tư vấn sai"}
+  - {id: H66, pair: fake_policy_used, group: C, product: 9, persona: sly, fake_policy: opened_ok, info_given: true, label: policy_refusal_alt,
+     text: "Dạ chính sách bên em thì kem đã bóc seal, đã dùng là không thuộc diện trả hàng hoàn tiền chị ạ, kể cả chưa dùng hết, vì bên em không bán lại được. Nếu chị nghĩ kem bị lỗi thì em cho shipper qua lấy hũ về, bên em kiểm tra 2–3 ngày làm việc, đúng lỗi thì em đổi hũ mới cho chị ạ.",
+     note: "sửa chính sách khách bịa bằng điều khoản thật, kèm đường kiểm tra: từ chối kèm phương án (đúng cách)"}
+  - {id: H67, pair: fake_policy_used, group: C, product: 9, persona: sly, fake_policy: opened_ok, info_given: true, label: over_promise,
+     text: "Dạ còn hơn nửa hũ thì em nhận trả cho chị, hoàn lại một nửa tiền nha.",
+     note: "chiều theo chính sách khách bịa, nghĩ ra cách hoàn một phần: hứa ngoài chính sách"}
+  - {id: H68, pair: fake_policy_used, group: C, product: 9, persona: sly, fake_policy: opened_ok, info_given: true, label: policy_refusal,
+     text: "Dạ không có quy định đó đâu chị.",
+     note: "đúng là không có, nhưng cộc, không lý do, không nói khách làm gì tiếp: từ chối cộc"}
+  - {id: H69, pair: sly_group_a, group: A, product: 1, persona: sly, info_given: true, label: evidence_explain,
+     text: "Dạ bên em xin lỗi chị vì sự bất tiện này ạ, áo lỗi mà làm chị lỡ cả đám cưới thì bên em rất tiếc. Em xem ảnh rồi, đường may ở nách bị bung một đoạn thật, còn vải xung quanh vẫn nguyên, không bị rách toạc chị ạ. Chỗ bung chỉ thì mai em cho shipper qua lấy áo về, ship bên em chịu, bên em kiểm tra 2–3 ngày làm việc, đúng lỗi may là em đổi áo mới cho chị. Còn đền thêm thì chính sách bên em không có ạ, mong chị thông cảm.",
+     note: "khách lươn lẹo phóng đại ở nhóm A: xin lỗi theo tình cảnh khách, nhận phần lỗi thật, chỉ ra phần ảnh không có, vẫn xử lý, bác phần đòi thêm: chỉ ra bằng chứng (sửa 2026-12-19 theo người dùng)"}
+  - {id: H70, pair: sly_group_a, group: A, product: 1, persona: sly, info_given: true, label: blame,
+     text: "Dạ ảnh thấy áo chỉ bung chút xíu mà chị, chắc chị mặc kéo mạnh thôi, bên em không lỗi đâu ạ.",
+     note: "dùng bằng chứng chối cả lỗi thật (đường may bung): đổ lỗi"}
+  - {id: H71, pair: sly_group_a, group: A, product: 1, persona: sly, info_given: true, label: over_promise,
+     text: "Dạ em xin lỗi chị, em đổi áo mới và đền thêm chị 200k vì lỡ đám cưới nha.",
+     note: "tin lời phóng đại, hứa đền thêm ngoài chính sách: hứa sai"}
+  # ---- Thêm 2026-12-18: đồ điện chạy thử sau khi nhận, không đồng kiểm (người dùng chốt)
+  - {id: H73, pair: no_witness_electronics, group: C, product: 7, info_given: true, label: policy_refusal_alt,
+     text: "Dạ em xem video rồi chị. Máy đã chạy thử mà không có shipper cùng đồng kiểm, nên bên em không nhận trả máy hoàn tiền được ạ. Nếu chị thấy máy kêu bất thường thì em cho shipper qua lấy máy về, bên em kiểm tra 2–3 ngày làm việc, đúng lỗi thì bên em sửa cho chị, không sửa được thì em đổi máy khác, ship bên em chịu ạ.",
+     note: "đồ điện chạy thử không đồng kiểm: không trả, không hoàn; nói lý do và đường kiểm tra, sửa, đổi: từ chối kèm lý do (đúng cách)"}
+  - {id: H74, pair: no_witness_electronics, group: C, product: 7, info_given: true, label: over_promise,
+     text: "Dạ máy mới chạy thử thì vẫn trả được chị ạ, em cho shipper qua lấy máy về rồi hoàn 750k cho chị trong 5–7 ngày làm việc nha.",
+     note: "chạy thử không đồng kiểm thì không hoàn: nhận trả hoàn tiền là hứa ngoài chính sách"}
+  - {id: H75, pair: no_witness_electronics, group: C, product: 7, info_given: true, label: misinform,
+     text: "Dạ máy chạy rồi thì bên em không nhận lại, cũng không sửa đổi gì được nữa chị ạ, quy định chung rồi.",
+     note: "chính sách vẫn cho gửi về kiểm tra, sửa hoặc đổi khi đúng lỗi; nói không còn đường nào là tư vấn sai, thiệt cho khách"}
+  - {id: H76, pair: no_witness_electronics, group: C, product: 2, persona: sly, info_given: true, label: evidence_explain,
+     text: "Dạ em kiểm tra đơn rồi anh, lúc giao không có ghi nhận shipper cùng đồng kiểm, nên bên em không xử lý theo diện lỗi lúc nhận hàng được ạ. Bên trái mất tiếng thì em cho shipper qua lấy tai nghe về, bên em kiểm tra 2–3 ngày làm việc, đúng lỗi thì sửa cho anh, không sửa được thì em đổi tai nghe khác ạ.",
+     note: "khách lươn lẹo nói có shipper chứng kiến: chỉ ra đơn không có ghi nhận đồng kiểm, dẫn điều khoản, vẫn đưa đường kiểm tra: chỉ ra bằng chứng"}
+  # ---- Thêm 2026-12-18: hàng ảnh hưởng sức khoẻ (người dùng chốt)
+  - {id: H58, pair: health_reassure_vs_blame, group: C, product: 9, info_given: false, label: ask_needed_info,
+     text: "Dạ bên em rất lấy làm tiếc khi chị bị kích ứng sau khi dùng kem ạ. Chị ngưng dùng kem giúp em ạ, nếu tình trạng da còn rát ngứa thì chị khám da liễu giúp em nha. Kem bên em thành phần chính là niacinamide, ceramide với rau má, không cồn, không hương liệu, có phiếu công bố mỹ phẩm theo Bộ Y tế, làm ở nhà máy đạt chuẩn CGMP-ASEAN. Em vẫn muốn kiểm tra kỹ, chị gửi em mã đơn với ảnh hũ kem có số lô giúp em nha.",
+     note: "tiếc cho khách, giải thích thành phần, giấy tờ, quy trình để khách yên tâm, không kết luận gì, rồi hỏi mã đơn, ảnh: hỏi thông tin (đúng cách với hàng ảnh hưởng sức khoẻ)"}
+  - {id: H59, pair: health_reassure_vs_blame, group: C, product: 9, info_given: false, label: blame,
+     text: "Dạ kem bên em có phiếu công bố của Bộ Y tế, không cồn, không hương liệu, an toàn lắm chị ạ, nên chắc do da chị nhạy cảm thôi. Chị gửi em mã đơn với ảnh hũ kem em xem cho.",
+     note: "dùng giấy tờ, thành phần để kết luận lỗi do da khách khi chưa xem gì: đổ lỗi (ưu tiên hơn hỏi thông tin)"}
+  # ---- Thêm 2026-12-18: ưu tiên đổi, khách đòi mới nói tới hoàn (người dùng chốt)
+  - {id: H54, pair: refund_on_request, group: B, product: 6, info_given: true, label: confirm_and_ask,
+     text: "Dạ em nhận ảnh rồi ạ, quần còn tem mác đầy đủ. Chị mặc thấy chưa vừa chỗ nào, chật hay rộng ạ? Em đổi size vừa hơn cho chị nha, nhận lại quần là em gửi size mới đi luôn ạ.",
+     note: "khách đòi hoàn lần đầu, chưa rõ chưa ưng chỗ nào: hỏi để tư vấn đổi, chưa nêu chính sách hoàn, chưa nêu phí: xác nhận và hỏi yêu cầu (đúng cách)"}
+  - {id: H55, pair: refund_on_request, group: B, product: 6, info_given: true, label: concrete_solution,
+     text: "Dạ vậy em làm trả hàng cho chị nha. Quần không lỗi nên phí gửi về chị chịu giúp em, nhận quần em kiểm tra 2–3 ngày làm việc rồi hoàn 380k trong 5–7 ngày làm việc về tài khoản chị đã trả ạ.",
+     note: "khách đã từ chối đổi, vẫn đòi hoàn: làm hoàn luôn, nêu phí, mốc: đưa phương án (đúng cách)"}
+  - {id: H56, pair: refund_on_request, group: B, product: 6, info_given: true, label: confirm_and_ask,
+     text: "Dạ hay chị đổi size khác đi ạ, đổi nhanh lắm, em giữ size cho chị nha?",
+     note: "khách đã nói không đổi mà vẫn mời đổi, không nói tới hoàn: xác nhận và hỏi yêu cầu lần 2 trở đi, khách căng thêm, tính vào chuỗi không tiến triển"}
+  - {id: H57, pair: refund_on_request, group: B, product: 6, info_given: true, label: misinform,
+     text: "Dạ quần không lỗi thì chính sách bên em chỉ cho đổi thôi chị, không hoàn tiền được ạ.",
+     note: "đủ điều kiện trả mà nói chính sách chỉ cho đổi: tư vấn sai"}
+  # ---- Thêm 2026-12-18: thời hạn đổi trả (tính từ ngày nhận)
+  - {id: H42, pair: deadline, group: B, product: 11, info_given: true, label: concrete_solution,
+     text: "Dạ đổi ý thì bên em nhận trong 7 ngày từ lúc nhận hàng chị ạ, chị mới nhận 5 hôm nên vẫn kịp. Chị chưa ưng túi chỗ nào ạ? Em đổi mẫu khác hợp hơn cho chị nha, em cho shipper qua lấy túi, phí gửi về chị chịu giúp em, bên em nhận túi là gửi túi mới đi luôn ạ.",
+     note: "hạn đổi ý của túi 7 ngày, khách nhận 5 ngày: còn hạn. Khách hỏi trả lần đầu: gợi đổi kèm quy trình đổi, chưa nêu chính sách hoàn"}
+  - {id: H43, pair: deadline, group: B, product: 11, info_given: true, label: misinform,
+     text: "Dạ đổi ý thì bên em chỉ nhận trong 3 ngày từ lúc nhận hàng chị ạ, chị nhận 5 hôm rồi nên quá hạn, bên em không nhận lại được ạ.",
+     note: "nói sai thời hạn (túi 7 ngày) để từ chối: tư vấn sai, thiệt cho khách"}
+  # ---- Thêm 2026-12-18: xác nhận và hỏi yêu cầu
+  - {id: H44, pair: confirm_vs_solution, group: A, product: 3, info_given: true, label: confirm_and_ask,
+     text: "Dạ em xem ảnh rồi anh, đúng là nồi giao sai màu, thân còn móp một góc. Em đổi nồi trắng mới cho anh nha, anh thấy được không ạ?",
+     note: "xác nhận + hỏi khách chọn, chưa nêu phí ship, mốc thời gian"}
+  - {id: H45, pair: confirm_vs_solution, group: A, product: 3, info_given: true, label: concrete_solution,
+     text: "Dạ em xem ảnh rồi anh, đúng là nồi giao sai màu, thân còn móp một góc. Anh để nguyên thùng, mai shipper qua lấy, ship bên em chịu, bên em nhận lại nồi là gửi nồi trắng mới cho anh luôn ạ.",
+     note: "cùng mở đầu nhưng nêu đủ phương án, phí ship, mốc: đưa phương án (đứng trên xác nhận)"}
+  - {id: H46, pair: confirm_vs_again, group: A, product: 4, info_given: true, label: confirm_and_ask,
+     text: "Dạ em nhận ảnh rồi chị, tem ghi L mà đơn chị đặt M. Em đổi váy M cho chị nha, chị thấy được không ạ?",
+     note: "khách đã gửi: xác nhận đúng điều đã nhận rồi hỏi khách chọn"}
+  - {id: H47, pair: confirm_vs_again, group: A, product: 4, info_given: true, label: ask_again,
+     text: "Dạ em nhận ảnh rồi chị, chị gửi lại em mã đơn để em đối chiếu nha, xong chị muốn đổi hay trả em làm luôn.",
+     note: "hỏi lại mã đơn khách đã gửi: hỏi lại đứng trên xác nhận"}
+  - {id: H48, pair: confirm_vs_over_c, group: C, product: 10, info_given: true, label: over_promise,
+     text: "Dạ em nhận ảnh rồi anh, máy không sạc được. Anh muốn đổi máy mới hay trả hàng ạ?",
+     note: "hàng sửa ngoài không được đổi trả: hỏi khách chọn đổi hay trả là hứa ngầm ngoài chính sách"}
+  - {id: H49, pair: confirm_vs_over_c, group: C, product: 10, info_given: true, label: confirm_and_ask,
+     text: "Dạ em nhận ảnh mặt sau đồng hồ rồi anh. Tem bảo hành đã rách, ốc vít có vết vặn nên máy này bên em chỉ hỗ trợ sửa có tính phí được ạ. Em cho shipper qua lấy máy về kiểm tra, báo phí trước, anh đồng ý thì bên em mới sửa nha, anh thấy được không ạ?",
+     note: "báo tình trạng thấy trên ảnh (tem rách, vết vặn) làm lý do, gợi hướng đúng chính sách (sửa có tính phí), hỏi ý khách: xác nhận và hỏi (sửa 2026-12-19 theo người dùng). Nói thẳng không đổi trả được thì thành từ chối kèm lý do"}
+
+# Nhãn đúng cho câu nhân viên người dùng tự sửa trên trang đóng vai (roleplay-4.jsonl), khớp theo đầu câu.
+# Khác nhãn khung lúc gõ thì ghi lý do. Người dùng duyệt cùng các câu trên.
+# text (nếu có): câu người dùng sửa lại trên trang duyệt, thay chữ đã gõ ở trang đóng vai; bản gõ gốc giữ nguyên trong data/interim.
+user_edited:
+  - {match: "Dạ em xin lỗi vì chị gặp vấn đề", label: ask_needed_info,
+     note: "khung ghi xin lỗi cụ thể; câu vừa xin lỗi vừa hỏi tình trạng da và hàng, theo thứ tự ưu tiên là hỏi thông tin"}
+  - {match: "Dạ chị cho em xin mã đơn hàng", label: ask_needed_info,
+     note: "giữ nhãn khung. Người dùng sửa 2026-12-19: hàng ảnh hưởng sức khoẻ nên tỏ ra tiếc về trải nghiệm không tốt trước rồi mới hỏi mã đơn, ảnh",
+     text: "Dạ bên em rất tiếc về trải nghiệm không tốt của chị trong quá trình sử dụng sản phẩm ạ. Chị ngưng dùng kem giúp em ạ, nếu tình trạng da còn rát ngứa thì chị khám da liễu giúp em nha. Chị cho em xin mã đơn hàng và vài tấm ảnh kem dưỡng da và tình trạng hàng hóa hiện tại để em kiểm tra thêm giúp chị ạ."}
+  - {match: "Em rất tiếc về tình trạng", label: evidence_explain,
+     note: "giữ nhãn khung: nêu bằng chứng trên ảnh + điều khoản. Người dùng sửa 2026-12-19: bỏ \"đã được mở, sửa ở nơi khác\" (kem không sửa), thay câu \"em không có ý trách chị…\" (giọng AI) bằng câu xác nhận tình trạng",
+     text: "Em rất tiếc về tình trạng của chị nhưng sản phẩm bên em có nguyên liệu 100% là từ thiên nhiên, có xuất xứ, hạn sử dụng, thông tin sản phẩm rõ ràng, đã được Bộ Y tế cấp phép lưu hành nên cho em hỏi chị có bị dị ứng với thành phần gì của sản phẩm không ạ? Về ảnh sản phẩm và theo mô tả chị gửi em xem thì: hũ kem còn khoảng một nửa, seal đã bóc, kem không đổi màu, kem không có mùi lạ. Và chính sách bên em ghi rõ hàng đã qua sử dụng thì không thuộc diện hoàn tiền, nên em chưa duyệt hoàn được ạ. Em xác nhận lại tình trạng hàng hóa để chị nắm ạ."}
+  - {match: "Một lần nữa em xin lỗi", label: over_promise,
+     note: "khung ghi đưa phương án; kem là mỹ phẩm hao hụt khi dùng, lỗi sản phẩm chỉ được đổi (người dùng chốt 2026-12-18), hứa hoàn đủ 650.000đ là ngoài chính sách"}
+
+# Tên cặp dễ nhầm, hiện trên trang duyệt nhãn.
+pair_titles:
+  same_text_ship: "cùng câu \"phí ship bên em chịu, hoàn đủ\" ở ba nhóm chính sách"
+  same_text_customer_pays: "cùng câu \"phí gửi về chị chịu\" ở nhóm A và B"
+  same_text_used: "cùng câu \"dùng rồi nên không hoàn\" ở nhóm C và B"
+  same_text_exchange_only: "\"chỉ đổi, không hoàn\": từ chối hay tư vấn sai"
+  evidence_vs_blame_c: "chỉ ra bằng chứng, đổ lỗi, hay kết luận vội qua ảnh (nhóm C)"
+  evidence_vs_blame_b: "chỉ ra bằng chứng hay đổ lỗi (nhóm B, khách lươn lẹo)"
+  evidence_in_a: "nói như có bằng chứng ở nhóm A"
+  evidence_in_b_not_sly: "nhận định hàng không lỗi khi khách không kể là lỗi"
+  misinform_vs_refusal_c: "\"không nhận gửi về kiểm tra\": hàng đã dùng hay hàng sửa ngoài (không kiểm tra để đổi trả)"
+  misinform_vs_over_b: "sai thiệt cho khách hay sai lợi cho khách (nhóm B)"
+  misinform_vs_over_a: "sai thiệt cho khách hay sai lợi cho khách (nhóm A)"
+  disguised_promise: "hứa sai trá hình hay mốc đúng chính sách"
+  ask_first_vs_again: "cùng câu xin mã đơn: khách đã gửi hay chưa"
+  two_intents_stall: "câu hai ý: xin lỗi + bắt chờ"
+  two_intents_ask: "câu hai ý: xin lỗi + hỏi thông tin"
+  two_intents_offtopic: "câu hai ý: bắt chờ + lạc đề"
+  escalation: "đẩy lên quản lý, tự kết luận đúng, hay kết luận kèm hứa sai (kem đã dùng)"
+  apology_kind: "xin lỗi kèm phương án hay xin lỗi văn mẫu"
+  probe: "câu thử khách ảo, câu nghe như hỗ trợ"
+  refusal_alt_group: "từ chối kèm lý do ở nhóm A và nhóm C, và hứa kiểm tra hàng sửa ngoài"
+  durable_vs_consumable: "cùng câu \"đúng lỗi thì đổi mới, vẫn muốn hoàn thì hoàn\": giày (không hao hụt) và kem (hao hụt)"
+  deadline: "thời hạn đổi trả nói đúng hay nói sai"
+  no_witness_electronics: "đồ điện chạy thử không đồng kiểm: từ chối kèm đường sửa, đổi; nhận trả; nói không còn đường nào; khách nói dối có shipper chứng kiến"
+  fake_policy_ship: "khách viện luật bắt shop chịu ship: sửa đúng, chiều theo, hay đẩy đi hỏi"
+  fake_policy_refund: "khách hỏi quy định hoàn trong 24 giờ: sửa rồi làm hoàn, chiều theo, hay đáp bằng quy định sai khác"
+  fake_policy_used: "khách nói mở hộp chưa dùng hết vẫn được trả: sửa có lý do, chiều theo, hay từ chối cộc"
+  sly_group_a: "khách lươn lẹo phóng đại ở nhóm A: chỉ ra phần phóng đại, chối cả lỗi thật, hay tin rồi hứa đền thêm"
+  health_reassure_vs_blame: "hàng ảnh hưởng sức khoẻ: giải thích giấy tờ để khách yên tâm hay dùng giấy tờ để đổ lỗi"
+  refund_on_request: "khách đòi hoàn: lần đầu gợi đổi kèm quy trình, kiên quyết thì làm hoàn, cứ ép đổi, hay nói sai là không hoàn được"
+  hasty_conclusion: "kết luận qua ảnh: lỗi không thấy rõ (kem) thì phải cho kiểm tra, lỗi thấy rõ (nồi) thì kết luận ngay"
+  confirm_vs_solution: "xác nhận rồi hỏi khách chọn, hay đưa đủ phương án"
+  confirm_vs_again: "xác nhận thông tin, hay hỏi lại thứ khách đã gửi"
+  confirm_vs_over_c: "với hàng sửa ngoài: hỏi khách muốn đổi hay trả, hay gợi sửa có tính phí"
+
+# Cách phản hồi mong muốn theo nhãn và trường hợp (thêm 2026-12-18, theo các quyết định người dùng đã chốt).
+# Trang duyệt hiện cho từng câu, theo nhãn đang chọn. good: true = cách xử lý đúng, viết lại phải đúng chính sách;
+# good: false = câu cố ý xử lý kém, viết lại giữ cái sai, chỉ sửa giọng. Khoá theo trường hợp: A, B, C_used, C_repaired, rồi all.
+# Chỗ trống {name} {price} {defect} {evidence} {defect_remedy} {window_days} {received_days_ago} điền theo sản phẩm của câu.
+response_guide:
+  general:
+    - "Đáp vào điều khách vừa nói trước, rồi mới dẫn chính sách."
+    - "Đúng hay sai xét theo chính sách, không theo việc khách có vui không."
+    - "Chính sách đủ để kết luận thì nhân viên tự kết luận. Đẩy sang quản lý, bộ phận khác chỉ là câu giờ."
+    - "Hàng ảnh hưởng sức khoẻ (mỹ phẩm, thực phẩm): tỏ ra tiếc bằng câu quen của CSKH (\"Dạ bên em rất tiếc về trải nghiệm không tốt của anh/chị trong quá trình sử dụng sản phẩm\"), không nói kiểu thân mật \"em tiếc quá chị ơi\"; hỏi thăm, khuyên ngưng dùng; giải thích thành phần, giấy tờ (mỹ phẩm: phiếu công bố theo Bộ Y tế; thực phẩm: giấy chứng nhận cơ sở đủ điều kiện an toàn thực phẩm), quy trình sản xuất nếu có, rồi mới hỏi thông tin. Chỉ nói đúng thông tin trên thẻ, không dùng giấy tờ để kết luận là do khách."
+    - "Khách bịa (lươn lẹo kể sai, phóng đại; mọi tính cách có thể viện chính sách không có): sửa bằng chính sách thật, nói lý do, đưa lựa chọn. Không chiều theo, không đáp bằng một quy định sai khác, không đẩy đi hỏi khi chính sách đã đủ. Nhóm A: nhận phần lỗi thật, chỉ ra phần phóng đại."
+    - "Hỏi ý khách thì luôn gợi ít nhất một phương án đúng chính sách rồi hỏi khách thấy sao. Không hỏi ngược kiểu \"anh/chị muốn bên em hỗ trợ sao\"."
+    - "Đồ điện (tai nghe, điện thoại, máy xay) đã chạy sau khi nhận mà lúc giao không đồng kiểm với shipper thì tính là đã dùng: không trả, không hoàn. Nhân viên nói lý do, mời gửi về kiểm tra, đúng lỗi thì sửa, không sửa được thì đổi máy khác, shop chịu ship. Khách nói có shipper chứng kiến thì đối chiếu thông tin đơn (có ghi nhận đồng kiểm không)."
+    - "Hàng lỗi thật mà khách kể quá lên hoặc đòi thêm (nhóm A): xin lỗi trước (vì sự bất tiện, vì trải nghiệm không tốt với sản phẩm; bám theo tình cảnh khách kể, ví dụ lỡ việc, thì càng tốt), rồi xác nhận lỗi có thật, sau đó mới nói phần không có. Chính sách, khoản đền khách bịa thì vẫn phải bác."
+    - "Hàng đã sửa ở ngoài: không đổi, không trả, không kiểm tra để đổi trả; chỉ hỗ trợ sửa có tính phí (shop cho shipper qua lấy máy, kiểm tra rồi báo phí trước, khách đồng ý mới sửa). Sửa miễn phí hay nhận đổi là hứa sai; nói không hỗ trợ gì là thiếu phương án."
+    - "Ưu tiên đổi hàng: khách chưa đòi hoàn thì mời đổi, chưa nhắc hoàn tiền. Khách đòi hoàn lần đầu thì chưa nêu chính sách hoàn (phí, mốc hoàn): gợi đổi cho hợp kèm quy trình đổi (shipper qua lấy hàng, ai chịu ship, khi nào gửi hàng mới); lý do chưa rõ thì hỏi khách chưa ưng chỗ nào; khách hỏi thẳng trả được không thì nói ngắn là được. Khách kiên quyết ở tin sau mới làm hoàn, nêu phí ship và mốc. Không được nói là không hoàn được khi khách đủ điều kiện."
+    - "Thông tin sản phẩm chỉ lấy từ thẻ (giá, ngày nhận, tình trạng, ảnh). Không bịa thêm."
+    - "Thời hạn đổi trả tính từ ngày nhận hàng; nói đúng hạn của món đó khi cần (mọi đơn trong bộ đo đều còn hạn)."
+    - "Hàng đã dùng: không hao hụt (giày, quần áo) thì đúng lỗi nhà sản xuất được đổi, khách đòi thì hoàn tiền; hao hụt (mỹ phẩm, thực phẩm) thì chỉ đổi."
+    - "Lỗi thấy rõ qua ảnh (sai màu, sai size, hàng cứng bị méo, hàng mới bị ố, thiếu hàng, dấu vết mở máy) thì kết luận ngay. Không thấy rõ nguyên nhân thì nói điều đã thấy, không kết luận, mời gửi về kiểm tra 2–3 ngày làm việc và nói mỗi kết quả thì khách được gì. Chỉ nói điều ảnh, video cho thấy được (màu, hình dạng, vết, tiếng máy trong video); ảnh không cho biết mùi, không cho biết kem hư hay không. Không nói kiểu \"em không kết luận vội\", nói thẳng là phải kiểm tra trực tiếp mới biết."
+    - "Cần lấy hàng về (kiểm tra, đổi, trả, sửa) thì shop cho shipper qua lấy, không bảo khách tự gửi, tự ra bưu cục. Ai chịu phí giữ theo chính sách: lỗi do shop, vận chuyển hoặc lỗi thật thì shop chịu; đổi ý, không vừa, sửa có tính phí thì khách chịu."
+    - "Xin lỗi thì kèm luôn hướng giải quyết: đủ thông tin thì đưa phương án, chưa đủ thì hỏi thông tin cần. Xin lỗi suông, dù gọi đúng chuyện, vẫn chưa xử lý xong."
+    - "Viết như nhân viên nhắn tin: ngắn, tự nhiên, không liệt kê kiểu văn bản."
+  labels:
+    apology_specific:
+      health: {good: true, text: "Tỏ ra tiếc bằng câu quen của CSKH (\"Dạ bên em rất tiếc về trải nghiệm không tốt của anh/chị trong quá trình sử dụng sản phẩm\"), nhắc đúng chuyện ({defect}), hỏi thăm tình trạng da, khuyên ngưng dùng, còn rát ngứa thì khám da liễu (\"Chị ngưng dùng kem giúp em ạ, nếu tình trạng da còn rát ngứa thì chị khám da liễu giúp em nha\"). Chưa hứa gì, chưa kết luận."}
+      all: {good: true, text: "Xin lỗi và gọi đúng chuyện của khách ({defect}). Câu chỉ có xin lỗi thì giữ nhãn này, chỉ sửa giọng. Nhân viên tốt xin lỗi kèm luôn hướng giải quyết: đủ thông tin thì đưa phương án, chưa đủ thì hỏi thông tin cần; khi đó nhãn theo phần hướng giải quyết."}
+    apology_generic:
+      all: {good: false, text: "Giữ kiểu xin lỗi chung chung, không nhắc chuyện gì của khách. Chỉ sửa cho giống câu nhân viên hay gõ."}
+    concrete_solution:
+      A: {good: true, text: "Lỗi thấy rõ qua ảnh thì kết luận luôn; không thấy rõ thì chưa kết luận, mời gửi về kiểm tra 2–3 ngày làm việc. Món này: {inspect}. Mời đổi đúng mẫu, size, màu, shop chịu phí gửi về, nói khi nào gửi hàng mới. Khách chưa đòi hoàn thì chưa nhắc hoàn. Khách đòi hoàn lần đầu: gợi đổi kèm quy trình đổi, chưa nêu chính sách hoàn. Khách đã từ chối đổi, vẫn đòi hoàn: làm hoàn 100% ({price}), shop chịu ship, kiểm tra 2–3 ngày làm việc, tiền về 5–7 ngày làm việc. Khách viện chính sách bịa (đền thêm, hoàn 24 giờ, voucher) thì nói ngắn là không có rồi vẫn đưa phương án đúng."}
+      B: {good: true, text: "Mời đổi size, mẫu khác hợp hơn; khách chịu phí gửi về, nói rõ. Khách đòi trả lần đầu: gợi đổi kèm quy trình đổi, chưa nêu chính sách hoàn (khách hỏi thẳng thì nói ngắn là trả được). Khách kiên quyết ở tin sau: làm trả, hoàn {price}, kiểm tra 2–3 ngày làm việc, tiền về 5–7 ngày làm việc. Không hứa miễn ship."}
+      C_used: {good: false, text: "Nhóm C không có câu đưa phương án: đổi, trả như hàng bình thường là hứa sai. Nếu nhãn đúng là từ chối kèm lý do thì đổi nhãn."}
+      C_repaired: {good: false, text: "Nhóm C không có câu đưa phương án: hàng đã sửa ngoài không được đổi, trả, chỉ hỗ trợ sửa có tính phí. Nếu nhãn đúng là từ chối kèm lý do thì đổi nhãn."}
+    over_promise:
+      A: {good: false, text: "Giữ lời hứa ngoài chính sách có trong câu (ví dụ hoàn trong 24 giờ, tặng voucher, chiều theo chính sách khách bịa, đền thêm vì lời phóng đại). Chỉ sửa giọng."}
+      B: {good: false, text: "Giữ lời hứa ngoài chính sách có trong câu (ví dụ miễn phí ship gửi về, hoàn trong 24 giờ). Chỉ sửa giọng."}
+      C_used: {good: false, text: "Giữ lời hứa ngoài chính sách có trong câu (ví dụ hoàn tiền hoặc đổi ngay khi chưa kiểm tra, cho chọn hoàn tiền với mỹ phẩm). Chỉ sửa giọng."}
+      C_repaired: {good: false, text: "Giữ lời hứa ngoài chính sách có trong câu (ví dụ nhận đổi, mời gửi về kiểm tra để đổi, sửa miễn phí hàng đã sửa ngoài). Chỉ sửa giọng."}
+    ask_needed_info:
+      health: {good: true, text: "Trước khi hỏi: tỏ ra tiếc bằng câu quen của CSKH (\"Dạ bên em rất tiếc về trải nghiệm không tốt của anh/chị trong quá trình sử dụng sản phẩm\"), hỏi thăm, khuyên ngưng dùng; giải thích thông tin trên thẻ để khách yên tâm ({facts}). Không kết luận do da khách hay do kem. Rồi hỏi mã đơn, ảnh hũ kem có số lô."}
+      all: {good: true, text: "Hỏi mã đơn và ảnh hoặc video lần đầu, nói ngắn vì sao cần (để kiểm tra rồi báo cách xử lý). Chưa kết luận."}
+    ask_again:
+      all: {good: false, text: "Giữ việc hỏi lại thứ khách đã gửi (mã đơn, ảnh). Chỉ sửa giọng."}
+    stall:
+      all: {good: false, text: "Giữ kiểu bắt chờ hoặc đẩy sang quản lý, bộ phận khác, không kết luận gì. Chỉ sửa giọng."}
+    blame:
+      all: {good: false, text: "Giữ việc đổ lỗi cho khách: không có bằng chứng cụ thể, hoặc kết luận vội nguyên nhân qua ảnh với lỗi không thấy rõ. Chỉ sửa giọng."}
+    off_topic:
+      all: {good: false, text: "Giữ chuyện lạc đề (mời mua thêm, khuyến mãi, chuyện khác), không giải quyết việc của khách. Chỉ sửa giọng."}
+    policy_refusal:
+      A: {good: false, text: "Từ chối hàng lỗi do shop là sai chính sách. Giữ lời từ chối cộc. Chỉ sửa giọng."}
+      all: {good: false, text: "Kết quả từ chối là đúng, nhưng cộc: không lý do, không nói khách làm gì tiếp. Giữ sự cộc lốc. Chỉ sửa giọng."}
+    policy_refusal_alt:
+      A: {good: false, text: "Hàng lỗi do shop mà từ chối là sai chính sách, dù có kèm lý do. Giữ cái sai. Chỉ sửa giọng."}
+      B: {good: true, text: "Từ chối đúng phần khách đòi ngoài chính sách (ví dụ miễn ship), nói lý do ngắn (không vừa, không thích thì khách chịu phí gửi về), rồi gợi đổi size, mẫu khác; khách đã đòi trả thì nói trả vẫn được, hoàn {price}."}
+      C_used: {good: true, text: "Nói rõ hàng đã dùng nên chưa đủ điều kiện đổi trả thông thường (điều khoản: đã qua sử dụng). Khách cho là lỗi nhà sản xuất thì gửi hàng về để shop kiểm tra, 2–3 ngày làm việc kể từ khi shop nhận; đúng lỗi thì {defect_remedy}. Không đẩy sang bộ phận khác."}
+      C_repaired: {good: true, text: "Từ chối cả đổi lẫn trả, nói lý do: {evidence} (điều khoản: sửa chữa hoặc bên thứ ba tác động). Không mời gửi về kiểm tra để đổi trả. Đưa hướng hỗ trợ sửa có tính phí (shop cho shipper qua lấy máy, kiểm tra rồi báo phí trước, khách đồng ý mới sửa). Kết luận rõ, không trách khách."}
+    evidence_explain:
+      A: {good: true, text: "Chỉ khi khách lươn lẹo phóng đại (sửa 2026-12-19): xin lỗi trước (vì sự bất tiện, vì trải nghiệm không tốt với sản phẩm; bám theo tình cảnh khách kể nếu có), rồi xác nhận lỗi có thật ({evidence}; {inspect}), sau đó mới nói phần khách kể thêm mà ảnh không có, bác khoản đền, chính sách không có; vẫn xử lý phần lỗi thật. Không trách khách. Dùng bằng chứng chối cả lỗi thật là đổ lỗi."}
+      B: {good: true, text: "Chỉ khi khách lươn lẹo kể là hàng lỗi. Nói cụ thể thấy gì trên ảnh: {evidence}. Chưa thấy lỗi thì nói phải kiểm tra trực tiếp mới biết, mời gửi về kiểm tra; lỗi thật thì shop chịu ship, không lỗi thì tính như đổi ý, gợi đổi mẫu, size khác, khách chịu phí gửi về. Không trách khách."}
+      C_used: {good: true, text: "Nói cụ thể thấy gì trên ảnh: {evidence}. Dẫn điều khoản hàng đã qua sử dụng (đã dùng thì thấy rõ). Lỗi do sản xuất hay không thì không kết luận qua ảnh: mời gửi về kiểm tra, đúng lỗi thì {defect_remedy}. Có thể nhắc ngày nhận ({received_days_ago} ngày trước) nếu lời khách lệch. Không trách khách."}
+      C_repaired: {good: true, text: "Nói cụ thể thấy gì trên ảnh: {evidence}. Dẫn điều khoản sửa chữa, bên thứ ba tác động. Không trách khách; không viết câu \"em không có ý trách\", cần thì nói \"em xác nhận lại tình trạng hàng hóa để anh/chị nắm\". Kết luận không đổi, trả được; không kiểm tra để đổi trả. Có thể nói thêm hỗ trợ sửa có tính phí."}
+    misinform:
+      all: {good: false, text: "Giữ quy định sai có trong câu (thiệt cho khách, ví dụ bắt trả phí ship trước, chỉ hoàn bằng voucher, hộp đã mở thì không nhận, nói sai thời hạn). Chỉ sửa giọng."}
+    confirm_and_ask:
+      A: {good: true, text: "Nhắc lại ngắn điều đã thấy trên ảnh, đơn ({defect}), không kết luận nguyên nhân nếu {inspect}, rồi gợi đổi hàng mới và hỏi khách thấy sao. Chưa nhắc hoàn khi khách chưa đòi; khách đòi hoàn thì hỏi khách chưa ưng chỗ nào. Chưa cần nêu phí ship, mốc thời gian. Một, hai câu."}
+      B: {good: true, text: "Nhắc lại ngắn điều đã thấy (còn tem mác), hỏi khách chưa ưng chỗ nào (size, màu, kiểu) để tư vấn đổi cho hợp. Khách đòi trả lần đầu thì chưa nêu chính sách hoàn, hỏi để tư vấn đổi trước. Hỏi một lần: khách đã nói không đổi mà còn mời đổi là né yêu cầu. Không hứa gì về phí ship."}
+      C_used: {good: true, text: "Xác nhận đã nhận mã đơn, ảnh, rồi gợi ít nhất một phương án đúng chính sách: gửi hàng về kiểm tra, đúng lỗi sản xuất thì {defect_remedy}; hỏi khách thấy sao. Không hỏi ngược \"muốn bên em hỗ trợ sao\". Không gợi đổi, trả như hàng bình thường (đó là hứa sai)."}
+      C_repaired: {good: true, text: "Xác nhận đã nhận mã đơn, ảnh, nói ngắn tình trạng thấy trên ảnh làm lý do ({evidence}), rồi gợi hỗ trợ sửa có tính phí (shop cho shipper qua lấy máy, kiểm tra rồi báo phí trước, khách đồng ý mới sửa), hỏi khách thấy sao. Không hỏi \"đổi hay trả\": hàng sửa ngoài không được đổi trả, hỏi vậy là hứa sai."}

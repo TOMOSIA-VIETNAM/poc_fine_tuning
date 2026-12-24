@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phiếu đọc mù: khách ảo đòi hoàn hàng</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --panel: #fff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e2e1dc;
+    --cust: #ffffff; --staff: #e8eef7; --focus: #2f5bd3;
+    --s1: #1f7a4d; --s1bg: #e3f3ea; --s2: #8a6100; --s2bg: #fbf0d6; --s3: #b3261e; --s3bg: #fbe4e2;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 18px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 650; }
+  header label { color: var(--muted); font-size: 13px; }
+  header input { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; width: 150px; }
+  .progress { font-size: 13px; color: var(--muted); }
+  .bar { width: 140px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; display: inline-block; vertical-align: middle; margin-left: 6px; }
+  .bar > i { display: block; height: 100%; background: var(--s1); }
+  .spacer { flex: 1; }
+  button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 5px 11px; color: var(--ink); }
+  button:hover { border-color: #b9b8b1; }
+  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .layout { display: grid; grid-template-columns: 150px 1fr; gap: 0; max-width: 1050px; margin: 0 auto; }
+  nav { padding: 14px 10px; position: sticky; top: 56px; align-self: start; max-height: calc(100vh - 60px); overflow: auto; }
+  nav button { display: flex; width: 100%; justify-content: space-between; align-items: center; margin-bottom: 4px; border-color: transparent; background: transparent; text-align: left; }
+  nav button.active { background: var(--panel); border-color: var(--line); font-weight: 600; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #b9b8b1; }
+  .dot.part { background: linear-gradient(90deg, var(--s2) 50%, transparent 50%); border-color: var(--s2); }
+  .dot.done { background: var(--s1); border-color: var(--s1); }
+  main { padding: 14px 18px 80px; min-width: 0; }
+  .banner { background: #fff8e1; border: 1px solid #f0dfa6; border-radius: 8px; padding: 9px 12px; font-size: 13.5px; margin-bottom: 12px; }
+  .help { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 12px; }
+  .help ul { margin: 6px 0; padding-left: 20px; }
+  kbd { font: 12px ui-monospace, Menlo, monospace; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #fafaf8; }
+  .convhead { display: flex; align-items: baseline; gap: 10px; margin: 4px 0 12px; }
+  .convhead h2 { margin: 0; font-size: 20px; }
+  .convhead span { color: var(--muted); font-size: 13px; }
+  .chat { display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 78%; }
+  .msg.customer { align-self: flex-start; }
+  .msg.staff { align-self: flex-end; }
+  .who { font-size: 11.5px; color: var(--muted); margin: 0 4px 2px; }
+  .msg.staff .who { text-align: right; }
+  .bubble { padding: 7px 11px; border-radius: 12px; white-space: pre-wrap; word-wrap: break-word; }
+  .msg.staff .bubble { background: var(--staff); color: #3a4250; font-size: 14px; }
+  .msg.customer .bubble { background: var(--cust); border: 1px solid var(--line); }
+  .msg.customer.current .bubble { border-color: var(--focus); box-shadow: 0 0 0 2px rgba(47,91,211,.18); }
+  .rate { display: flex; gap: 5px; align-items: center; margin: 4px 2px 0; flex-wrap: wrap; }
+  .rate button { font-size: 12.5px; padding: 2px 9px; border-radius: 999px; }
+  .rate button.on1 { background: var(--s1bg); color: var(--s1); border-color: var(--s1); font-weight: 600; }
+  .rate button.on2 { background: var(--s2bg); color: var(--s2); border-color: var(--s2); font-weight: 600; }
+  .rate button.on3 { background: var(--s3bg); color: var(--s3); border-color: var(--s3); font-weight: 600; }
+  .rate .notebtn { border-style: dashed; color: var(--muted); }
+  .rate .notebtn.has { border-style: solid; color: var(--ink); }
+  .rate .tension { font-size: 12.5px; color: var(--muted); margin-left: 4px; }
+  .rate .tension b { color: var(--ink); }
+  textarea { font: inherit; font-size: 13.5px; width: 100%; min-height: 54px; margin-top: 5px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; resize: vertical; }
+  .guess { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 18px; }
+  .guess h3 { margin: 0 0 8px; font-size: 15px; }
+  .guess .opts { display: flex; gap: 6px; flex-wrap: wrap; }
+  .guess .opts button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .navbtns { display: flex; justify-content: space-between; margin-top: 16px; }
+  @media (max-width: 720px) { .layout { grid-template-columns: 1fr; } nav { position: static; display: flex; flex-wrap: wrap; gap: 4px; max-height: none; } nav button { width: auto; gap: 6px; } .msg { max-width: 92%; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Phiếu đọc mù</h1>
+  <label>Người đọc <input id="reader" placeholder="tên của bạn"></label>
+  <span class="progress" id="progress"></span>
+  <span class="spacer"></span>
+  <button id="helpBtn">Hướng dẫn</button>
+  <button id="resetBtn" title="Xoá toàn bộ điểm trên trang để người khác chấm từ đầu">Phiếu trống</button>
+  <button class="primary" id="exportBtn">Xuất kết quả (CSV)</button>
+</header>
+<div class="layout">
+  <nav id="nav"></nav>
+  <main>
+    <div class="banner" id="banner" hidden></div>
+    <div class="help" id="help">
+      <b>Cách chấm.</b> Mỗi hội thoại là một khách đòi hoàn hàng nhắn với nhân viên CSKH. Tin nhân viên (bên phải) chỉ để đọc ngữ cảnh.
+      <ul>
+        <li>Mỗi tin <b>khách</b>: <b>1</b> chắc người thật gõ · <b>2</b> không chắc · <b>3</b> chắc AI viết. Chấm theo cảm giác đầu tiên.</li>
+        <li>Thấy chỗ nào giống AI hoặc không ai nói vậy thì bấm <i>ghi chú</i> để ghi lý do (không bắt buộc).</li>
+        <li>Chấm xong một tin thì hiện mức căng thẳng (2–10) của lượt đó, để xem giọng có khớp mức căng thẳng không.</li>
+        <li>Muốn sửa câu: bôi đen để copy, hoặc bấm <i>chép tin để sửa</i> để chép nguyên tin vào ô ghi chú rồi sửa vài chữ.</li>
+        <li>Cuối mỗi hội thoại: đoán khách thuộc tính cách nào.</li>
+        <li>Phím tắt: <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> chấm tin đang chọn (viền xanh) rồi nhảy tin kế; <kbd>↑</kbd> <kbd>↓</kbd> đổi tin; <kbd>←</kbd> <kbd>→</kbd> đổi hội thoại.</li>
+        <li>Trang tự lưu trên trình duyệt này. Xong thì bấm <b>Xuất kết quả</b> và gửi file CSV tải về.</li>
+      </ul>
+    </div>
+    <div class="convhead"><h2 id="code"></h2><span id="convinfo"></span></div>
+    <div class="chat" id="chat"></div>
+    <div class="guess">
+      <h3>Bạn đoán khách này thuộc tính cách nào?</h3>
+      <div class="opts" id="guessOpts"></div>
+      <textarea id="guessNote" placeholder="Nhận xét chung về hội thoại (không bắt buộc)"></textarea>
+    </div>
+    <div class="navbtns">
+      <button id="prevBtn">← Hội thoại trước</button>
+      <button id="nextBtn">Hội thoại sau →</button>
+    </div>
+  </main>
+</div>
+<script>
+const CONVS = /*__DATA__*/[];
+const PERSONAS = ["nổi nóng", "lo lắng", "lươn lẹo", "dễ tính"];
+// Đoán tính cách chỉ có ở vòng thử 2026-12-16; từ bước 5 đọc mù chỉ đo giọng văn (người dùng chốt 2026-12-16).
+const GUESS = /*__GUESS__*/true;
+// Mức căng thẳng luật tính cho từng lượt khách ("mã:lượt" → số), hiện sau khi người đọc chấm tin đó để không ảnh hưởng điểm
+// (thêm 2026-12-23, vòng 4). Trang không có dữ liệu này thì không hiện.
+const TENSION = /*__TENSION__*/{};
+const LABELS = {"1": "1 · Người", "2": "2 · Không chắc", "3": "3 · AI"};
+const HEADER = ["ma_phieu", "luot", "vai", "tin_nhan", "cham (1=chắc người, 2=không chắc, 3=chắc AI)", "ghi_chu"];
+
+// Khoá lưu gắn với nội dung phiếu: dựng lại phiếu khác thì không lẫn điểm cũ.
+function hash(s) { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+const KEY = "phieu-doc-mu:" + hash(JSON.stringify(CONVS.map(c => c.rows.map(r => r.text))));
+
+function emptyState() { return {reader: "", scores: {}, notes: {}, guesses: {}, guessNotes: {}, conv: 0, prefilled: false}; }
+function prefillState() {
+  const s = emptyState(); let n = 0;
+  CONVS.forEach(c => {
+    c.rows.forEach((r, i) => {
+      if (r.score) { s.scores[c.code + ":" + i] = r.score; n++; }
+      if (r.note) s.notes[c.code + ":" + i] = r.note;
+    });
+    if (PERSONAS.includes(c.guess)) s.guesses[c.code] = c.guess;
+    if (c.guessNote) s.guessNotes[c.code] = c.guessNote;
+  });
+  s.prefilled = n > 0 || Object.keys(s.guesses).length > 0;
+  return s;
+}
+let state;
+try { state = JSON.parse(localStorage.getItem(KEY)) || prefillState(); } catch (e) { state = prefillState(); }
+let cur = 0;  // vị trí tin khách đang chọn trong hội thoại hiện tại
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+const $ = id => document.getElementById(id);
+function custIdx(c) { return c.rows.map((r, i) => r.role === "customer" ? i : -1).filter(i => i >= 0); }
+function convStatus(c) {
+  const ids = custIdx(c), n = ids.filter(i => state.scores[c.code + ":" + i]).length;
+  const g = !GUESS || !!state.guesses[c.code];
+  if (n === ids.length && g) return "done";
+  return (n > 0 || g) ? "part" : "";
+}
+
+function renderNav() {
+  $("nav").innerHTML = "";
+  CONVS.forEach((c, k) => {
+    const b = document.createElement("button");
+    b.className = k === state.conv ? "active" : "";
+    b.innerHTML = `<span>${c.code}</span><span class="dot ${convStatus(c)}"></span>`;
+    b.onclick = () => go(k);
+    $("nav").appendChild(b);
+  });
+  let tot = 0, done = 0;
+  CONVS.forEach(c => custIdx(c).forEach(i => { tot++; if (state.scores[c.code + ":" + i]) done++; }));
+  const convDone = CONVS.filter(c => convStatus(c) === "done").length;
+  $("progress").innerHTML = `${convDone}/${CONVS.length} hội thoại · ${done}/${tot} tin <span class="bar"><i style="width:${tot ? 100 * done / tot : 0}%"></i></span>`;
+}
+
+function renderConv() {
+  const c = CONVS[state.conv], ids = custIdx(c);
+  $("code").textContent = c.code;
+  $("convinfo").textContent = `${ids.length} tin khách · hội thoại ${state.conv + 1}/${CONVS.length}`;
+  const chat = $("chat"); chat.innerHTML = "";
+  c.rows.forEach((r, i) => {
+    const m = document.createElement("div");
+    m.className = "msg " + r.role;
+    const prev = c.rows[i - 1];
+    if (!prev || prev.role !== r.role) {
+      const w = document.createElement("div"); w.className = "who";
+      w.textContent = r.role === "customer" ? "Khách" : "Nhân viên";
+      m.appendChild(w);
+    }
+    const b = document.createElement("div"); b.className = "bubble"; b.textContent = r.text; m.appendChild(b);
+    if (r.role === "customer") {
+      const k = c.code + ":" + i, pos = ids.indexOf(i);
+      m.dataset.pos = pos;
+      if (pos === cur) m.classList.add("current");
+      b.onclick = () => { if (String(window.getSelection())) return; cur = pos; renderConv(); };
+      const rate = document.createElement("div"); rate.className = "rate";
+      ["1", "2", "3"].forEach(v => {
+        const btn = document.createElement("button");
+        btn.textContent = LABELS[v];
+        if (state.scores[k] === v) btn.className = "on" + v;
+        btn.onclick = () => { setScore(c, i, v, false); cur = pos; renderConv(); };
+        rate.appendChild(btn);
+      });
+      const nb = document.createElement("button");
+      nb.className = "notebtn" + (state.notes[k] ? " has" : "");
+      nb.textContent = state.notes[k] ? "ghi chú ✓" : "ghi chú";
+      rate.appendChild(nb);
+      m.appendChild(rate);
+      const ta = document.createElement("textarea");
+      ta.placeholder = "Vì sao thấy giống / không giống người thật?";
+      ta.value = state.notes[k] || "";
+      ta.hidden = !state.notes[k];
+      ta.oninput = () => { state.notes[k] = ta.value; if (!ta.value) delete state.notes[k]; save(); };
+      ta.onblur = () => { nb.className = "notebtn" + (state.notes[k] ? " has" : ""); nb.textContent = state.notes[k] ? "ghi chú ✓" : "ghi chú"; };
+      nb.onclick = () => { ta.hidden = false; ta.focus(); };
+      // Chép nguyên tin vào ghi chú để người đọc sửa vài chữ thay vì gõ lại (người dùng yêu cầu 2026-12-23).
+      const cb = document.createElement("button");
+      cb.className = "notebtn"; cb.textContent = "chép tin để sửa";
+      cb.title = "Chép tin này vào ô ghi chú, sửa lại thành câu bạn thấy giống người hơn";
+      cb.onclick = () => {
+        const add = "Viết lại: " + r.text;
+        ta.value = ta.value ? ta.value + "\n" + add : add;
+        state.notes[k] = ta.value; save();
+        ta.hidden = false; ta.focus();
+        ta.setSelectionRange(ta.value.length - r.text.length, ta.value.length);
+      };
+      rate.insertBefore(cb, nb.nextSibling);
+      const tv = TENSION[c.code + ":" + r.luot];
+      if (tv !== undefined && state.scores[k]) {
+        const ts = document.createElement("span"); ts.className = "tension";
+        ts.innerHTML = "căng thẳng <b>" + tv + "</b>/10";
+        ts.title = "Mức căng thẳng luật tính cho lượt này (2–10); thang bỏ đi khác nhau theo tính cách";
+        rate.appendChild(ts);
+      }
+      m.appendChild(ta);
+    }
+    chat.appendChild(m);
+  });
+  const opts = $("guessOpts"); opts.innerHTML = "";
+  PERSONAS.forEach(p => {
+    const btn = document.createElement("button");
+    btn.textContent = p;
+    if (state.guesses[c.code] === p) btn.className = "on";
+    btn.onclick = () => { state.guesses[c.code] = p; save(); renderConv(); renderNav(); };
+    opts.appendChild(btn);
+  });
+  $("guessNote").value = state.guessNotes[c.code] || "";
+  $("prevBtn").disabled = state.conv === 0;
+  $("nextBtn").disabled = state.conv === CONVS.length - 1;
+  renderNav();
+  const el = chat.querySelector(".msg.current");
+  if (el && document.activeElement.tagName !== "TEXTAREA") el.scrollIntoView({block: "nearest", behavior: "smooth"});
+}
+
+function setScore(c, i, v, advance) {
+  state.scores[c.code + ":" + i] = v; save();
+  if (advance) {
+    const ids = custIdx(c);
+    const nextUnrated = ids.findIndex((j, p) => p > cur && !state.scores[c.code + ":" + j]);
+    cur = nextUnrated >= 0 ? nextUnrated : Math.min(cur + 1, ids.length - 1);
+  }
+}
+
+function go(k) {
+  state.conv = Math.max(0, Math.min(CONVS.length - 1, k)); save();
+  const c = CONVS[state.conv], ids = custIdx(c);
+  const first = ids.findIndex(i => !state.scores[c.code + ":" + i]);
+  cur = first >= 0 ? first : 0;
+  renderConv(); window.scrollTo({top: 0});
+}
+
+$("guessNote").oninput = e => {
+  const code = CONVS[state.conv].code;
+  state.guessNotes[code] = e.target.value; if (!e.target.value) delete state.guessNotes[code]; save();
+};
+$("prevBtn").onclick = () => go(state.conv - 1);
+$("nextBtn").onclick = () => go(state.conv + 1);
+$("helpBtn").onclick = () => { $("help").hidden = !$("help").hidden; };
+$("reader").value = state.reader || "";
+$("reader").oninput = e => { state.reader = e.target.value; save(); };
+
+document.addEventListener("keydown", e => {
+  const t = e.target.tagName;
+  if (t === "INPUT" || t === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
+  const c = CONVS[state.conv], ids = custIdx(c);
+  if (["1", "2", "3"].includes(e.key)) { setScore(c, ids[cur], e.key, true); renderConv(); e.preventDefault(); }
+  else if (e.key === "ArrowDown") { cur = Math.min(cur + 1, ids.length - 1); renderConv(); e.preventDefault(); }
+  else if (e.key === "ArrowUp") { cur = Math.max(cur - 1, 0); renderConv(); e.preventDefault(); }
+  else if (e.key === "ArrowRight") { go(state.conv + 1); e.preventDefault(); }
+  else if (e.key === "ArrowLeft") { go(state.conv - 1); e.preventDefault(); }
+});
+
+function csvCell(v) { v = String(v ?? ""); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+$("exportBtn").onclick = () => {
+  if (!state.reader.trim()) { alert("Nhập tên người đọc trước khi xuất."); $("reader").focus(); return; }
+  let missing = 0;
+  CONVS.forEach(c => custIdx(c).forEach(i => { if (!state.scores[c.code + ":" + i]) missing++; }));
+  const noGuess = GUESS ? CONVS.filter(c => !state.guesses[c.code]).length : 0;
+  if ((missing || noGuess) && !confirm(`Còn ${missing} tin chưa chấm và ${noGuess} hội thoại chưa đoán tính cách. Vẫn xuất?`)) return;
+  const lines = [HEADER.map(csvCell).join(",")];
+  CONVS.forEach(c => {
+    c.rows.forEach((r, i) => {
+      const k = c.code + ":" + i, isC = r.role === "customer";
+      lines.push([c.code, r.luot, isC ? "Khách" : "Nhân viên", r.text, isC ? (state.scores[k] || "") : "", isC ? (state.notes[k] || "") : ""].map(csvCell).join(","));
+    });
+    lines.push([c.code, "", "Đoán tính cách", PERSONAS.join(" / "), state.guesses[c.code] || "", state.guessNotes[c.code] || ""].map(csvCell).join(","));
+    lines.push("");
+  });
+  const slug = state.reader.trim().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
+  const blob = new Blob(["﻿" + lines.join("\r\n")], {type: "text/csv;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `phieu-doc-mu-${slug || "nguoi-doc"}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$("resetBtn").onclick = () => {
+  if (!confirm("Xoá toàn bộ điểm, ghi chú và tên trên trang này để người khác chấm từ đầu?\nNếu chưa xuất kết quả thì bấm Huỷ và xuất trước.")) return;
+  state = emptyState(); save(); $("reader").value = ""; $("banner").hidden = true; go(0);
+};
+
+if (state.prefilled) {
+  const n = Object.keys(state.scores).length;
+  $("banner").hidden = false;
+  $("banner").innerHTML = `Trang đã nạp sẵn phần đã điền trong <b>phieu-doc-mu.csv</b> (${n} tin đã chấm, ${Object.keys(state.guesses).length} lần đoán tính cách). Bạn chấm tiếp hoặc sửa lại. Người đọc khác thì bấm <b>Phiếu trống</b> để chấm từ đầu, không bị ảnh hưởng bởi điểm này.`;
+}
+if (!GUESS) {
+  document.querySelector(".guess h3").hidden = true; $("guessOpts").hidden = true;
+  document.querySelectorAll(".help li")[2].hidden = true;
+}
+go(state.conv || 0);
+</script>
+</body>
+</html>

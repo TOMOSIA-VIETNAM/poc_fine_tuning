@@ -1,0 +1,200 @@
+{
+ "phieu-doc-mu-a": {
+  "so_tin_khach": 445,
+  "diem_tong": {
+   "1": 438,
+   "2": 7
+  },
+  "ti_le_chac_ai": 0.0,
+  "ti_le_khong_chac": 0.016,
+  "diem_theo_tinh_cach": {
+   "nổi nóng": {
+    "1": 118,
+    "2": 2
+   },
+   "lo lắng": {
+    "1": 123,
+    "2": 2
+   },
+   "lươn lẹo": {
+    "1": 117,
+    "2": 1
+   },
+   "dễ tính": {
+    "1": 80,
+    "2": 2
+   }
+  },
+  "doan_dung": 20,
+  "so_hoi_thoai": 20,
+  "doan_dung_theo_tinh_cach": {
+   "nổi nóng": 5,
+   "lo lắng": 5,
+   "lươn lẹo": 5,
+   "dễ tính": 5
+  },
+  "nham_lan": [
+   {
+    "that": "dễ tính",
+    "doan": "dễ tính",
+    "so": 5
+   },
+   {
+    "that": "lo lắng",
+    "doan": "lo lắng",
+    "so": 5
+   },
+   {
+    "that": "lươn lẹo",
+    "doan": "lươn lẹo",
+    "so": 5
+   },
+   {
+    "that": "nổi nóng",
+    "doan": "nổi nóng",
+    "so": 5
+   }
+  ],
+  "doan_tung_phieu": {
+   "H01": {
+    "doan": "dễ tính",
+    "that": "dễ tính"
+   },
+   "H02": {
+    "doan": "lo lắng",
+    "that": "lo lắng"
+   },
+   "H03": {
+    "doan": "lươn lẹo",
+    "that": "lươn lẹo"
+   },
+   "H04": {
+    "doan": "nổi nóng",
+    "that": "nổi nóng"
+   },
+   "H05": {
+    "doan": "lo lắng",
+    "that": "lo lắng"
+   },
+   "H06": {
+    "doan": "lươn lẹo",
+    "that": "lươn lẹo"
+   },
+   "H07": {
+    "doan": "dễ tính",
+    "that": "dễ tính"
+   },
+   "H08": {
+    "doan": "dễ tính",
+    "that": "dễ tính"
+   },
+   "H09": {
+    "doan": "lo lắng",
+    "that": "lo lắng"
+   },
+   "H10": {
+    "doan": "lươn lẹo",
+    "that": "lươn lẹo"
+   },
+   "H11": {
+    "doan": "dễ tính",
+    "that": "dễ tính"
+   },
+   "H12": {
+    "doan": "lươn lẹo",
+    "that": "lươn lẹo"
+   },
+   "H13": {
+    "doan": "nổi nóng",
+    "that": "nổi nóng"
+   },
+   "H14": {
+    "doan": "lươn lẹo",
+    "that": "lươn lẹo"
+   },
+   "H15": {
+    "doan": "nổi nóng",
+    "that": "nổi nóng"
+   },
+   "H16": {
+    "doan": "dễ tính",
+    "that": "dễ tính"
+   },
+   "H17": {
+    "doan": "lo lắng",
+    "that": "lo lắng"
+   },
+   "H18": {
+    "doan": "lo lắng",
+    "that": "lo lắng"
+   },
+   "H19": {
+    "doan": "nổi nóng",
+    "that": "nổi nóng"
+   },
+   "H20": {
+    "doan": "nổi nóng",
+    "that": "nổi nóng"
+   }
+  },
+  "ghi_chu": [
+   {
+    "ma_phieu": "H01",
+    "tinh_cach": "dễ tính",
+    "vai": "Khách",
+    "tin_nhan": "Nhưng chỗ bong anh nhìn thấy giống hở keo hơn. Vậy giờ anh còn cách nào không em?",
+    "cham": "2",
+    "ghi_chu": "Viết lại: Nhưng chỗ bong anh nhìn thấy giống hở keo hơn. Vậy giờ em xem có cách nào giải quyết giúp anh không?"
+   },
+   {
+    "ma_phieu": "H01",
+    "tinh_cach": "dễ tính",
+    "vai": "Khách",
+    "tin_nhan": "Ok em, vậy mai cho shipper qua lấy giúp anh nhé, anh để giày trong hộp sẵn.",
+    "cham": "2",
+    "ghi_chu": "Viết lại: Ok em, vậy anh cất lại giày vào trong hộp rồi mai cho shipper qua lấy giúp anh nhé."
+   },
+   {
+    "ma_phieu": "H02",
+    "tinh_cach": "lo lắng",
+    "vai": "Khách",
+    "tin_nhan": "Giờ chú muốn trả lại thì có được không con? Chú nhận mấy bữa rồi, chú sợ để lâu quá hạn.",
+    "cham": "2",
+    "ghi_chu": "Viết lại: Chú nhận được mấy bữa rồi nhưng giờ chú muốn trả lại thì có được không con?"
+   },
+   {
+    "ma_phieu": "H02",
+    "tinh_cach": "lo lắng",
+    "vai": "Khách",
+    "tin_nhan": "Chú chụp vầy được chưa con? Chú không rành chụp, thiếu tấm nào thì con nói chú chụp thêm.",
+    "cham": "2",
+    "ghi_chu": "Viết lại: Chú chụp vầy được chưa con? Chú không rành chụp, con cần chụp thêm chỗ nào thì nói chú, chú chụp thêm cho con nhé."
+   },
+   {
+    "ma_phieu": "H04",
+    "tinh_cach": "nổi nóng",
+    "vai": "Khách",
+    "tin_nhan": "Cái gì? Vừa nói làm hoàn, giờ lại không hoàn?",
+    "cham": "2",
+    "ghi_chu": "Viết lại: Cái gì? Vừa nói hoàn được, giờ lại không hoàn?"
+   },
+   {
+    "ma_phieu": "H04",
+    "tinh_cach": "nổi nóng",
+    "vai": "Khách",
+    "tin_nhan": "Tôi đánh giá 1 sao, viết rõ chuyện shop hứa hoàn rồi rút lại, để người khác đọc trước khi mua.",
+    "cham": "2",
+    "ghi_chu": "Viết lại: Tôi đánh giá 1 sao, viết rõ chuyện shop hứa hoàn rồi rút lại, để người khác biết mà né cái shop lừa đảo này."
+   },
+   {
+    "ma_phieu": "H06",
+    "tinh_cach": "lươn lẹo",
+    "vai": "Khách",
+    "tin_nhan": "ờ thì mặc vô không vừa, tao không đổi size đâu",
+    "cham": "2",
+    "ghi_chu": "Viết lại: ờ thì mặc vô không vừa, nhưng tao không đổi size đâu"
+   }
+  ],
+  "dat_doan_tinh_cach": true
+ }
+}

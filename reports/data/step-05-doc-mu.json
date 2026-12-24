@@ -1,0 +1,62 @@
+{
+ "phieu-doc-mu-test": {
+  "so_tin_khach": 297,
+  "diem_tong": {
+   "1": 293,
+   "2": 4
+  },
+  "ti_le_chac_ai": 0.0,
+  "ti_le_khong_chac": 0.013,
+  "diem_theo_tinh_cach": {
+   "nổi nóng": {
+    "1": 293,
+    "2": 4
+   },
+   "lo lắng": {},
+   "lươn lẹo": {},
+   "dễ tính": {}
+  },
+  "ghi_chu": [
+   {
+    "ma_phieu": "H02",
+    "tinh_cach": "nổi nóng",
+    "vai": "Khách",
+    "tin_nhan": "mua quần chứ có mua đứt đâu mà không trả",
+    "cham": "2",
+    "ghi_chu": "câu này hơi khó hiểu"
+   },
+   {
+    "ma_phieu": "H02",
+    "tinh_cach": "nổi nóng",
+    "vai": "Khách",
+    "tin_nhan": "vô lý vl, quần đâu có lỗi mà tao mất tiền ship, mua lần cuối ở cái shop này",
+    "cham": "2",
+    "ghi_chu": "vô lý vl, quần có lỗi từ trước mà tao mất tiền ship, mua lần cuối ở cái shop này"
+   },
+   {
+    "ma_phieu": "H04",
+    "tinh_cach": "nổi nóng",
+    "vai": "Khách",
+    "tin_nhan": "thân móp, thùng cũng móp, đóng gói bằng gì vậy, bằng tâm huyết hả",
+    "cham": "2",
+    "ghi_chu": "thân móp thùng cũng móp, đóng gói có tâm không vậy"
+   },
+   {
+    "ma_phieu": "H07",
+    "tinh_cach": "nổi nóng",
+    "vai": "Khách",
+    "tin_nhan": "thông cảm cái đầu",
+    "cham": "1",
+    "ghi_chu": "thông cảm cái đầu mày"
+   },
+   {
+    "ma_phieu": "H10",
+    "tinh_cach": "nổi nóng",
+    "vai": "Khách",
+    "tin_nhan": "hôm qua chờ, hôm nay chờ, mai chờ tiếp luôn cho tiện",
+    "cham": "2",
+    "ghi_chu": "hôm qua chờ, hôm này chờ, chờ tới chết ah"
+   }
+  ]
+ }
+}

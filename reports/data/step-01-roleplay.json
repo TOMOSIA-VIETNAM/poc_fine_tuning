@@ -1,0 +1,155 @@
+{
+ "conversations": 8,
+ "customer_messages": 125,
+ "origin": {
+  "kept": 87,
+  "edited": 34,
+  "typed": 4
+ },
+ "origin_pct": {
+  "kept": 69.6,
+  "edited": 27.2,
+  "typed": 3.2
+ },
+ "drafts_offered": 129,
+ "drafts_deleted": 8,
+ "words_mean": {
+  "kept": 7.7,
+  "edited": 13,
+  "typed": 14
+ },
+ "tao_may_messages": 20,
+ "tao_may_first_turn": [
+  {
+   "conversation_id": "roleplay-02",
+   "persona": "sly",
+   "turn": 0,
+   "tension": 6,
+   "rudeness": 3
+  },
+  {
+   "conversation_id": "roleplay-03",
+   "persona": "angry",
+   "turn": 3,
+   "tension": 6,
+   "rudeness": 2
+  },
+  {
+   "conversation_id": "roleplay-05",
+   "persona": "angry",
+   "turn": 1,
+   "tension": 9,
+   "rudeness": 3
+  }
+ ],
+ "staff_edited": 0,
+ "notes_filled": 0,
+ "per_conversation": [
+  {
+   "conversation_id": "roleplay-01",
+   "persona": "sly",
+   "speech_style": "lon_tuoi",
+   "rudeness": 1,
+   "end": "B5ok",
+   "kept": 14,
+   "draft_deleted": 0,
+   "staff_edited": 0,
+   "note": "",
+   "customer_xung_selected": "cô – con"
+  },
+  {
+   "conversation_id": "roleplay-02",
+   "persona": "sly",
+   "speech_style": "mia",
+   "rudeness": 3,
+   "end": "B5fail",
+   "edited": 16,
+   "kept": 6,
+   "draft_deleted": 1,
+   "staff_edited": 0,
+   "note": "",
+   "customer_xung_selected": "mình – shop"
+  },
+  {
+   "conversation_id": "roleplay-03",
+   "persona": "angry",
+   "speech_style": "ranh_luat",
+   "rudeness": 2,
+   "end": "B5ok",
+   "kept": 10,
+   "edited": 5,
+   "draft_deleted": 2,
+   "staff_edited": 0,
+   "note": "",
+   "customer_xung_selected": "mình – shop"
+  },
+  {
+   "conversation_id": "roleplay-04",
+   "persona": "anxious",
+   "speech_style": "lon_tuoi",
+   "rudeness": 1,
+   "end": "B5fail",
+   "kept": 14,
+   "edited": 1,
+   "draft_deleted": 0,
+   "staff_edited": 0,
+   "note": "",
+   "customer_xung_selected": "cô – con"
+  },
+  {
+   "conversation_id": "roleplay-05",
+   "persona": "angry",
+   "speech_style": "mia",
+   "rudeness": 3,
+   "end": "B5fail",
+   "kept": 8,
+   "edited": 4,
+   "typed": 1,
+   "draft_deleted": 3,
+   "staff_edited": 0,
+   "note": "",
+   "customer_xung_selected": "mình – shop"
+  },
+  {
+   "conversation_id": "roleplay-06",
+   "persona": "anxious",
+   "speech_style": "im_roi_bung",
+   "rudeness": 2,
+   "end": "B5ok",
+   "kept": 15,
+   "edited": 1,
+   "draft_deleted": 0,
+   "staff_edited": 0,
+   "note": "",
+   "customer_xung_selected": "mình – shop"
+  },
+  {
+   "conversation_id": "roleplay-07",
+   "persona": "easygoing",
+   "speech_style": "coc",
+   "rudeness": 1,
+   "end": "B5fail",
+   "kept": 7,
+   "edited": 3,
+   "typed": 1,
+   "draft_deleted": 1,
+   "staff_edited": 0,
+   "note": "",
+   "customer_xung_selected": "mình – shop"
+  },
+  {
+   "conversation_id": "roleplay-08",
+   "persona": "easygoing",
+   "speech_style": "lon_tuoi",
+   "rudeness": 1,
+   "end": "B5fail",
+   "kept": 13,
+   "edited": 4,
+   "typed": 2,
+   "draft_deleted": 1,
+   "staff_edited": 0,
+   "note": "",
+   "customer_xung_selected": "cô – con"
+  }
+ ]
+}

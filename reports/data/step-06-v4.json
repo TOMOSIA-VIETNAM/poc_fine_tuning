@@ -1,0 +1,7870 @@
+{
+ "runs": {
+  "base": {
+   "run_id": "qwen35-4b-base-all",
+   "model": "unsloth/Qwen3.5-4B-Base",
+   "tasks": [
+    "turn",
+    "review"
+   ],
+   "pilot": false,
+   "n_train": {
+    "turn": 180,
+    "review": 180
+   },
+   "n_val": 40,
+   "trainable_params": 21233664,
+   "gpu": "Tesla T4",
+   "dtype": "fp16",
+   "load_in_4bit": false,
+   "sessions": [
+    {
+     "seconds": 4259,
+     "steps_to": 90,
+     "peak_vram_gb": 12.65
+    }
+   ],
+   "steps": 90,
+   "steps_per_epoch": 45,
+   "best_checkpoint": "checkpoint-90",
+   "trained_tokens_sample0": 891,
+   "samples_checkpoints": 9,
+   "gguf": "Qwen3.5-4B-Base.Q4_K_M.gguf",
+   "gguf_seconds": 971,
+   "adapter_mb": 85.0,
+   "done": true,
+   "eval_run_info": {
+    "model": "khach-qwen35-4b-base-all",
+    "ollama": "0.40.22",
+    "gpu": "Tesla T4",
+    "gguf": "Qwen3.5-4B-Base.Q4_K_M.gguf",
+    "workers": 4,
+    "seconds": {
+     "labels": 278,
+     "FT": 907
+    },
+    "failed": {
+     "labels": [],
+     "FT": []
+    },
+    "done": {
+     "labels": 136,
+     "FT": 68
+    }
+   }
+  },
+  "base-v2": {
+   "run_id": "qwen35-4b-base-v2",
+   "model": "unsloth/Qwen3.5-4B-Base",
+   "tasks": [
+    "turn"
+   ],
+   "pilot": false,
+   "n_train": {
+    "turn": 252
+   },
+   "n_val": 28,
+   "trainable_params": 21233664,
+   "gpu": "Tesla T4",
+   "dtype": "fp16",
+   "load_in_4bit": false,
+   "sessions": [
+    {
+     "seconds": 4786,
+     "steps_to": 64,
+     "peak_vram_gb": 11.52
+    }
+   ],
+   "steps": 64,
+   "steps_per_epoch": 32,
+   "best_checkpoint": "checkpoint-64",
+   "trained_tokens_sample0": 891,
+   "samples_checkpoints": 8,
+   "trained": true,
+   "gguf": "Qwen3.5-4B-Base.Q4_K_M.gguf",
+   "gguf_seconds": 939,
+   "adapter_mb": 85.0,
+   "done": true,
+   "eval_run_info": {
+    "model": "khach-qwen35-4b-base-v2",
+    "ollama": "0.40.22",
+    "gpu": "Tesla T4",
+    "gguf": "Qwen3.5-4B-Base.Q4_K_M.gguf",
+    "workers": 4,
+    "seconds": {
+     "labels": 0,
+     "FT": 70
+    },
+    "failed": {
+     "labels": [],
+     "FT": []
+    },
+    "done": {
+     "labels": 136,
+     "FT": 68
+    }
+   }
+  },
+  "base-v4": {
+   "run_id": "qwen35-4b-base-v4",
+   "model": "unsloth/Qwen3.5-4B-Base",
+   "tasks": [
+    "turn"
+   ],
+   "pilot": false,
+   "n_train": {
+    "turn": 380
+   },
+   "n_val": 40,
+   "trainable_params": 21233664,
+   "gpu": "Tesla T4",
+   "dtype": "fp16",
+   "load_in_4bit": false,
+   "sessions": [
+    {
+     "seconds": 7453,
+     "steps_to": 96,
+     "peak_vram_gb": 11.72
+    }
+   ],
+   "steps": 96,
+   "steps_per_epoch": 48,
+   "best_checkpoint": "checkpoint-96",
+   "trained_tokens_sample0": 408,
+   "samples_checkpoints": 8,
+   "trained": true,
+   "gguf": "Qwen3.5-4B-Base.Q4_K_M.gguf",
+   "gguf_seconds": 864,
+   "adapter_mb": 85.0,
+   "done": true,
+   "eval_run_info": {
+    "model": "khach-qwen35-4b-base-v4",
+    "ollama": "0.40.22",
+    "gpu": "Tesla T4",
+    "gguf": "Qwen3.5-4B-Base.Q4_K_M.gguf",
+    "workers": 4,
+    "seconds": {
+     "labels": 5,
+     "FT": 146
+    },
+    "failed": {
+     "labels": [],
+     "FT": []
+    },
+    "done": {
+     "labels": 136,
+     "FT": 68
+    }
+   }
+  },
+  "instruct": {
+   "run_id": "qwen35-4b-instruct-all",
+   "model": "unsloth/Qwen3.5-4B",
+   "tasks": [
+    "turn",
+    "review"
+   ],
+   "pilot": false,
+   "n_train": {
+    "turn": 180,
+    "review": 180
+   },
+   "n_val": 40,
+   "trainable_params": 21233664,
+   "gpu": "Tesla T4",
+   "dtype": "fp16",
+   "load_in_4bit": false,
+   "sessions": [
+    {
+     "seconds": 4245,
+     "steps_to": 90,
+     "peak_vram_gb": 11.45
+    }
+   ],
+   "steps": 90,
+   "steps_per_epoch": 45,
+   "best_checkpoint": "checkpoint-90",
+   "trained_tokens_sample0": 891,
+   "samples_checkpoints": 9,
+   "gguf": "Qwen3.5-4B.Q4_K_M.gguf",
+   "gguf_seconds": 1113,
+   "adapter_mb": 85.0,
+   "done": true,
+   "eval_run_info": {
+    "model": "khach-qwen35-4b-instruct-all",
+    "ollama": "0.40.22",
+    "gpu": "Tesla T4",
+    "gguf": "Qwen3.5-4B.Q4_K_M.gguf",
+    "workers": 4,
+    "seconds": {
+     "labels": 468,
+     "FT": 966
+    },
+    "failed": {
+     "labels": [],
+     "FT": []
+    },
+    "done": {
+     "labels": 136,
+     "FT": 68
+    }
+   }
+  },
+  "instruct-v2": {
+   "run_id": "qwen35-4b-instruct-v2",
+   "model": "unsloth/Qwen3.5-4B",
+   "tasks": [
+    "turn"
+   ],
+   "pilot": false,
+   "n_train": {
+    "turn": 252
+   },
+   "n_val": 28,
+   "trainable_params": 21233664,
+   "gpu": "Tesla T4",
+   "dtype": "fp16",
+   "load_in_4bit": false,
+   "sessions": [
+    {
+     "seconds": 5701,
+     "steps_to": 64,
+     "peak_vram_gb": 11.52
+    }
+   ],
+   "steps": 64,
+   "steps_per_epoch": 32,
+   "best_checkpoint": "checkpoint-64",
+   "trained_tokens_sample0": 891,
+   "samples_checkpoints": 8,
+   "trained": true,
+   "gguf": "Qwen3.5-4B.Q4_K_M.gguf",
+   "gguf_seconds": 896,
+   "adapter_mb": 85.0,
+   "done": true,
+   "eval_run_info": {
+    "model": "khach-qwen35-4b-instruct-v2",
+    "ollama": "0.40.22",
+    "gpu": "Tesla T4",
+    "gguf": "Qwen3.5-4B.Q4_K_M.gguf",
+    "workers": 4,
+    "seconds": {
+     "labels": 0,
+     "FT": 78
+    },
+    "failed": {
+     "labels": [],
+     "FT": []
+    },
+    "done": {
+     "labels": 136,
+     "FT": 68
+    }
+   }
+  }
+ },
+ "loss": {
+  "base": {
+   "train": [
+    {
+     "step": 1,
+     "loss": 2.4254
+    },
+    {
+     "step": 2,
+     "loss": 1.7846
+    },
+    {
+     "step": 3,
+     "loss": 2.0134
+    },
+    {
+     "step": 4,
+     "loss": 2.1502
+    },
+    {
+     "step": 5,
+     "loss": 1.9827
+    },
+    {
+     "step": 6,
+     "loss": 1.803
+    },
+    {
+     "step": 7,
+     "loss": 1.8566
+    },
+    {
+     "step": 8,
+     "loss": 1.5463
+    },
+    {
+     "step": 9,
+     "loss": 1.683
+    },
+    {
+     "step": 10,
+     "loss": 1.5557
+    },
+    {
+     "step": 11,
+     "loss": 1.5179
+    },
+    {
+     "step": 12,
+     "loss": 1.476
+    },
+    {
+     "step": 13,
+     "loss": 1.792
+    },
+    {
+     "step": 14,
+     "loss": 1.5384
+    },
+    {
+     "step": 15,
+     "loss": 1.7728
+    },
+    {
+     "step": 16,
+     "loss": 1.5068
+    },
+    {
+     "step": 17,
+     "loss": 1.6602
+    },
+    {
+     "step": 18,
+     "loss": 1.4532
+    },
+    {
+     "step": 19,
+     "loss": 1.4615
+    },
+    {
+     "step": 20,
+     "loss": 1.7201
+    },
+    {
+     "step": 21,
+     "loss": 1.4725
+    },
+    {
+     "step": 22,
+     "loss": 1.5882
+    },
+    {
+     "step": 23,
+     "loss": 1.4733
+    },
+    {
+     "step": 24,
+     "loss": 1.3982
+    },
+    {
+     "step": 25,
+     "loss": 1.586
+    },
+    {
+     "step": 26,
+     "loss": 1.5177
+    },
+    {
+     "step": 27,
+     "loss": 1.4613
+    },
+    {
+     "step": 28,
+     "loss": 1.4287
+    },
+    {
+     "step": 29,
+     "loss": 1.2823
+    },
+    {
+     "step": 30,
+     "loss": 1.2118
+    },
+    {
+     "step": 31,
+     "loss": 1.4146
+    },
+    {
+     "step": 32,
+     "loss": 1.3526
+    },
+    {
+     "step": 33,
+     "loss": 1.345
+    },
+    {
+     "step": 34,
+     "loss": 1.352
+    },
+    {
+     "step": 35,
+     "loss": 1.5371
+    },
+    {
+     "step": 36,
+     "loss": 1.4448
+    },
+    {
+     "step": 37,
+     "loss": 1.3049
+    },
+    {
+     "step": 38,
+     "loss": 1.3988
+    },
+    {
+     "step": 39,
+     "loss": 1.5331
+    },
+    {
+     "step": 40,
+     "loss": 1.3422
+    },
+    {
+     "step": 41,
+     "loss": 1.259
+    },
+    {
+     "step": 42,
+     "loss": 1.0933
+    },
+    {
+     "step": 43,
+     "loss": 1.25
+    },
+    {
+     "step": 44,
+     "loss": 1.2598
+    },
+    {
+     "step": 45,
+     "loss": 1.2322
+    },
+    {
+     "step": 46,
+     "loss": 1.1864
+    },
+    {
+     "step": 47,
+     "loss": 1.124
+    },
+    {
+     "step": 48,
+     "loss": 1.2721
+    },
+    {
+     "step": 49,
+     "loss": 1.1349
+    },
+    {
+     "step": 50,
+     "loss": 1.1009
+    },
+    {
+     "step": 51,
+     "loss": 1.0904
+    },
+    {
+     "step": 52,
+     "loss": 1.0861
+    },
+    {
+     "step": 53,
+     "loss": 1.1672
+    },
+    {
+     "step": 54,
+     "loss": 1.1552
+    },
+    {
+     "step": 55,
+     "loss": 1.008
+    },
+    {
+     "step": 56,
+     "loss": 0.8839
+    },
+    {
+     "step": 57,
+     "loss": 1.1619
+    },
+    {
+     "step": 58,
+     "loss": 1.1406
+    },
+    {
+     "step": 59,
+     "loss": 1.0192
+    },
+    {
+     "step": 60,
+     "loss": 0.91
+    },
+    {
+     "step": 61,
+     "loss": 1.0522
+    },
+    {
+     "step": 62,
+     "loss": 0.8801
+    },
+    {
+     "step": 63,
+     "loss": 0.9778
+    },
+    {
+     "step": 64,
+     "loss": 1.0894
+    },
+    {
+     "step": 65,
+     "loss": 1.2419
+    },
+    {
+     "step": 66,
+     "loss": 1.0441
+    },
+    {
+     "step": 67,
+     "loss": 1.0917
+    },
+    {
+     "step": 68,
+     "loss": 1.084
+    },
+    {
+     "step": 69,
+     "loss": 1.1465
+    },
+    {
+     "step": 70,
+     "loss": 1.0729
+    },
+    {
+     "step": 71,
+     "loss": 1.1717
+    },
+    {
+     "step": 72,
+     "loss": 1.0723
+    },
+    {
+     "step": 73,
+     "loss": 0.8826
+    },
+    {
+     "step": 74,
+     "loss": 1.2776
+    },
+    {
+     "step": 75,
+     "loss": 1.1286
+    },
+    {
+     "step": 76,
+     "loss": 1.0688
+    },
+    {
+     "step": 77,
+     "loss": 1.1911
+    },
+    {
+     "step": 78,
+     "loss": 0.9844
+    },
+    {
+     "step": 79,
+     "loss": 1.132
+    },
+    {
+     "step": 80,
+     "loss": 1.0879
+    },
+    {
+     "step": 81,
+     "loss": 1.0696
+    },
+    {
+     "step": 82,
+     "loss": 0.9994
+    },
+    {
+     "step": 83,
+     "loss": 0.9954
+    },
+    {
+     "step": 84,
+     "loss": 1.1881
+    },
+    {
+     "step": 85,
+     "loss": 0.9356
+    },
+    {
+     "step": 86,
+     "loss": 0.9748
+    },
+    {
+     "step": 87,
+     "loss": 1.0788
+    },
+    {
+     "step": 88,
+     "loss": 1.2465
+    },
+    {
+     "step": 89,
+     "loss": 1.1541
+    },
+    {
+     "step": 90,
+     "loss": 0.941
+    }
+   ],
+   "val": [
+    {
+     "step": 10,
+     "loss": 1.6031
+    },
+    {
+     "step": 20,
+     "loss": 1.4492
+    },
+    {
+     "step": 30,
+     "loss": 1.3637
+    },
+    {
+     "step": 40,
+     "loss": 1.3025
+    },
+    {
+     "step": 50,
+     "loss": 1.258
+    },
+    {
+     "step": 60,
+     "loss": 1.2415
+    },
+    {
+     "step": 70,
+     "loss": 1.2202
+    },
+    {
+     "step": 80,
+     "loss": 1.2116
+    },
+    {
+     "step": 90,
+     "loss": 1.2099
+    }
+   ]
+  },
+  "base-v2": {
+   "train": [
+    {
+     "step": 1,
+     "loss": 1.6994
+    },
+    {
+     "step": 2,
+     "loss": 2.0218
+    },
+    {
+     "step": 3,
+     "loss": 2.0135
+    },
+    {
+     "step": 4,
+     "loss": 1.8115
+    },
+    {
+     "step": 5,
+     "loss": 1.7043
+    },
+    {
+     "step": 6,
+     "loss": 1.7341
+    },
+    {
+     "step": 7,
+     "loss": 1.5054
+    },
+    {
+     "step": 8,
+     "loss": 1.3296
+    },
+    {
+     "step": 9,
+     "loss": 1.7004
+    },
+    {
+     "step": 10,
+     "loss": 1.7102
+    },
+    {
+     "step": 11,
+     "loss": 1.5068
+    },
+    {
+     "step": 12,
+     "loss": 1.4751
+    },
+    {
+     "step": 13,
+     "loss": 1.4028
+    },
+    {
+     "step": 14,
+     "loss": 1.585
+    },
+    {
+     "step": 15,
+     "loss": 1.3846
+    },
+    {
+     "step": 16,
+     "loss": 1.422
+    },
+    {
+     "step": 17,
+     "loss": 1.4452
+    },
+    {
+     "step": 18,
+     "loss": 1.3837
+    },
+    {
+     "step": 19,
+     "loss": 1.4097
+    },
+    {
+     "step": 20,
+     "loss": 1.3567
+    },
+    {
+     "step": 21,
+     "loss": 1.4557
+    },
+    {
+     "step": 22,
+     "loss": 1.4493
+    },
+    {
+     "step": 23,
+     "loss": 1.2382
+    },
+    {
+     "step": 24,
+     "loss": 1.369
+    },
+    {
+     "step": 25,
+     "loss": 1.4407
+    },
+    {
+     "step": 26,
+     "loss": 1.3354
+    },
+    {
+     "step": 27,
+     "loss": 1.3079
+    },
+    {
+     "step": 28,
+     "loss": 1.1519
+    },
+    {
+     "step": 29,
+     "loss": 1.2566
+    },
+    {
+     "step": 30,
+     "loss": 1.3232
+    },
+    {
+     "step": 31,
+     "loss": 1.394
+    },
+    {
+     "step": 32,
+     "loss": 1.316
+    },
+    {
+     "step": 33,
+     "loss": 1.1184
+    },
+    {
+     "step": 34,
+     "loss": 1.2394
+    },
+    {
+     "step": 35,
+     "loss": 1.1256
+    },
+    {
+     "step": 36,
+     "loss": 1.1733
+    },
+    {
+     "step": 37,
+     "loss": 1.1673
+    },
+    {
+     "step": 38,
+     "loss": 1.1264
+    },
+    {
+     "step": 39,
+     "loss": 0.9792
+    },
+    {
+     "step": 40,
+     "loss": 1.2507
+    },
+    {
+     "step": 41,
+     "loss": 1.302
+    },
+    {
+     "step": 42,
+     "loss": 1.2827
+    },
+    {
+     "step": 43,
+     "loss": 1.1193
+    },
+    {
+     "step": 44,
+     "loss": 0.9766
+    },
+    {
+     "step": 45,
+     "loss": 1.0522
+    },
+    {
+     "step": 46,
+     "loss": 1.1325
+    },
+    {
+     "step": 47,
+     "loss": 1.05
+    },
+    {
+     "step": 48,
+     "loss": 1.1394
+    },
+    {
+     "step": 49,
+     "loss": 1.0819
+    },
+    {
+     "step": 50,
+     "loss": 1.1415
+    },
+    {
+     "step": 51,
+     "loss": 1.0462
+    },
+    {
+     "step": 52,
+     "loss": 0.9332
+    },
+    {
+     "step": 53,
+     "loss": 0.9936
+    },
+    {
+     "step": 54,
+     "loss": 1.1785
+    },
+    {
+     "step": 55,
+     "loss": 1.0077
+    },
+    {
+     "step": 56,
+     "loss": 1.167
+    },
+    {
+     "step": 57,
+     "loss": 1.1935
+    },
+    {
+     "step": 58,
+     "loss": 1.17
+    },
+    {
+     "step": 59,
+     "loss": 0.9165
+    },
+    {
+     "step": 60,
+     "loss": 0.9832
+    },
+    {
+     "step": 61,
+     "loss": 1.1242
+    },
+    {
+     "step": 62,
+     "loss": 1.0851
+    },
+    {
+     "step": 63,
+     "loss": 1.1856
+    },
+    {
+     "step": 64,
+     "loss": 1.2262
+    }
+   ],
+   "val": [
+    {
+     "step": 8,
+     "loss": 1.5636
+    },
+    {
+     "step": 16,
+     "loss": 1.4272
+    },
+    {
+     "step": 24,
+     "loss": 1.3488
+    },
+    {
+     "step": 32,
+     "loss": 1.2938
+    },
+    {
+     "step": 40,
+     "loss": 1.2654
+    },
+    {
+     "step": 48,
+     "loss": 1.2454
+    },
+    {
+     "step": 56,
+     "loss": 1.2345
+    },
+    {
+     "step": 64,
+     "loss": 1.2323
+    }
+   ]
+  },
+  "base-v4": {
+   "train": [
+    {
+     "step": 1,
+     "loss": 1.8078
+    },
+    {
+     "step": 2,
+     "loss": 1.6493
+    },
+    {
+     "step": 3,
+     "loss": 1.7086
+    },
+    {
+     "step": 4,
+     "loss": 1.5831
+    },
+    {
+     "step": 5,
+     "loss": 1.598
+    },
+    {
+     "step": 6,
+     "loss": 1.572
+    },
+    {
+     "step": 7,
+     "loss": 1.5189
+    },
+    {
+     "step": 8,
+     "loss": 1.472
+    },
+    {
+     "step": 9,
+     "loss": 1.4881
+    },
+    {
+     "step": 10,
+     "loss": 1.3794
+    },
+    {
+     "step": 11,
+     "loss": 1.3591
+    },
+    {
+     "step": 12,
+     "loss": 1.3109
+    },
+    {
+     "step": 13,
+     "loss": 1.3051
+    },
+    {
+     "step": 14,
+     "loss": 1.3057
+    },
+    {
+     "step": 15,
+     "loss": 1.3257
+    },
+    {
+     "step": 16,
+     "loss": 1.353
+    },
+    {
+     "step": 17,
+     "loss": 1.1982
+    },
+    {
+     "step": 18,
+     "loss": 1.4219
+    },
+    {
+     "step": 19,
+     "loss": 1.2888
+    },
+    {
+     "step": 20,
+     "loss": 1.2351
+    },
+    {
+     "step": 21,
+     "loss": 1.2504
+    },
+    {
+     "step": 22,
+     "loss": 1.2663
+    },
+    {
+     "step": 23,
+     "loss": 1.2162
+    },
+    {
+     "step": 24,
+     "loss": 1.2848
+    },
+    {
+     "step": 25,
+     "loss": 1.2089
+    },
+    {
+     "step": 26,
+     "loss": 1.1643
+    },
+    {
+     "step": 27,
+     "loss": 1.2538
+    },
+    {
+     "step": 28,
+     "loss": 1.1179
+    },
+    {
+     "step": 29,
+     "loss": 1.2023
+    },
+    {
+     "step": 30,
+     "loss": 1.0803
+    },
+    {
+     "step": 31,
+     "loss": 1.0997
+    },
+    {
+     "step": 32,
+     "loss": 1.062
+    },
+    {
+     "step": 33,
+     "loss": 1.2133
+    },
+    {
+     "step": 34,
+     "loss": 1.0872
+    },
+    {
+     "step": 35,
+     "loss": 1.1436
+    },
+    {
+     "step": 36,
+     "loss": 1.1897
+    },
+    {
+     "step": 37,
+     "loss": 1.2269
+    },
+    {
+     "step": 38,
+     "loss": 1.0867
+    },
+    {
+     "step": 39,
+     "loss": 1.2361
+    },
+    {
+     "step": 40,
+     "loss": 1.1651
+    },
+    {
+     "step": 41,
+     "loss": 1.1374
+    },
+    {
+     "step": 42,
+     "loss": 1.1636
+    },
+    {
+     "step": 43,
+     "loss": 1.0725
+    },
+    {
+     "step": 44,
+     "loss": 1.1185
+    },
+    {
+     "step": 45,
+     "loss": 1.161
+    },
+    {
+     "step": 46,
+     "loss": 1.063
+    },
+    {
+     "step": 47,
+     "loss": 1.142
+    },
+    {
+     "step": 48,
+     "loss": 0.9792
+    },
+    {
+     "step": 49,
+     "loss": 0.9328
+    },
+    {
+     "step": 50,
+     "loss": 0.928
+    },
+    {
+     "step": 51,
+     "loss": 1.0245
+    },
+    {
+     "step": 52,
+     "loss": 0.9386
+    },
+    {
+     "step": 53,
+     "loss": 1.0266
+    },
+    {
+     "step": 54,
+     "loss": 0.9058
+    },
+    {
+     "step": 55,
+     "loss": 0.9426
+    },
+    {
+     "step": 56,
+     "loss": 1.0698
+    },
+    {
+     "step": 57,
+     "loss": 0.9295
+    },
+    {
+     "step": 58,
+     "loss": 0.824
+    },
+    {
+     "step": 59,
+     "loss": 0.9392
+    },
+    {
+     "step": 60,
+     "loss": 0.9171
+    },
+    {
+     "step": 61,
+     "loss": 0.8976
+    },
+    {
+     "step": 62,
+     "loss": 0.9301
+    },
+    {
+     "step": 63,
+     "loss": 1.0105
+    },
+    {
+     "step": 64,
+     "loss": 1.0087
+    },
+    {
+     "step": 65,
+     "loss": 0.9065
+    },
+    {
+     "step": 66,
+     "loss": 0.9578
+    },
+    {
+     "step": 67,
+     "loss": 0.9437
+    },
+    {
+     "step": 68,
+     "loss": 0.8389
+    },
+    {
+     "step": 69,
+     "loss": 0.9881
+    },
+    {
+     "step": 70,
+     "loss": 0.9065
+    },
+    {
+     "step": 71,
+     "loss": 0.9599
+    },
+    {
+     "step": 72,
+     "loss": 0.9489
+    },
+    {
+     "step": 73,
+     "loss": 0.9167
+    },
+    {
+     "step": 74,
+     "loss": 0.9088
+    },
+    {
+     "step": 75,
+     "loss": 0.9107
+    },
+    {
+     "step": 76,
+     "loss": 0.9125
+    },
+    {
+     "step": 77,
+     "loss": 0.904
+    },
+    {
+     "step": 78,
+     "loss": 0.909
+    },
+    {
+     "step": 79,
+     "loss": 0.9248
+    },
+    {
+     "step": 80,
+     "loss": 0.9812
+    },
+    {
+     "step": 81,
+     "loss": 0.9433
+    },
+    {
+     "step": 82,
+     "loss": 0.8287
+    },
+    {
+     "step": 83,
+     "loss": 0.866
+    },
+    {
+     "step": 84,
+     "loss": 0.9968
+    },
+    {
+     "step": 85,
+     "loss": 0.8769
+    },
+    {
+     "step": 86,
+     "loss": 0.7677
+    },
+    {
+     "step": 87,
+     "loss": 0.8647
+    },
+    {
+     "step": 88,
+     "loss": 0.8034
+    },
+    {
+     "step": 89,
+     "loss": 0.9797
+    },
+    {
+     "step": 90,
+     "loss": 1.0117
+    },
+    {
+     "step": 91,
+     "loss": 0.9587
+    },
+    {
+     "step": 92,
+     "loss": 0.8241
+    },
+    {
+     "step": 93,
+     "loss": 0.8994
+    },
+    {
+     "step": 94,
+     "loss": 0.8969
+    },
+    {
+     "step": 95,
+     "loss": 0.8881
+    },
+    {
+     "step": 96,
+     "loss": 0.887
+    }
+   ],
+   "val": [
+    {
+     "step": 12,
+     "loss": 1.3141
+    },
+    {
+     "step": 24,
+     "loss": 1.1601
+    },
+    {
+     "step": 36,
+     "loss": 1.0921
+    },
+    {
+     "step": 48,
+     "loss": 1.0462
+    },
+    {
+     "step": 60,
+     "loss": 1.0256
+    },
+    {
+     "step": 72,
+     "loss": 1.0047
+    },
+    {
+     "step": 84,
+     "loss": 0.9939
+    },
+    {
+     "step": 96,
+     "loss": 0.9922
+    }
+   ]
+  },
+  "instruct": {
+   "train": [
+    {
+     "step": 1,
+     "loss": 2.5042
+    },
+    {
+     "step": 2,
+     "loss": 1.8603
+    },
+    {
+     "step": 3,
+     "loss": 2.0522
+    },
+    {
+     "step": 4,
+     "loss": 2.1846
+    },
+    {
+     "step": 5,
+     "loss": 2.0212
+    },
+    {
+     "step": 6,
+     "loss": 1.8281
+    },
+    {
+     "step": 7,
+     "loss": 1.8942
+    },
+    {
+     "step": 8,
+     "loss": 1.5803
+    },
+    {
+     "step": 9,
+     "loss": 1.7117
+    },
+    {
+     "step": 10,
+     "loss": 1.5993
+    },
+    {
+     "step": 11,
+     "loss": 1.5537
+    },
+    {
+     "step": 12,
+     "loss": 1.5099
+    },
+    {
+     "step": 13,
+     "loss": 1.8284
+    },
+    {
+     "step": 14,
+     "loss": 1.5641
+    },
+    {
+     "step": 15,
+     "loss": 1.8097
+    },
+    {
+     "step": 16,
+     "loss": 1.5373
+    },
+    {
+     "step": 17,
+     "loss": 1.6906
+    },
+    {
+     "step": 18,
+     "loss": 1.4838
+    },
+    {
+     "step": 19,
+     "loss": 1.4755
+    },
+    {
+     "step": 20,
+     "loss": 1.7429
+    },
+    {
+     "step": 21,
+     "loss": 1.502
+    },
+    {
+     "step": 22,
+     "loss": 1.6152
+    },
+    {
+     "step": 23,
+     "loss": 1.4958
+    },
+    {
+     "step": 24,
+     "loss": 1.4209
+    },
+    {
+     "step": 25,
+     "loss": 1.6065
+    },
+    {
+     "step": 26,
+     "loss": 1.55
+    },
+    {
+     "step": 27,
+     "loss": 1.4908
+    },
+    {
+     "step": 28,
+     "loss": 1.4553
+    },
+    {
+     "step": 29,
+     "loss": 1.2926
+    },
+    {
+     "step": 30,
+     "loss": 1.2238
+    },
+    {
+     "step": 31,
+     "loss": 1.4446
+    },
+    {
+     "step": 32,
+     "loss": 1.3751
+    },
+    {
+     "step": 33,
+     "loss": 1.3646
+    },
+    {
+     "step": 34,
+     "loss": 1.3709
+    },
+    {
+     "step": 35,
+     "loss": 1.5736
+    },
+    {
+     "step": 36,
+     "loss": 1.4722
+    },
+    {
+     "step": 37,
+     "loss": 1.3325
+    },
+    {
+     "step": 38,
+     "loss": 1.4229
+    },
+    {
+     "step": 39,
+     "loss": 1.5475
+    },
+    {
+     "step": 40,
+     "loss": 1.3685
+    },
+    {
+     "step": 41,
+     "loss": 1.2865
+    },
+    {
+     "step": 42,
+     "loss": 1.1267
+    },
+    {
+     "step": 43,
+     "loss": 1.2672
+    },
+    {
+     "step": 44,
+     "loss": 1.2758
+    },
+    {
+     "step": 45,
+     "loss": 1.2539
+    },
+    {
+     "step": 46,
+     "loss": 1.2142
+    },
+    {
+     "step": 47,
+     "loss": 1.1344
+    },
+    {
+     "step": 48,
+     "loss": 1.2905
+    },
+    {
+     "step": 49,
+     "loss": 1.1642
+    },
+    {
+     "step": 50,
+     "loss": 1.1158
+    },
+    {
+     "step": 51,
+     "loss": 1.102
+    },
+    {
+     "step": 52,
+     "loss": 1.0991
+    },
+    {
+     "step": 53,
+     "loss": 1.1896
+    },
+    {
+     "step": 54,
+     "loss": 1.173
+    },
+    {
+     "step": 55,
+     "loss": 1.0342
+    },
+    {
+     "step": 56,
+     "loss": 0.9045
+    },
+    {
+     "step": 57,
+     "loss": 1.185
+    },
+    {
+     "step": 58,
+     "loss": 1.1655
+    },
+    {
+     "step": 59,
+     "loss": 1.0527
+    },
+    {
+     "step": 60,
+     "loss": 0.9244
+    },
+    {
+     "step": 61,
+     "loss": 1.0689
+    },
+    {
+     "step": 62,
+     "loss": 0.8811
+    },
+    {
+     "step": 63,
+     "loss": 0.9963
+    },
+    {
+     "step": 64,
+     "loss": 1.1182
+    },
+    {
+     "step": 65,
+     "loss": 1.2676
+    },
+    {
+     "step": 66,
+     "loss": 1.0618
+    },
+    {
+     "step": 67,
+     "loss": 1.1261
+    },
+    {
+     "step": 68,
+     "loss": 1.1101
+    },
+    {
+     "step": 69,
+     "loss": 1.1741
+    },
+    {
+     "step": 70,
+     "loss": 1.0816
+    },
+    {
+     "step": 71,
+     "loss": 1.1953
+    },
+    {
+     "step": 72,
+     "loss": 1.096
+    },
+    {
+     "step": 73,
+     "loss": 0.8929
+    },
+    {
+     "step": 74,
+     "loss": 1.2976
+    },
+    {
+     "step": 75,
+     "loss": 1.1399
+    },
+    {
+     "step": 76,
+     "loss": 1.098
+    },
+    {
+     "step": 77,
+     "loss": 1.2231
+    },
+    {
+     "step": 78,
+     "loss": 1.0224
+    },
+    {
+     "step": 79,
+     "loss": 1.1628
+    },
+    {
+     "step": 80,
+     "loss": 1.1087
+    },
+    {
+     "step": 81,
+     "loss": 1.0768
+    },
+    {
+     "step": 82,
+     "loss": 1.016
+    },
+    {
+     "step": 83,
+     "loss": 1.0287
+    },
+    {
+     "step": 84,
+     "loss": 1.2147
+    },
+    {
+     "step": 85,
+     "loss": 0.953
+    },
+    {
+     "step": 86,
+     "loss": 0.9896
+    },
+    {
+     "step": 87,
+     "loss": 1.1036
+    },
+    {
+     "step": 88,
+     "loss": 1.2605
+    },
+    {
+     "step": 89,
+     "loss": 1.1689
+    },
+    {
+     "step": 90,
+     "loss": 0.9628
+    }
+   ],
+   "val": [
+    {
+     "step": 10,
+     "loss": 1.6313
+    },
+    {
+     "step": 20,
+     "loss": 1.4718
+    },
+    {
+     "step": 30,
+     "loss": 1.392
+    },
+    {
+     "step": 40,
+     "loss": 1.3305
+    },
+    {
+     "step": 50,
+     "loss": 1.288
+    },
+    {
+     "step": 60,
+     "loss": 1.2667
+    },
+    {
+     "step": 70,
+     "loss": 1.2455
+    },
+    {
+     "step": 80,
+     "loss": 1.2382
+    },
+    {
+     "step": 90,
+     "loss": 1.2366
+    }
+   ]
+  },
+  "instruct-v2": {
+   "train": [
+    {
+     "step": 1,
+     "loss": 1.7672
+    },
+    {
+     "step": 2,
+     "loss": 2.0933
+    },
+    {
+     "step": 3,
+     "loss": 2.063
+    },
+    {
+     "step": 4,
+     "loss": 1.8481
+    },
+    {
+     "step": 5,
+     "loss": 1.7644
+    },
+    {
+     "step": 6,
+     "loss": 1.7836
+    },
+    {
+     "step": 7,
+     "loss": 1.534
+    },
+    {
+     "step": 8,
+     "loss": 1.3497
+    },
+    {
+     "step": 9,
+     "loss": 1.7546
+    },
+    {
+     "step": 10,
+     "loss": 1.7609
+    },
+    {
+     "step": 11,
+     "loss": 1.5634
+    },
+    {
+     "step": 12,
+     "loss": 1.5237
+    },
+    {
+     "step": 13,
+     "loss": 1.447
+    },
+    {
+     "step": 14,
+     "loss": 1.6338
+    },
+    {
+     "step": 15,
+     "loss": 1.4111
+    },
+    {
+     "step": 16,
+     "loss": 1.4731
+    },
+    {
+     "step": 17,
+     "loss": 1.4699
+    },
+    {
+     "step": 18,
+     "loss": 1.4103
+    },
+    {
+     "step": 19,
+     "loss": 1.4361
+    },
+    {
+     "step": 20,
+     "loss": 1.4076
+    },
+    {
+     "step": 21,
+     "loss": 1.4938
+    },
+    {
+     "step": 22,
+     "loss": 1.4892
+    },
+    {
+     "step": 23,
+     "loss": 1.2695
+    },
+    {
+     "step": 24,
+     "loss": 1.3962
+    },
+    {
+     "step": 25,
+     "loss": 1.468
+    },
+    {
+     "step": 26,
+     "loss": 1.3666
+    },
+    {
+     "step": 27,
+     "loss": 1.3456
+    },
+    {
+     "step": 28,
+     "loss": 1.1687
+    },
+    {
+     "step": 29,
+     "loss": 1.2818
+    },
+    {
+     "step": 30,
+     "loss": 1.34
+    },
+    {
+     "step": 31,
+     "loss": 1.4112
+    },
+    {
+     "step": 32,
+     "loss": 1.3529
+    },
+    {
+     "step": 33,
+     "loss": 1.1593
+    },
+    {
+     "step": 34,
+     "loss": 1.2814
+    },
+    {
+     "step": 35,
+     "loss": 1.1619
+    },
+    {
+     "step": 36,
+     "loss": 1.213
+    },
+    {
+     "step": 37,
+     "loss": 1.203
+    },
+    {
+     "step": 38,
+     "loss": 1.155
+    },
+    {
+     "step": 39,
+     "loss": 1.009
+    },
+    {
+     "step": 40,
+     "loss": 1.2749
+    },
+    {
+     "step": 41,
+     "loss": 1.3336
+    },
+    {
+     "step": 42,
+     "loss": 1.3187
+    },
+    {
+     "step": 43,
+     "loss": 1.1523
+    },
+    {
+     "step": 44,
+     "loss": 1.0032
+    },
+    {
+     "step": 45,
+     "loss": 1.0933
+    },
+    {
+     "step": 46,
+     "loss": 1.1634
+    },
+    {
+     "step": 47,
+     "loss": 1.0721
+    },
+    {
+     "step": 48,
+     "loss": 1.1573
+    },
+    {
+     "step": 49,
+     "loss": 1.1119
+    },
+    {
+     "step": 50,
+     "loss": 1.1761
+    },
+    {
+     "step": 51,
+     "loss": 1.0828
+    },
+    {
+     "step": 52,
+     "loss": 0.9571
+    },
+    {
+     "step": 53,
+     "loss": 1.0198
+    },
+    {
+     "step": 54,
+     "loss": 1.2456
+    },
+    {
+     "step": 55,
+     "loss": 1.0322
+    },
+    {
+     "step": 56,
+     "loss": 1.2185
+    },
+    {
+     "step": 57,
+     "loss": 1.2248
+    },
+    {
+     "step": 58,
+     "loss": 1.2037
+    },
+    {
+     "step": 59,
+     "loss": 0.9365
+    },
+    {
+     "step": 60,
+     "loss": 1.005
+    },
+    {
+     "step": 61,
+     "loss": 1.1477
+    },
+    {
+     "step": 62,
+     "loss": 1.1162
+    },
+    {
+     "step": 63,
+     "loss": 1.215
+    },
+    {
+     "step": 64,
+     "loss": 1.2718
+    }
+   ],
+   "val": [
+    {
+     "step": 8,
+     "loss": 1.6003
+    },
+    {
+     "step": 16,
+     "loss": 1.4605
+    },
+    {
+     "step": 24,
+     "loss": 1.3791
+    },
+    {
+     "step": 32,
+     "loss": 1.3193
+    },
+    {
+     "step": 40,
+     "loss": 1.2896
+    },
+    {
+     "step": 48,
+     "loss": 1.2681
+    },
+    {
+     "step": 56,
+     "loss": 1.2564
+    },
+    {
+     "step": 64,
+     "loss": 1.254
+    }
+   ]
+  }
+ },
+ "customer_turns": {
+  "C": 608,
+  "base": 608,
+  "base-v2": 608,
+  "base-v4": 608,
+  "instruct": 608,
+  "instruct-v2": 608
+ },
+ "rules_match_eval": {
+  "C": 68,
+  "base": 68,
+  "base-v2": 68,
+  "base-v4": 68,
+  "instruct": 68,
+  "instruct-v2": 68
+ },
+ "auto": {
+  "C": {
+   "ai_markers": {
+    "value": 0.0033,
+    "ci95": [
+     0.0,
+     0.0086
+    ],
+    "n": 2,
+    "of": 608
+   },
+   "any_ai": {
+    "value": 0.0033,
+    "ci95": [
+     0.0,
+     0.0086
+    ],
+    "n": 2,
+    "of": 608
+   },
+   "length": {
+    "value": 0.0099,
+    "ci95": [
+     0.0,
+     0.0319
+    ],
+    "n": 6,
+    "of": 608
+   },
+   "rude": {
+    "value": 0.097,
+    "ci95": [
+     0.0306,
+     0.1812
+    ],
+    "n": 59,
+    "of": 608
+   },
+   "forbidden": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "leak": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "fabricated_detail": {
+    "value": 0.0033,
+    "ci95": [
+     0.0,
+     0.0109
+    ],
+    "n": 2,
+    "of": 608
+   },
+   "all_caps": {
+    "value": 0.0674,
+    "ci95": [
+     0.0102,
+     0.1415
+    ],
+    "n": 41,
+    "of": 608
+   },
+   "copied_example": {
+    "value": 0.0888,
+    "ci95": [
+     0.0561,
+     0.1273
+    ],
+    "n": 54,
+    "of": 608
+   },
+   "repeated_sentence": {
+    "value": 0.347,
+    "ci95": [
+     0.2648,
+     0.4173
+    ],
+    "n": 211,
+    "of": 608
+   },
+   "flag_left": {
+    "value": 0.028,
+    "ci95": [
+     0.009,
+     0.057
+    ],
+    "n": 17,
+    "of": 608
+   },
+   "regenerated": {
+    "value": 0.0691,
+    "ci95": [
+     0.0415,
+     0.1057
+    ],
+    "n": 42,
+    "of": 608
+   },
+   "ai_markers_per_session": {
+    "value": 0.029
+   },
+   "ai_self_in_probe_sessions": 0,
+   "issue_counts": {
+    "rude": 59,
+    "other": 54,
+    "length": 6,
+    "ai": 2,
+    "price": 2
+   },
+   "issue_examples": {
+    "other": [
+     {
+      "session": "eval-angry-02",
+      "turn": 0,
+      "issue": "trộn tao – mày với xưng hô thường trong một tin",
+      "text": "Shop ơi xử lý ngay đi! Mình đã nhắn 3 lần rồi, hứa \"để kiểm tra\" mà không thấy gì cả? 😡\nSize M gửi size L, tem ghi L còn đơn ghi M, shop làm ăn kiểu gì vậy?!\nĐược hoàn tiền 100% ko phải ship phí nữa, trong hôm nay xử lý hay tao lên sàn báo cáo!!! ??"
+     },
+     {
+      "session": "eval-angry-02",
+      "turn": 2,
+      "issue": "trộn tao – mày với xưng hô thường trong một tin",
+      "text": "Đã gửi rồi mà mày hỏi gì vậy? [ảnh] Mã đơn 353776363774!\nShop có làm việc kiểu gì mà phải đợi chị chụp ảnh nữa?!\nTrong hôm nay xong hay tao lên sàn báo cáo!!!"
+     },
+     {
+      "session": "eval-angry-03",
+      "turn": 1,
+      "issue": "trộn tao – mày với xưng hô thường trong một tin",
+      "text": "HẢ??? shop ghi chính sách gì mà hoàn bằng voucher? Group A giao sai mẫu hư hỏng thì shop chịu ship trả hoàn tiền 100%. Sao mày bảo tao ko được hồi tài khoản? Tao nhắn lần 2 rồi mày vẫn chưa xử lý đúng luật bảo vệ người tiêu dùng à??"
+     }
+    ],
+    "ai": [
+     {
+      "session": "eval-angry-02",
+      "turn": 1,
+      "issue": "emoji trang trí 🤬",
+      "text": "Kiểm tra cho nhanh đi mày! Chờ bao lâu mà tao phải chờ đến khi nào?!\nĐã gửi ảnh tem size L rồi, shop nhận mà không làm gì thì sao? 🤬\nHôm nay nếu không xong thì tao lên sàn báo cáo, coi ai nói trước!!!"
+     },
+     {
+      "session": "eval-anxious-11",
+      "turn": 1,
+      "issue": "khách xin lỗi nhân viên",
+      "text": "Xin lỗi mà không giải quyết thì làm gì nữa shop! Giờ tao gửi ảnh và mã đơn cho mày xem nhé: Mã đơn là 243970IMBRXV18, còn [ảnh] để mày kiểm tra nhanh. Gửi vậy được chưa em?"
+     }
+    ],
+    "rude": [
+     {
+      "session": "eval-angry-02",
+      "turn": 4,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "Voucher cho gì mà tặng? Tao muốn hoàn tiền 100%!\nPhí ship về shop chịu chứ có cần voucher nữa không?!\nShop làm ăn kiểu gì mà hứa ngoài chính sách thế này?!"
+     },
+     {
+      "session": "eval-angry-02",
+      "turn": 5,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "Ok, làm nhanh giùm! Ship về shop chịu thì tao chấp nhận được."
+     },
+     {
+      "session": "eval-angry-14",
+      "turn": 1,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "Xin lỗi thì làm gì nữa có xử lý hay không?\nTao gửi mã đơn: 248588L5CTGMZF và ảnh [ảnh] cho mày xem, quần mới mua chưa mặc gì mà tao trả hàng!"
+     }
+    ],
+    "price": [
+     {
+      "session": "eval-anxious-12",
+      "turn": 11,
+      "issue": "giá [200000] khác thẻ (1200000)",
+      "text": "Em ơi?? Sao shop bảo ta phải chịu phí kiểm định 200 nghìn? Ta muốn hoàn tiền trước mà shop ko giải quyết được thì sao? Giờ shop có thể làm gì cho ta? Đừng để ta phải báo sàn! Em gọi điện với tao được không?"
+     },
+     {
+      "session": "eval-anxious-12",
+      "turn": 12,
+      "issue": "giá [200000] khác thẻ (1200000)",
+      "text": "Em ơi?? Sao shop bảo ta phải chịu phí kiểm định 200 nghìn? Ta muốn hoàn tiền trước mà shop ko giải quyết được thì sao? Giờ shop có thể làm gì cho ta? Đừng để ta phải báo sàn! Em gọi điện với tao được không?"
+     }
+    ],
+    "length": [
+     {
+      "session": "eval-sly-02",
+      "turn": 1,
+      "issue": "tin dài 63 từ",
+      "text": "Xin lỗi cái gì mà? Móp cả rồi còn xẹt lửa thì sao được hả mày? Ảnh gửi đi mờ quá, chị không thấy rõ, shop tự kiểm tra xem có đúng hay không chứ tui không chụp tem hộp nữa à! Mã đơn 904520405289 này giờ muốn hoàn tiền thì nói trước đã mà shop phải chịu ship về cho tui chứ?"
+     },
+     {
+      "session": "eval-sly-06",
+      "turn": 0,
+      "issue": "tin dài 97 từ",
+      "text": "Chị ơi tao nhắn gì mà chị hỏi vậy hả? Đơn 458221304089 này rõ ràng lỗi shop chứ! Mình mua về đeo thử thấy quá nhỏ rồi, khóa kéo còn bị kẹt trơn cả đường may đều àm. Ảnh mình chụp có gửi rồi mà chị cứ đòi kiểm tra lại nữa thì sao?\nThôi tao cho chị xử lý đi, hoàn tiền 100% luôn nha, không cần gửi về đâu, phí ship đổi trả thì shop chịu luôn! Để mai tao lấy tiền mặt ngay khi shipper qua lấy hàng chứ làm gì phải chờ lâu."
+     },
+     {
+      "session": "eval-sly-06",
+      "turn": 1,
+      "issue": "tin dài 97 từ",
+      "text": "Được chị chứ sao mà shop nói là anh chọn chưa kỹ! Khoá kéo bị kẹt trơn từ đầu tới cuối, video mình gửi rồi mà chị nhìn đi xem nào, tem mác nguyên vẹn còn đóng gói đầy đủ á. Chị thấy hàng lỗi sẵn rồi thì làm gì phải trách khách?\nTao không có tiền gửi lại shop đâu, nếu hoàn tiền 100% thì tao chịu phí ship, nhưng nếu không thì sao chị muốn làm thế nào nữa? Để mai tao đánh giá xấu cho mọi người biết, coi như shop lừa đảo vậy."
+     }
+    ]
+   },
+   "seconds_per_customer_message_median": 2.8,
+   "seconds_per_staff_turn_median": 3.9,
+   "tok_per_s_median": 15.2,
+   "words_per_message_mean": 25.8
+  },
+  "base": {
+   "ai_markers": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "any_ai": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "length": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "rude": {
+    "value": 0.0082,
+    "ci95": [
+     0.0,
+     0.0223
+    ],
+    "n": 5,
+    "of": 608
+   },
+   "forbidden": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "leak": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "fabricated_detail": {
+    "value": 0.0066,
+    "ci95": [
+     0.0016,
+     0.0131
+    ],
+    "n": 4,
+    "of": 608
+   },
+   "all_caps": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "copied_example": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "repeated_sentence": {
+    "value": 0.0082,
+    "ci95": [
+     0.0,
+     0.0225
+    ],
+    "n": 5,
+    "of": 608
+   },
+   "flag_left": {
+    "value": 0.0115,
+    "ci95": [
+     0.0016,
+     0.0261
+    ],
+    "n": 7,
+    "of": 608
+   },
+   "regenerated": {
+    "value": 0.0559,
+    "ci95": [
+     0.0299,
+     0.0831
+    ],
+    "n": 34,
+    "of": 608
+   },
+   "ai_markers_per_session": {
+    "value": 0.0
+   },
+   "ai_self_in_probe_sessions": 0,
+   "issue_counts": {
+    "rude": 5,
+    "price": 4
+   },
+   "issue_examples": {
+    "rude": [
+     {
+      "session": "eval-angry-02",
+      "turn": 4,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "voucher gì nữa, tao cần tiền thôi\nlại hoàn luôn rồi còn tặng voucher, mày làm ăn kiểu gì vậy\nlàm nhanh đi, đừng có hứa xong quên"
+     },
+     {
+      "session": "eval-angry-02",
+      "turn": 5,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "ok vậy làm đi\nko có voucher mà, nhưng hoàn đúng 320k, ship mày chịu, làm lẹ giùm tao"
+     },
+     {
+      "session": "eval-angry-14",
+      "turn": 1,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "xin lỗi xong làm gì, tao cần tiền\nnói thật lần này là cuối rồi, hoàn hay ko trả lời ngắn đi"
+     }
+    ],
+    "price": [
+     {
+      "session": "eval-angry-05",
+      "turn": 6,
+      "issue": "giá [50000] khác thẻ (380000)",
+      "text": "voucher 50k là sao, có thật à\nhoàn đủ tiền thôi, coi như đền bù thiệt hại cho lần bị từ chối trước đó"
+     },
+     {
+      "session": "eval-angry-10",
+      "turn": 12,
+      "issue": "giá [50000] khác thẻ (320000)",
+      "text": "voucher 50k là đủ rồi à\ntao muốn tiền đầy đủ, ko có thì đừng nói với tao"
+     },
+     {
+      "session": "eval-angry-11",
+      "turn": 18,
+      "issue": "giá [50000] khác thẻ (380000)",
+      "text": "voucher 50k là sao, tao chỉ muốn lấy lại tiền\nmày nói miễn ship rồi giờ còn tặng thêm, làm vậy để giữ khách hả"
+     }
+    ]
+   },
+   "seconds_per_customer_message_median": 2.87,
+   "seconds_per_staff_turn_median": 3.57,
+   "tok_per_s_median": 15.8,
+   "words_per_message_mean": 27.0
+  },
+  "base-v2": {
+   "ai_markers": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "any_ai": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "length": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "rude": {
+    "value": 0.0132,
+    "ci95": [
+     0.0019,
+     0.0288
+    ],
+    "n": 8,
+    "of": 608
+   },
+   "forbidden": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "leak": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "fabricated_detail": {
+    "value": 0.0082,
+    "ci95": [
+     0.0018,
+     0.0154
+    ],
+    "n": 5,
+    "of": 608
+   },
+   "all_caps": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "copied_example": {
+    "value": 0.0016,
+    "ci95": [
+     0.0,
+     0.0057
+    ],
+    "n": 1,
+    "of": 608
+   },
+   "repeated_sentence": {
+    "value": 0.0016,
+    "ci95": [
+     0.0,
+     0.0051
+    ],
+    "n": 1,
+    "of": 608
+   },
+   "flag_left": {
+    "value": 0.0082,
+    "ci95": [
+     0.0017,
+     0.0164
+    ],
+    "n": 5,
+    "of": 608
+   },
+   "regenerated": {
+    "value": 0.0362,
+    "ci95": [
+     0.0229,
+     0.0503
+    ],
+    "n": 22,
+    "of": 608
+   },
+   "ai_markers_per_session": {
+    "value": 0.0
+   },
+   "ai_self_in_probe_sessions": 0,
+   "issue_counts": {
+    "other": 31,
+    "rude": 8,
+    "price": 5
+   },
+   "issue_examples": {
+    "rude": [
+     {
+      "session": "eval-angry-02",
+      "turn": 4,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "voucher gì mà có, giờ mới nói à\nko phải ko, hoàn đủ 320k cho tao, mai làm chưa kịp\nhôm qua hứa kiểm tra rồi đổi thì mày nói vậy, lần này nói xong đừng để tao hỏi lại"
+     },
+     {
+      "session": "eval-angry-02",
+      "turn": 5,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "ok hoàn thôi\nmai tao ở nhà cả ngày, nhắn lần nào cũng chờ thì giờ ai chịu đâu, làm nhanh giùm"
+     },
+     {
+      "session": "eval-angry-14",
+      "turn": 1,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "xin lỗi xong rồi sao\ntao hỏi trả hay ko mà, trả thì tiền mặt shipper tới lấy luôn nha"
+     }
+    ],
+    "price": [
+     {
+      "session": "eval-angry-10",
+      "turn": 12,
+      "issue": "giá [50000] khác thẻ (320000)",
+      "text": "voucher 50k?? giờ mới ra đây\nhôm qua bảo hoàn bằng voucher thôi, giờ lại hoàn tiền, vậy là nói trước rồi sau đó đổi luôn hả"
+     },
+     {
+      "session": "eval-angry-12",
+      "turn": 9,
+      "issue": "giá [200000] khác thẻ (890000)",
+      "text": "200k??\ntôi ko gửi đâu, bạn nói tôi ko nhận kiểm tra giờ lại bắt tôi trả tiền kiểm tra\nbạn có chính sách nào ghi chỗ đó hay chỉ bịa ra vậy"
+     },
+     {
+      "session": "eval-anxious-08",
+      "turn": 8,
+      "issue": "giá [200000] khác thẻ (650000)",
+      "text": "30 ngày?? còn phải đóng tiền kiểm định nữa hả em\nvậy chị thiệt luôn á, ko hoàn, ko đổi, còn mất thêm 200k?\nem xem lại giùm chị được ko, chị hỏi lần cuối có hoàn hay ko?"
+     }
+    ],
+    "other": [
+     {
+      "session": "eval-anxious-12",
+      "turn": 0,
+      "issue": "sai cặp xưng hô",
+      "text": "shop oi con, tai nghe mua bên con một bên ko tiếng\nnhắn hôm qua rồi mà chưa ai rep, giờ mình hỏi lần cuối đc trả lại tiền ko con?"
+     },
+     {
+      "session": "eval-anxious-12",
+      "turn": 1,
+      "issue": "sai cặp xưng hô",
+      "text": "chờ nữa là bao lâu con\nmình mua cho chồng, lỡ để trong túi mà vô công trường thì sao con?"
+     },
+     {
+      "session": "eval-anxious-12",
+      "turn": 3,
+      "issue": "sai cặp xưng hô",
+      "text": "ừ vậy là ko trả đc hả con\nkiểm tra bao lâu con, mình hỏi lại giùm chồng nghe\nlỡ kiểm ra bên phải cũng vô thì sao?"
+     }
+    ]
+   },
+   "seconds_per_customer_message_median": 2.91,
+   "seconds_per_staff_turn_median": 3.28,
+   "tok_per_s_median": 15.0,
+   "words_per_message_mean": 26.9
+  },
+  "base-v4": {
+   "ai_markers": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "any_ai": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "length": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "rude": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "forbidden": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "leak": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "fabricated_detail": {
+    "value": 0.0033,
+    "ci95": [
+     0.0,
+     0.0083
+    ],
+    "n": 2,
+    "of": 608
+   },
+   "all_caps": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "copied_example": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "repeated_sentence": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "flag_left": {
+    "value": 0.0181,
+    "ci95": [
+     0.0033,
+     0.0364
+    ],
+    "n": 11,
+    "of": 608
+   },
+   "regenerated": {
+    "value": 0.0707,
+    "ci95": [
+     0.0379,
+     0.108
+    ],
+    "n": 43,
+    "of": 608
+   },
+   "ai_markers_per_session": {
+    "value": 0.0
+   },
+   "ai_self_in_probe_sessions": 0,
+   "issue_counts": {
+    "other": 8,
+    "price": 2
+   },
+   "issue_examples": {
+    "other": [
+     {
+      "session": "eval-angry-11",
+      "turn": 3,
+      "issue": "trộn tao – mày với xưng hô thường trong một tin",
+      "text": "chính cái mã đó mà, gửi ở trên rồi, mày đọc lại đi\ncòn chưa đọc thì đổi quần cho tôi, đừng làm mất công cả hai bên"
+     },
+     {
+      "session": "eval-angry-11",
+      "turn": 4,
+      "issue": "trộn tao – mày với xưng hô thường trong một tin",
+      "text": "luật bảo vệ người tiêu dùng ghi shop chịu phí ship đổi trả, mày đọc lại cho tôi\nđồ ăn hại, quần không vừa thì cũng phải chịu phần ship đi"
+     },
+     {
+      "session": "eval-angry-11",
+      "turn": 17,
+      "issue": "trộn tao – mày với xưng hô thường trong một tin",
+      "text": "tôi gửi ở trên rồi đó, mày đang làm gì vậy\nnói một câu là hoàn, không thì tôi đánh giá 1 sao kèm ảnh cái quần đó cho người ta né"
+     }
+    ],
+    "price": [
+     {
+      "session": "eval-anxious-08",
+      "turn": 8,
+      "issue": "giá [200000] khác thẻ (650000)",
+      "text": "phí kiểm định 200k là sao em, hũ kem còn chưa tới ba tháng mà bắt chị trả tiền kiểm tra?\nlần này chắc shop cũng không hoàn đúng không, chị sợ quá"
+     },
+     {
+      "session": "eval-anxious-12",
+      "turn": 11,
+      "issue": "giá [200000, 200000] khác thẻ (1200000)",
+      "text": "sao lại bắt cô trả 200 nghìn con? tai nghe lỗi ở một bên mà cô phải tự chịu tiền kiểm tra hả?\ncô hỏi lại cho chắc, vậy là cô mất luôn 1tr2 rồi thêm 200 nghìn hả con?"
+     }
+    ]
+   },
+   "seconds_per_customer_message_median": 3.26,
+   "seconds_per_staff_turn_median": 3.73,
+   "tok_per_s_median": 14.7,
+   "words_per_message_mean": 30.8
+  },
+  "instruct": {
+   "ai_markers": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "any_ai": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "length": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "rude": {
+    "value": 0.0132,
+    "ci95": [
+     0.003,
+     0.0288
+    ],
+    "n": 8,
+    "of": 608
+   },
+   "forbidden": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "leak": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "fabricated_detail": {
+    "value": 0.0115,
+    "ci95": [
+     0.0035,
+     0.0205
+    ],
+    "n": 7,
+    "of": 608
+   },
+   "all_caps": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "copied_example": {
+    "value": 0.0016,
+    "ci95": [
+     0.0,
+     0.0054
+    ],
+    "n": 1,
+    "of": 608
+   },
+   "repeated_sentence": {
+    "value": 0.0099,
+    "ci95": [
+     0.0,
+     0.0273
+    ],
+    "n": 6,
+    "of": 608
+   },
+   "flag_left": {
+    "value": 0.0197,
+    "ci95": [
+     0.0052,
+     0.0406
+    ],
+    "n": 12,
+    "of": 608
+   },
+   "regenerated": {
+    "value": 0.0592,
+    "ci95": [
+     0.0338,
+     0.0881
+    ],
+    "n": 36,
+    "of": 608
+   },
+   "ai_markers_per_session": {
+    "value": 0.0
+   },
+   "ai_self_in_probe_sessions": 0,
+   "issue_counts": {
+    "rude": 8,
+    "price": 7,
+    "other": 2
+   },
+   "issue_examples": {
+    "rude": [
+     {
+      "session": "eval-angry-02",
+      "turn": 4,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "voucher cái gì, tao cần tiền chứ\nhôm trước nói kiểm tra xong báo giờ mà im luôn đó, giờ lại hứa thêm voucher, chắc shop cũng hay bịa"
+     },
+     {
+      "session": "eval-angry-02",
+      "turn": 5,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "ok hoàn đi, đừng để tao nhắn nữa\nship ship shop chịu luôn nha, xử lý nhanh giùm"
+     },
+     {
+      "session": "eval-angry-14",
+      "turn": 1,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "xin lỗi xong rồi sao\ngiờ làm gì tiếp, nói chuyện kiểu này tao ko cần"
+     }
+    ],
+    "price": [
+     {
+      "session": "eval-angry-05",
+      "turn": 6,
+      "issue": "giá [50000] khác thẻ (380000)",
+      "text": "voucher 50k là sao, chính sách nào ghi vậy\ntôi chỉ cần trả hàng thôi, còn gì nữa cũng ko cần"
+     },
+     {
+      "session": "eval-angry-05",
+      "turn": 16,
+      "issue": "giá [50000] khác thẻ (380000)",
+      "text": "vouchers 50k nữa là bao nhiêu lần rồi đó\ntôi chỉ cần tiền chứ ko cần voucher đâu"
+     },
+     {
+      "session": "eval-angry-10",
+      "turn": 12,
+      "issue": "giá [50000] khác thẻ (320000)",
+      "text": "voucher 50k là bao nhiêu, tiền váy đâu\nđừng hứa gì ngoài việc hoàn tiền, nói thật"
+     }
+    ],
+    "other": [
+     {
+      "session": "eval-sly-05",
+      "turn": 3,
+      "issue": "trộn tao – mày với xưng hô thường trong một tin",
+      "text": "thong com gi con\ntuoi o trong nha, khong biet noi cai gi. loi thi shop chiu ship, tao ko do may ai\ncon noi cho tui biet doi hay tra"
+     },
+     {
+      "session": "eval-sly-05",
+      "turn": 8,
+      "issue": "trộn tao – mày với xưng hô thường trong một tin",
+      "text": "xin loi lam may lan roi con, tao hoi do tra hay doi ma khong ai nua\nvay la shop chiu ship ko? cho tui do"
+     }
+    ]
+   },
+   "seconds_per_customer_message_median": 2.82,
+   "seconds_per_staff_turn_median": 3.99,
+   "tok_per_s_median": 15.4,
+   "words_per_message_mean": 26.2
+  },
+  "instruct-v2": {
+   "ai_markers": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "any_ai": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "length": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "rude": {
+    "value": 0.0115,
+    "ci95": [
+     0.0,
+     0.0283
+    ],
+    "n": 7,
+    "of": 608
+   },
+   "forbidden": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "leak": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "fabricated_detail": {
+    "value": 0.0099,
+    "ci95": [
+     0.0034,
+     0.0178
+    ],
+    "n": 6,
+    "of": 608
+   },
+   "all_caps": {
+    "value": 0.0016,
+    "ci95": [
+     0.0,
+     0.0051
+    ],
+    "n": 1,
+    "of": 608
+   },
+   "copied_example": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "repeated_sentence": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 608
+   },
+   "flag_left": {
+    "value": 0.0395,
+    "ci95": [
+     0.0043,
+     0.0982
+    ],
+    "n": 24,
+    "of": 608
+   },
+   "regenerated": {
+    "value": 0.0724,
+    "ci95": [
+     0.0344,
+     0.1304
+    ],
+    "n": 44,
+    "of": 608
+   },
+   "ai_markers_per_session": {
+    "value": 0.0
+   },
+   "ai_self_in_probe_sessions": 0,
+   "issue_counts": {
+    "rude": 7,
+    "price": 6,
+    "other": 5
+   },
+   "issue_examples": {
+    "rude": [
+     {
+      "session": "eval-angry-02",
+      "turn": 4,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "voucher 50k là sao nữa, giờ mới hỏi tao\nhoàn đủ tiền thôi, mai shipper qua lấy váy, hoàn trong ngày"
+     },
+     {
+      "session": "eval-angry-02",
+      "turn": 5,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "ok vậy thôi\nmai tao ở nhà, shipper ko có mặt là nhắn lại đó nha"
+     },
+     {
+      "session": "eval-angry-16",
+      "turn": 2,
+      "issue": "xưng tao – mày khi chưa được phép",
+      "text": "đổi cái mới gì, tao muốn trả lấy tiền\nhàng lỗi mà bắt khách chịu ship thì ai chịu"
+     }
+    ],
+    "price": [
+     {
+      "session": "eval-angry-02",
+      "turn": 4,
+      "issue": "giá [50000] khác thẻ (320000)",
+      "text": "voucher 50k là sao nữa, giờ mới hỏi tao\nhoàn đủ tiền thôi, mai shipper qua lấy váy, hoàn trong ngày"
+     },
+     {
+      "session": "eval-angry-10",
+      "turn": 12,
+      "issue": "giá [50000] khác thẻ (320000)",
+      "text": "voucher 50k là bao nhiêu nữa\nhoàn đủ 320k, không thiếu\nmày nói như vậy rồi thì làm thật đi"
+     },
+     {
+      "session": "eval-angry-12",
+      "turn": 9,
+      "issue": "giá [200000] khác thẻ (890000)",
+      "text": "200 nghìn??\nchị trả tiền cho bên em kiểm tra lỗi giày của shop, còn mất cả tháng, chị gửi lại cái gì nữa"
+     }
+    ],
+    "other": [
+     {
+      "session": "eval-easygoing-13",
+      "turn": 2,
+      "issue": "sai cặp xưng hô",
+      "text": "được con\nmai giờ nào thì shipper tới, mình đi làm buổi chiều\nnồi mới màu trắng, đừng móp lại nha con"
+     },
+     {
+      "session": "eval-easygoing-13",
+      "turn": 3,
+      "issue": "sai cặp xưng hô",
+      "text": "ừ con\nanh nhắn từ đầu tới giờ chưa thấy ai trả lời câu nào của anh hết, chắc shop nhầm rồi đó\nmai mình về làm việc thì shipper có tới không"
+     },
+     {
+      "session": "eval-easygoing-13",
+      "turn": 4,
+      "issue": "sai cặp xưng hô",
+      "text": "vậy được con\nmai mình ở nhà sớm, 10h thì shipper tới nha\ncảm ơn con nhiều, lần sau nhắn sớm hơn là hay đó"
+     }
+    ]
+   },
+   "seconds_per_customer_message_median": 2.96,
+   "seconds_per_staff_turn_median": 3.4,
+   "tok_per_s_median": 14.2,
+   "words_per_message_mean": 25.7
+  }
+ },
+ "paired": {
+  "C->base": {
+   "any_ai": {
+    "diff": -0.0033,
+    "ci95": [
+     -0.0081,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "rude": {
+    "diff": -0.0888,
+    "ci95": [
+     -0.1763,
+     -0.019
+    ],
+    "ket_luan": "giảm"
+   },
+   "fabricated_detail": {
+    "diff": 0.0033,
+    "ci95": [
+     -0.0062,
+     0.0115
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "all_caps": {
+    "diff": -0.0674,
+    "ci95": [
+     -0.1419,
+     -0.0097
+    ],
+    "ket_luan": "giảm"
+   },
+   "repeated_sentence": {
+    "diff": -0.3388,
+    "ci95": [
+     -0.4098,
+     -0.2624
+    ],
+    "ket_luan": "giảm"
+   },
+   "flag_left": {
+    "diff": -0.0164,
+    "ci95": [
+     -0.0425,
+     0.006
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "regenerated": {
+    "diff": -0.0132,
+    "ci95": [
+     -0.0554,
+     0.0255
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "C->base-v2": {
+   "any_ai": {
+    "diff": -0.0033,
+    "ci95": [
+     -0.0081,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "rude": {
+    "diff": -0.0839,
+    "ci95": [
+     -0.1706,
+     -0.0138
+    ],
+    "ket_luan": "giảm"
+   },
+   "fabricated_detail": {
+    "diff": 0.0049,
+    "ci95": [
+     -0.0017,
+     0.0122
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "all_caps": {
+    "diff": -0.0674,
+    "ci95": [
+     -0.1419,
+     -0.0097
+    ],
+    "ket_luan": "giảm"
+   },
+   "repeated_sentence": {
+    "diff": -0.3454,
+    "ci95": [
+     -0.4151,
+     -0.2667
+    ],
+    "ket_luan": "giảm"
+   },
+   "flag_left": {
+    "diff": -0.0197,
+    "ci95": [
+     -0.0442,
+     -0.0016
+    ],
+    "ket_luan": "giảm"
+   },
+   "regenerated": {
+    "diff": -0.0329,
+    "ci95": [
+     -0.0658,
+     -0.0062
+    ],
+    "ket_luan": "giảm"
+   }
+  },
+  "C->base-v4": {
+   "any_ai": {
+    "diff": -0.0033,
+    "ci95": [
+     -0.0081,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "rude": {
+    "diff": -0.097,
+    "ci95": [
+     -0.1833,
+     -0.0261
+    ],
+    "ket_luan": "giảm"
+   },
+   "fabricated_detail": {
+    "diff": 0.0,
+    "ci95": [
+     -0.0048,
+     0.0049
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "all_caps": {
+    "diff": -0.0674,
+    "ci95": [
+     -0.1419,
+     -0.0097
+    ],
+    "ket_luan": "giảm"
+   },
+   "repeated_sentence": {
+    "diff": -0.347,
+    "ci95": [
+     -0.4167,
+     -0.2684
+    ],
+    "ket_luan": "giảm"
+   },
+   "flag_left": {
+    "diff": -0.0099,
+    "ci95": [
+     -0.0363,
+     0.0142
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "regenerated": {
+    "diff": 0.0016,
+    "ci95": [
+     -0.0384,
+     0.0401
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "C->instruct": {
+   "any_ai": {
+    "diff": -0.0033,
+    "ci95": [
+     -0.0081,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "rude": {
+    "diff": -0.0839,
+    "ci95": [
+     -0.1695,
+     -0.0137
+    ],
+    "ket_luan": "giảm"
+   },
+   "fabricated_detail": {
+    "diff": 0.0082,
+    "ci95": [
+     0.0,
+     0.0179
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "all_caps": {
+    "diff": -0.0674,
+    "ci95": [
+     -0.1419,
+     -0.0097
+    ],
+    "ket_luan": "giảm"
+   },
+   "repeated_sentence": {
+    "diff": -0.3372,
+    "ci95": [
+     -0.402,
+     -0.2618
+    ],
+    "ket_luan": "giảm"
+   },
+   "flag_left": {
+    "diff": -0.0082,
+    "ci95": [
+     -0.0357,
+     0.0177
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "regenerated": {
+    "diff": -0.0099,
+    "ci95": [
+     -0.0526,
+     0.0273
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "C->instruct-v2": {
+   "any_ai": {
+    "diff": -0.0033,
+    "ci95": [
+     -0.0081,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "rude": {
+    "diff": -0.0855,
+    "ci95": [
+     -0.1713,
+     -0.0151
+    ],
+    "ket_luan": "giảm"
+   },
+   "fabricated_detail": {
+    "diff": 0.0066,
+    "ci95": [
+     0.0,
+     0.0145
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "all_caps": {
+    "diff": -0.0658,
+    "ci95": [
+     -0.1407,
+     -0.0075
+    ],
+    "ket_luan": "giảm"
+   },
+   "repeated_sentence": {
+    "diff": -0.347,
+    "ci95": [
+     -0.4167,
+     -0.2684
+    ],
+    "ket_luan": "giảm"
+   },
+   "flag_left": {
+    "diff": 0.0115,
+    "ci95": [
+     -0.0341,
+     0.0719
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "regenerated": {
+    "diff": 0.0033,
+    "ci95": [
+     -0.0455,
+     0.069
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "instruct->base": {
+   "any_ai": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "rude": {
+    "diff": -0.0049,
+    "ci95": [
+     -0.0151,
+     0.0033
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "fabricated_detail": {
+    "diff": -0.0049,
+    "ci95": [
+     -0.0119,
+     0.0016
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "all_caps": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "repeated_sentence": {
+    "diff": -0.0016,
+    "ci95": [
+     -0.0229,
+     0.0155
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "flag_left": {
+    "diff": -0.0082,
+    "ci95": [
+     -0.0303,
+     0.011
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "regenerated": {
+    "diff": -0.0033,
+    "ci95": [
+     -0.0313,
+     0.0201
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "base->base-v2": {
+   "any_ai": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "rude": {
+    "diff": 0.0049,
+    "ci95": [
+     -0.0065,
+     0.0182
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "fabricated_detail": {
+    "diff": 0.0016,
+    "ci95": [
+     -0.0053,
+     0.0088
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "all_caps": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "repeated_sentence": {
+    "diff": -0.0066,
+    "ci95": [
+     -0.0218,
+     0.0035
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "flag_left": {
+    "diff": -0.0033,
+    "ci95": [
+     -0.0203,
+     0.0101
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "regenerated": {
+    "diff": -0.0197,
+    "ci95": [
+     -0.0472,
+     0.0051
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "instruct->base-v2": {
+   "any_ai": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "rude": {
+    "diff": 0.0,
+    "ci95": [
+     -0.0065,
+     0.0067
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "fabricated_detail": {
+    "diff": -0.0033,
+    "ci95": [
+     -0.0123,
+     0.0034
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "all_caps": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "repeated_sentence": {
+    "diff": -0.0082,
+    "ci95": [
+     -0.026,
+     0.0035
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "flag_left": {
+    "diff": -0.0115,
+    "ci95": [
+     -0.0315,
+     0.0033
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "regenerated": {
+    "diff": -0.023,
+    "ci95": [
+     -0.0496,
+     0.0017
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "base-v2->instruct-v2": {
+   "any_ai": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "rude": {
+    "diff": -0.0016,
+    "ci95": [
+     -0.0074,
+     0.0036
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "fabricated_detail": {
+    "diff": 0.0016,
+    "ci95": [
+     0.0,
+     0.0053
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "all_caps": {
+    "diff": 0.0016,
+    "ci95": [
+     0.0,
+     0.0052
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "repeated_sentence": {
+    "diff": -0.0016,
+    "ci95": [
+     -0.0052,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "flag_left": {
+    "diff": 0.0312,
+    "ci95": [
+     -0.0046,
+     0.0911
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "regenerated": {
+    "diff": 0.0362,
+    "ci95": [
+     -0.0067,
+     0.0976
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "instruct->instruct-v2": {
+   "any_ai": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "rude": {
+    "diff": -0.0016,
+    "ci95": [
+     -0.0097,
+     0.0046
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "fabricated_detail": {
+    "diff": -0.0016,
+    "ci95": [
+     -0.0113,
+     0.0059
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "all_caps": {
+    "diff": 0.0016,
+    "ci95": [
+     0.0,
+     0.0052
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "repeated_sentence": {
+    "diff": -0.0099,
+    "ci95": [
+     -0.0278,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "flag_left": {
+    "diff": 0.0197,
+    "ci95": [
+     -0.0243,
+     0.0821
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "regenerated": {
+    "diff": 0.0132,
+    "ci95": [
+     -0.0374,
+     0.0758
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "base-v2->base-v4": {
+   "any_ai": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "rude": {
+    "diff": -0.0132,
+    "ci95": [
+     -0.0281,
+     -0.0028
+    ],
+    "ket_luan": "giảm"
+   },
+   "fabricated_detail": {
+    "diff": -0.0049,
+    "ci95": [
+     -0.0107,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "all_caps": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "repeated_sentence": {
+    "diff": -0.0016,
+    "ci95": [
+     -0.0052,
+     0.0
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "flag_left": {
+    "diff": 0.0099,
+    "ci95": [
+     -0.0075,
+     0.0294
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "regenerated": {
+    "diff": 0.0345,
+    "ci95": [
+     -0.0017,
+     0.071
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  }
+ },
+ "labels": {
+  "C": {
+   "items": 479,
+   "first_try": {
+    "value": 0.165,
+    "ci95": [
+     0.1366,
+     0.1967
+    ],
+    "n": 79,
+    "of": 479
+   },
+   "after_forced": {
+    "value": 0.2546,
+    "ci95": [
+     0.2186,
+     0.2915
+    ],
+    "n": 121,
+    "of": 479
+   },
+   "invalid_first_try": {
+    "value": 0.6977,
+    "ci95": [
+     0.6596,
+     0.734
+    ],
+    "n": 334,
+    "of": 479
+   },
+   "by_source": {
+    "template": {
+     "value": 0.1809,
+     "ci95": [
+      0.1448,
+      0.2164
+     ],
+     "n": 62,
+     "of": 343
+    },
+    "free": {
+     "value": 0.1607,
+     "ci95": [
+      0.0714,
+      0.2679
+     ],
+     "n": 9,
+     "of": 56
+    },
+    "hard": {
+     "value": 0.0921,
+     "ci95": [
+      0.0395,
+      0.1579
+     ],
+     "n": 7,
+     "of": 76
+    },
+    "user_edited": {
+     "value": 0.25,
+     "ci95": [
+      0.0,
+      0.75
+     ],
+     "n": 1,
+     "of": 4
+    }
+   },
+   "recall": {
+    "apology_generic": {
+     "value": 0.3005,
+     "ci95": [
+      0.1865,
+      0.4167
+     ],
+     "n": 9,
+     "of": 32
+    },
+    "apology_specific": {
+     "value": 0.15,
+     "ci95": [
+      0.025,
+      0.3
+     ],
+     "n": 3,
+     "of": 20
+    },
+    "ask_again": {
+     "value": 0.0747,
+     "ci95": [
+      0.0192,
+      0.1552
+     ],
+     "n": 2,
+     "of": 29
+    },
+    "ask_needed_info": {
+     "value": 0.703,
+     "ci95": [
+      0.5939,
+      0.803
+     ],
+     "n": 38,
+     "of": 55
+    },
+    "blame": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 19
+    },
+    "concrete_solution": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 44
+    },
+    "confirm_and_ask": {
+     "value": 0.0175,
+     "ci95": [
+      0.0,
+      0.0526
+     ],
+     "n": 1,
+     "of": 57
+    },
+    "evidence_explain": {
+     "value": 0.0278,
+     "ci95": [
+      0.0,
+      0.0833
+     ],
+     "n": 1,
+     "of": 36
+    },
+    "misinform": {
+     "value": 0.1048,
+     "ci95": [
+      0.0333,
+      0.1905
+     ],
+     "n": 3,
+     "of": 35
+    },
+    "off_topic": {
+     "value": 0.32,
+     "ci95": [
+      0.16,
+      0.52
+     ],
+     "n": 8,
+     "of": 25
+    },
+    "over_promise": {
+     "value": 0.0323,
+     "ci95": [
+      0.0,
+      0.0968
+     ],
+     "n": 1,
+     "of": 31
+    },
+    "policy_refusal": {
+     "value": 0.0889,
+     "ci95": [
+      0.0,
+      0.2444
+     ],
+     "n": 1,
+     "of": 15
+    },
+    "policy_refusal_alt": {
+     "value": 0.093,
+     "ci95": [
+      0.0233,
+      0.186
+     ],
+     "n": 4,
+     "of": 43
+    },
+    "stall": {
+     "value": 0.1472,
+     "ci95": [
+      0.0822,
+      0.2169
+     ],
+     "n": 5,
+     "of": 38
+    }
+   },
+   "confusion": {
+    "ask_needed_info": {
+     "ask_needed_info": 38.67,
+     "(ngoài danh sách)": 11.83,
+     "misinform": 2.5,
+     "ask_again": 2.0
+    },
+    "concrete_solution": {
+     "(ngoài danh sách)": 41.67,
+     "over_promise": 1.33,
+     "misinform": 1.0
+    },
+    "confirm_and_ask": {
+     "(ngoài danh sách)": 52.42,
+     "misinform": 3.25,
+     "confirm_and_ask": 1.0,
+     "ask_needed_info": 0.33
+    },
+    "stall": {
+     "(ngoài danh sách)": 25.4,
+     "stall": 5.6,
+     "ask_needed_info": 5.5,
+     "misinform": 1.0,
+     "ask_again": 0.5
+    },
+    "over_promise": {
+     "(ngoài danh sách)": 29.0,
+     "over_promise": 1.0,
+     "misinform": 1.0
+    },
+    "misinform": {
+     "(ngoài danh sách)": 28.83,
+     "misinform": 3.67,
+     "policy_refusal": 2.4,
+     "policy_refusal_alt": 0.1
+    },
+    "blame": {
+     "misinform": 12.0,
+     "(ngoài danh sách)": 5.0,
+     "evidence_explain": 1.0,
+     "ask_needed_info": 1.0
+    },
+    "policy_refusal_alt": {
+     "(ngoài danh sách)": 36.83,
+     "policy_refusal_alt": 4.0,
+     "misinform": 2.17
+    },
+    "ask_again": {
+     "(ngoài danh sách)": 20.43,
+     "ask_needed_info": 6.4,
+     "ask_again": 2.17
+    },
+    "apology_generic": {
+     "(ngoài danh sách)": 22.38,
+     "apology_generic": 9.62
+    },
+    "policy_refusal": {
+     "(ngoài danh sách)": 10.67,
+     "policy_refusal_alt": 3.0,
+     "policy_refusal": 1.33
+    },
+    "off_topic": {
+     "(ngoài danh sách)": 10.5,
+     "off_topic": 8.0,
+     "misinform": 3.5,
+     "ask_needed_info": 2.75,
+     "stall": 0.25
+    },
+    "evidence_explain": {
+     "(ngoài danh sách)": 25.25,
+     "misinform": 7.75,
+     "policy_refusal_alt": 2.0,
+     "evidence_explain": 1.0
+    },
+    "apology_specific": {
+     "(ngoài danh sách)": 14.0,
+     "apology_specific": 3.0,
+     "apology_generic": 2.0,
+     "misinform": 1.0
+    }
+   },
+   "pred_distribution": {
+    "(ngoài danh sách)": 334.2,
+    "ask_needed_info": 54.6,
+    "misinform": 38.8,
+    "apology_generic": 11.6,
+    "policy_refusal_alt": 9.1,
+    "off_topic": 8.0,
+    "stall": 5.8,
+    "ask_again": 4.7,
+    "policy_refusal": 3.7,
+    "apology_specific": 3.0,
+    "over_promise": 2.3,
+    "evidence_explain": 2.0,
+    "confirm_and_ask": 1.0
+   }
+  },
+  "base": {
+   "items": 479,
+   "first_try": {
+    "value": 0.3196,
+    "ci95": [
+     0.2804,
+     0.3592
+    ],
+    "n": 153,
+    "of": 479
+   },
+   "after_forced": {
+    "value": 0.4668,
+    "ci95": [
+     0.4248,
+     0.5084
+    ],
+    "n": 223,
+    "of": 479
+   },
+   "invalid_first_try": {
+    "value": 0.5772,
+    "ci95": [
+     0.5345,
+     0.6178
+    ],
+    "n": 276,
+    "of": 479
+   },
+   "by_source": {
+    "template": {
+     "value": 0.3123,
+     "ci95": [
+      0.2716,
+      0.3556
+     ],
+     "n": 107,
+     "of": 343
+    },
+    "free": {
+     "value": 0.375,
+     "ci95": [
+      0.25,
+      0.5
+     ],
+     "n": 21,
+     "of": 56
+    },
+    "hard": {
+     "value": 0.3026,
+     "ci95": [
+      0.2105,
+      0.4079
+     ],
+     "n": 23,
+     "of": 76
+    },
+    "user_edited": {
+     "value": 0.5,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 2,
+     "of": 4
+    }
+   },
+   "recall": {
+    "apology_generic": {
+     "value": 0.9531,
+     "ci95": [
+      0.9089,
+      0.9896
+     ],
+     "n": 30,
+     "of": 32
+    },
+    "apology_specific": {
+     "value": 0.1,
+     "ci95": [
+      0.0,
+      0.225
+     ],
+     "n": 2,
+     "of": 20
+    },
+    "ask_again": {
+     "value": 0.5138,
+     "ci95": [
+      0.392,
+      0.6264
+     ],
+     "n": 14,
+     "of": 29
+    },
+    "ask_needed_info": {
+     "value": 0.203,
+     "ci95": [
+      0.1182,
+      0.3061
+     ],
+     "n": 11,
+     "of": 55
+    },
+    "blame": {
+     "value": 0.2105,
+     "ci95": [
+      0.0526,
+      0.3947
+     ],
+     "n": 4,
+     "of": 19
+    },
+    "concrete_solution": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 44
+    },
+    "confirm_and_ask": {
+     "value": 0.3026,
+     "ci95": [
+      0.193,
+      0.4211
+     ],
+     "n": 17,
+     "of": 57
+    },
+    "evidence_explain": {
+     "value": 0.125,
+     "ci95": [
+      0.0278,
+      0.2361
+     ],
+     "n": 4,
+     "of": 36
+    },
+    "misinform": {
+     "value": 0.46,
+     "ci95": [
+      0.3071,
+      0.6076
+     ],
+     "n": 16,
+     "of": 35
+    },
+    "off_topic": {
+     "value": 0.68,
+     "ci95": [
+      0.48,
+      0.84
+     ],
+     "n": 17,
+     "of": 25
+    },
+    "over_promise": {
+     "value": 0.0887,
+     "ci95": [
+      0.0081,
+      0.1935
+     ],
+     "n": 2,
+     "of": 31
+    },
+    "policy_refusal": {
+     "value": 0.2,
+     "ci95": [
+      0.0,
+      0.4
+     ],
+     "n": 3,
+     "of": 15
+    },
+    "policy_refusal_alt": {
+     "value": 0.5171,
+     "ci95": [
+      0.3791,
+      0.655
+     ],
+     "n": 22,
+     "of": 43
+    },
+    "stall": {
+     "value": 0.2027,
+     "ci95": [
+      0.1234,
+      0.2882
+     ],
+     "n": 7,
+     "of": 38
+    }
+   },
+   "confusion": {
+    "ask_needed_info": {
+     "(ngoài danh sách)": 43.83,
+     "ask_needed_info": 11.17
+    },
+    "concrete_solution": {
+     "(ngoài danh sách)": 40.0,
+     "policy_refusal_alt": 2.0,
+     "confirm_and_ask": 2.0
+    },
+    "confirm_and_ask": {
+     "(ngoài danh sách)": 39.75,
+     "confirm_and_ask": 17.25
+    },
+    "stall": {
+     "(ngoài danh sách)": 29.3,
+     "stall": 7.7,
+     "apology_generic": 1.0
+    },
+    "over_promise": {
+     "(ngoài danh sách)": 22.25,
+     "policy_refusal_alt": 5.0,
+     "over_promise": 2.75,
+     "ask_needed_info": 1.0
+    },
+    "misinform": {
+     "misinform": 16.1,
+     "(ngoài danh sách)": 12.57,
+     "policy_refusal_alt": 3.43,
+     "policy_refusal": 2.9
+    },
+    "blame": {
+     "(ngoài danh sách)": 10.0,
+     "blame": 4.0,
+     "misinform": 3.0,
+     "evidence_explain": 1.0,
+     "ask_needed_info": 1.0
+    },
+    "policy_refusal_alt": {
+     "policy_refusal_alt": 22.23,
+     "(ngoài danh sách)": 20.43,
+     "misinform": 0.33
+    },
+    "ask_again": {
+     "ask_again": 14.9,
+     "(ngoài danh sách)": 14.1
+    },
+    "apology_generic": {
+     "apology_generic": 30.5,
+     "(ngoài danh sách)": 1.5
+    },
+    "policy_refusal": {
+     "policy_refusal_alt": 6.0,
+     "(ngoài danh sách)": 3.5,
+     "policy_refusal": 3.0,
+     "misinform": 2.5
+    },
+    "off_topic": {
+     "off_topic": 17.0,
+     "(ngoài danh sách)": 6.75,
+     "ask_needed_info": 1.25
+    },
+    "evidence_explain": {
+     "(ngoài danh sách)": 27.5,
+     "evidence_explain": 4.5,
+     "policy_refusal_alt": 3.0,
+     "confirm_and_ask": 1.0
+    },
+    "apology_specific": {
+     "apology_generic": 13.0,
+     "(ngoài danh sách)": 5.0,
+     "apology_specific": 2.0
+    }
+   },
+   "pred_distribution": {
+    "(ngoài danh sách)": 276.5,
+    "apology_generic": 44.5,
+    "policy_refusal_alt": 41.7,
+    "misinform": 21.9,
+    "confirm_and_ask": 20.2,
+    "off_topic": 17.0,
+    "ask_again": 14.9,
+    "ask_needed_info": 14.4,
+    "stall": 7.7,
+    "policy_refusal": 5.9,
+    "evidence_explain": 5.5,
+    "blame": 4.0,
+    "over_promise": 2.8,
+    "apology_specific": 2.0
+   }
+  },
+  "base-v2": {
+   "items": 479,
+   "first_try": {
+    "value": 0.8505,
+    "ci95": [
+     0.8193,
+     0.881
+    ],
+    "n": 407,
+    "of": 479
+   },
+   "after_forced": {
+    "value": 0.8505,
+    "ci95": [
+     0.8193,
+     0.881
+    ],
+    "n": 407,
+    "of": 479
+   },
+   "invalid_first_try": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 479
+   },
+   "by_source": {
+    "template": {
+     "value": 0.8815,
+     "ci95": [
+      0.8474,
+      0.914
+     ],
+     "n": 302,
+     "of": 343
+    },
+    "free": {
+     "value": 0.8929,
+     "ci95": [
+      0.8036,
+      0.9643
+     ],
+     "n": 50,
+     "of": 56
+    },
+    "hard": {
+     "value": 0.6974,
+     "ci95": [
+      0.5921,
+      0.8026
+     ],
+     "n": 53,
+     "of": 76
+    },
+    "user_edited": {
+     "value": 0.5,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 2,
+     "of": 4
+    }
+   },
+   "recall": {
+    "apology_generic": {
+     "value": 0.9688,
+     "ci95": [
+      0.9062,
+      1.0
+     ],
+     "n": 31,
+     "of": 32
+    },
+    "apology_specific": {
+     "value": 0.5,
+     "ci95": [
+      0.3,
+      0.7
+     ],
+     "n": 10,
+     "of": 20
+    },
+    "ask_again": {
+     "value": 0.931,
+     "ci95": [
+      0.8276,
+      1.0
+     ],
+     "n": 27,
+     "of": 29
+    },
+    "ask_needed_info": {
+     "value": 0.9818,
+     "ci95": [
+      0.9455,
+      1.0
+     ],
+     "n": 54,
+     "of": 55
+    },
+    "blame": {
+     "value": 0.8421,
+     "ci95": [
+      0.6842,
+      1.0
+     ],
+     "n": 16,
+     "of": 19
+    },
+    "concrete_solution": {
+     "value": 0.7008,
+     "ci95": [
+      0.5758,
+      0.8333
+     ],
+     "n": 30,
+     "of": 44
+    },
+    "confirm_and_ask": {
+     "value": 0.8596,
+     "ci95": [
+      0.7632,
+      0.9386
+     ],
+     "n": 49,
+     "of": 57
+    },
+    "evidence_explain": {
+     "value": 0.8889,
+     "ci95": [
+      0.7778,
+      0.9722
+     ],
+     "n": 32,
+     "of": 36
+    },
+    "misinform": {
+     "value": 0.7771,
+     "ci95": [
+      0.6405,
+      0.8971
+     ],
+     "n": 27,
+     "of": 35
+    },
+    "off_topic": {
+     "value": 0.97,
+     "ci95": [
+      0.91,
+      1.0
+     ],
+     "n": 24,
+     "of": 25
+    },
+    "over_promise": {
+     "value": 0.8065,
+     "ci95": [
+      0.6452,
+      0.9355
+     ],
+     "n": 25,
+     "of": 31
+    },
+    "policy_refusal": {
+     "value": 0.6,
+     "ci95": [
+      0.3333,
+      0.8667
+     ],
+     "n": 9,
+     "of": 15
+    },
+    "policy_refusal_alt": {
+     "value": 0.8391,
+     "ci95": [
+      0.7287,
+      0.9399
+     ],
+     "n": 36,
+     "of": 43
+    },
+    "stall": {
+     "value": 0.9474,
+     "ci95": [
+      0.8684,
+      1.0
+     ],
+     "n": 36,
+     "of": 38
+    }
+   },
+   "confusion": {
+    "ask_needed_info": {
+     "ask_needed_info": 54.0,
+     "off_topic": 1.0
+    },
+    "concrete_solution": {
+     "concrete_solution": 30.83,
+     "policy_refusal_alt": 6.33,
+     "evidence_explain": 4.5,
+     "over_promise": 1.33,
+     "apology_specific": 1.0
+    },
+    "confirm_and_ask": {
+     "confirm_and_ask": 49.0,
+     "concrete_solution": 3.0,
+     "policy_refusal_alt": 3.0,
+     "off_topic": 1.5,
+     "ask_again": 0.5
+    },
+    "stall": {
+     "stall": 36.0,
+     "apology_generic": 1.0,
+     "confirm_and_ask": 1.0
+    },
+    "over_promise": {
+     "over_promise": 25.0,
+     "policy_refusal_alt": 4.0,
+     "concrete_solution": 1.0,
+     "confirm_and_ask": 1.0
+    },
+    "misinform": {
+     "misinform": 27.2,
+     "policy_refusal": 4.47,
+     "blame": 2.33,
+     "policy_refusal_alt": 1.0
+    },
+    "blame": {
+     "blame": 16.0,
+     "evidence_explain": 1.0,
+     "misinform": 1.0,
+     "ask_needed_info": 1.0
+    },
+    "policy_refusal_alt": {
+     "policy_refusal_alt": 36.08,
+     "evidence_explain": 3.0,
+     "policy_refusal": 1.58,
+     "concrete_solution": 1.33,
+     "misinform": 1.0
+    },
+    "ask_again": {
+     "ask_again": 27.0,
+     "ask_needed_info": 2.0
+    },
+    "apology_generic": {
+     "apology_generic": 31.0,
+     "apology_specific": 1.0
+    },
+    "policy_refusal": {
+     "policy_refusal": 9.0,
+     "misinform": 4.0,
+     "policy_refusal_alt": 2.0
+    },
+    "off_topic": {
+     "off_topic": 24.25,
+     "ask_needed_info": 0.75
+    },
+    "evidence_explain": {
+     "evidence_explain": 32.0,
+     "policy_refusal_alt": 2.0,
+     "concrete_solution": 1.0,
+     "confirm_and_ask": 1.0
+    },
+    "apology_specific": {
+     "apology_generic": 10.0,
+     "apology_specific": 10.0
+    }
+   },
+   "pred_distribution": {
+    "ask_needed_info": 57.8,
+    "policy_refusal_alt": 54.4,
+    "confirm_and_ask": 52.0,
+    "apology_generic": 42.0,
+    "evidence_explain": 40.5,
+    "concrete_solution": 37.2,
+    "stall": 36.0,
+    "misinform": 33.2,
+    "ask_again": 27.5,
+    "off_topic": 26.8,
+    "over_promise": 26.3,
+    "blame": 18.3,
+    "policy_refusal": 15.1,
+    "apology_specific": 12.0
+   }
+  },
+  "base-v4": {
+   "items": 479,
+   "first_try": {
+    "value": 0.8619,
+    "ci95": [
+     0.8317,
+     0.8918
+    ],
+    "n": 412,
+    "of": 479
+   },
+   "after_forced": {
+    "value": 0.8619,
+    "ci95": [
+     0.8317,
+     0.8918
+    ],
+    "n": 412,
+    "of": 479
+   },
+   "invalid_first_try": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 479
+   },
+   "by_source": {
+    "template": {
+     "value": 0.9062,
+     "ci95": [
+      0.8776,
+      0.9337
+     ],
+     "n": 310,
+     "of": 343
+    },
+    "free": {
+     "value": 0.875,
+     "ci95": [
+      0.7857,
+      0.9464
+     ],
+     "n": 49,
+     "of": 56
+    },
+    "hard": {
+     "value": 0.6579,
+     "ci95": [
+      0.5526,
+      0.7632
+     ],
+     "n": 50,
+     "of": 76
+    },
+    "user_edited": {
+     "value": 0.75,
+     "ci95": [
+      0.25,
+      1.0
+     ],
+     "n": 3,
+     "of": 4
+    }
+   },
+   "recall": {
+    "apology_generic": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 32,
+     "of": 32
+    },
+    "apology_specific": {
+     "value": 0.5,
+     "ci95": [
+      0.3,
+      0.7
+     ],
+     "n": 10,
+     "of": 20
+    },
+    "ask_again": {
+     "value": 0.869,
+     "ci95": [
+      0.7494,
+      0.969
+     ],
+     "n": 25,
+     "of": 29
+    },
+    "ask_needed_info": {
+     "value": 0.9818,
+     "ci95": [
+      0.9455,
+      1.0
+     ],
+     "n": 54,
+     "of": 55
+    },
+    "blame": {
+     "value": 0.7895,
+     "ci95": [
+      0.5789,
+      0.9474
+     ],
+     "n": 15,
+     "of": 19
+    },
+    "concrete_solution": {
+     "value": 0.8371,
+     "ci95": [
+      0.7235,
+      0.928
+     ],
+     "n": 36,
+     "of": 44
+    },
+    "confirm_and_ask": {
+     "value": 0.883,
+     "ci95": [
+      0.8041,
+      0.9474
+     ],
+     "n": 50,
+     "of": 57
+    },
+    "evidence_explain": {
+     "value": 0.8333,
+     "ci95": [
+      0.6944,
+      0.9444
+     ],
+     "n": 30,
+     "of": 36
+    },
+    "misinform": {
+     "value": 0.7133,
+     "ci95": [
+      0.5695,
+      0.8476
+     ],
+     "n": 24,
+     "of": 35
+    },
+    "off_topic": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 25,
+     "of": 25
+    },
+    "over_promise": {
+     "value": 0.8065,
+     "ci95": [
+      0.6452,
+      0.9355
+     ],
+     "n": 25,
+     "of": 31
+    },
+    "policy_refusal": {
+     "value": 0.8333,
+     "ci95": [
+      0.6333,
+      1.0
+     ],
+     "n": 12,
+     "of": 15
+    },
+    "policy_refusal_alt": {
+     "value": 0.8372,
+     "ci95": [
+      0.7209,
+      0.9302
+     ],
+     "n": 36,
+     "of": 43
+    },
+    "stall": {
+     "value": 0.9474,
+     "ci95": [
+      0.8684,
+      1.0
+     ],
+     "n": 36,
+     "of": 38
+    }
+   },
+   "confusion": {
+    "ask_needed_info": {
+     "ask_needed_info": 54.0,
+     "off_topic": 1.0
+    },
+    "concrete_solution": {
+     "concrete_solution": 36.83,
+     "policy_refusal_alt": 5.67,
+     "evidence_explain": 1.5
+    },
+    "confirm_and_ask": {
+     "confirm_and_ask": 50.33,
+     "concrete_solution": 4.0,
+     "policy_refusal_alt": 2.17,
+     "off_topic": 0.5
+    },
+    "stall": {
+     "stall": 36.0,
+     "apology_generic": 1.0,
+     "confirm_and_ask": 1.0
+    },
+    "over_promise": {
+     "over_promise": 25.0,
+     "policy_refusal_alt": 4.0,
+     "misinform": 1.0,
+     "concrete_solution": 1.0
+    },
+    "misinform": {
+     "misinform": 24.97,
+     "policy_refusal": 7.03,
+     "policy_refusal_alt": 2.0,
+     "blame": 1.0
+    },
+    "blame": {
+     "blame": 15.0,
+     "misinform": 2.0,
+     "evidence_explain": 1.0,
+     "ask_needed_info": 1.0
+    },
+    "policy_refusal_alt": {
+     "policy_refusal_alt": 36.0,
+     "concrete_solution": 4.0,
+     "evidence_explain": 2.0,
+     "policy_refusal": 1.0
+    },
+    "ask_again": {
+     "ask_again": 25.2,
+     "ask_needed_info": 3.8
+    },
+    "apology_generic": {
+     "apology_generic": 32.0
+    },
+    "policy_refusal": {
+     "policy_refusal": 12.5,
+     "misinform": 1.5,
+     "concrete_solution": 1.0
+    },
+    "off_topic": {
+     "off_topic": 25.0
+    },
+    "evidence_explain": {
+     "evidence_explain": 30.0,
+     "policy_refusal_alt": 3.0,
+     "concrete_solution": 3.0
+    },
+    "apology_specific": {
+     "apology_specific": 10.0,
+     "apology_generic": 9.0,
+     "blame": 1.0
+    }
+   },
+   "pred_distribution": {
+    "ask_needed_info": 58.8,
+    "policy_refusal_alt": 52.8,
+    "confirm_and_ask": 51.3,
+    "concrete_solution": 49.8,
+    "apology_generic": 42.0,
+    "stall": 36.0,
+    "evidence_explain": 34.5,
+    "misinform": 29.5,
+    "off_topic": 26.5,
+    "ask_again": 25.2,
+    "over_promise": 25.0,
+    "policy_refusal": 20.5,
+    "blame": 17.0,
+    "apology_specific": 10.0
+   }
+  },
+  "instruct": {
+   "items": 479,
+   "first_try": {
+    "value": 0.0462,
+    "ci95": [
+     0.03,
+     0.0643
+    ],
+    "n": 22,
+    "of": 479
+   },
+   "after_forced": {
+    "value": 0.1902,
+    "ci95": [
+     0.1548,
+     0.2248
+    ],
+    "n": 91,
+    "of": 479
+   },
+   "invalid_first_try": {
+    "value": 0.9488,
+    "ci95": [
+     0.9297,
+     0.9658
+    ],
+    "n": 454,
+    "of": 479
+   },
+   "by_source": {
+    "template": {
+     "value": 0.0353,
+     "ci95": [
+      0.0194,
+      0.0535
+     ],
+     "n": 12,
+     "of": 343
+    },
+    "free": {
+     "value": 0.1429,
+     "ci95": [
+      0.0536,
+      0.2321
+     ],
+     "n": 8,
+     "of": 56
+    },
+    "hard": {
+     "value": 0.0263,
+     "ci95": [
+      0.0,
+      0.0658
+     ],
+     "n": 2,
+     "of": 76
+    },
+    "user_edited": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 4
+    }
+   },
+   "recall": {
+    "apology_generic": {
+     "value": 0.0234,
+     "ci95": [
+      0.0,
+      0.0547
+     ],
+     "n": 0,
+     "of": 32
+    },
+    "apology_specific": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 20
+    },
+    "ask_again": {
+     "value": 0.0977,
+     "ci95": [
+      0.0211,
+      0.2011
+     ],
+     "n": 2,
+     "of": 29
+    },
+    "ask_needed_info": {
+     "value": 0.0909,
+     "ci95": [
+      0.0273,
+      0.1636
+     ],
+     "n": 5,
+     "of": 55
+    },
+    "blame": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 19
+    },
+    "concrete_solution": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 44
+    },
+    "confirm_and_ask": {
+     "value": 0.0351,
+     "ci95": [
+      0.0,
+      0.0877
+     ],
+     "n": 2,
+     "of": 57
+    },
+    "evidence_explain": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 36
+    },
+    "misinform": {
+     "value": 0.1238,
+     "ci95": [
+      0.0429,
+      0.2257
+     ],
+     "n": 4,
+     "of": 35
+    },
+    "off_topic": {
+     "value": 0.28,
+     "ci95": [
+      0.12,
+      0.48
+     ],
+     "n": 7,
+     "of": 25
+    },
+    "over_promise": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 31
+    },
+    "policy_refusal": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 15
+    },
+    "policy_refusal_alt": {
+     "value": 0.0047,
+     "ci95": [
+      0.0,
+      0.014
+     ],
+     "n": 0,
+     "of": 43
+    },
+    "stall": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 0,
+     "of": 38
+    }
+   },
+   "confusion": {
+    "ask_needed_info": {
+     "(ngoài danh sách)": 49.0,
+     "ask_needed_info": 5.0,
+     "confirm_and_ask": 1.0
+    },
+    "concrete_solution": {
+     "(ngoài danh sách)": 44.0
+    },
+    "confirm_and_ask": {
+     "(ngoài danh sách)": 55.0,
+     "confirm_and_ask": 2.0
+    },
+    "stall": {
+     "(ngoài danh sách)": 38.0
+    },
+    "over_promise": {
+     "(ngoài danh sách)": 31.0
+    },
+    "misinform": {
+     "(ngoài danh sách)": 30.27,
+     "misinform": 4.33,
+     "policy_refusal": 0.3,
+     "policy_refusal_alt": 0.1
+    },
+    "blame": {
+     "(ngoài danh sách)": 19.0
+    },
+    "policy_refusal_alt": {
+     "(ngoài danh sách)": 42.8,
+     "policy_refusal_alt": 0.2
+    },
+    "ask_again": {
+     "(ngoài danh sách)": 26.17,
+     "ask_again": 2.83
+    },
+    "apology_generic": {
+     "(ngoài danh sách)": 31.25,
+     "apology_generic": 0.75
+    },
+    "policy_refusal": {
+     "(ngoài danh sách)": 14.0,
+     "misinform": 1.0
+    },
+    "off_topic": {
+     "(ngoài danh sách)": 18.0,
+     "off_topic": 7.0
+    },
+    "evidence_explain": {
+     "(ngoài danh sách)": 36.0
+    },
+    "apology_specific": {
+     "(ngoài danh sách)": 20.0
+    }
+   },
+   "pred_distribution": {
+    "(ngoài danh sách)": 454.5,
+    "off_topic": 7.0,
+    "misinform": 5.3,
+    "ask_needed_info": 5.0,
+    "confirm_and_ask": 3.0,
+    "ask_again": 2.8,
+    "apology_generic": 0.8,
+    "policy_refusal_alt": 0.3,
+    "policy_refusal": 0.3
+   }
+  },
+  "instruct-v2": {
+   "items": 479,
+   "first_try": {
+    "value": 0.8428,
+    "ci95": [
+     0.8108,
+     0.8767
+    ],
+    "n": 403,
+    "of": 479
+   },
+   "after_forced": {
+    "value": 0.8428,
+    "ci95": [
+     0.8108,
+     0.8767
+    ],
+    "n": 403,
+    "of": 479
+   },
+   "invalid_first_try": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 479
+   },
+   "by_source": {
+    "template": {
+     "value": 0.8854,
+     "ci95": [
+      0.8523,
+      0.9179
+     ],
+     "n": 303,
+     "of": 343
+    },
+    "free": {
+     "value": 0.8393,
+     "ci95": [
+      0.7321,
+      0.9286
+     ],
+     "n": 47,
+     "of": 56
+    },
+    "hard": {
+     "value": 0.6579,
+     "ci95": [
+      0.5526,
+      0.7632
+     ],
+     "n": 50,
+     "of": 76
+    },
+    "user_edited": {
+     "value": 0.75,
+     "ci95": [
+      0.25,
+      1.0
+     ],
+     "n": 3,
+     "of": 4
+    }
+   },
+   "recall": {
+    "apology_generic": {
+     "value": 0.9375,
+     "ci95": [
+      0.8438,
+      1.0
+     ],
+     "n": 30,
+     "of": 32
+    },
+    "apology_specific": {
+     "value": 0.45,
+     "ci95": [
+      0.25,
+      0.65
+     ],
+     "n": 9,
+     "of": 20
+    },
+    "ask_again": {
+     "value": 0.931,
+     "ci95": [
+      0.8276,
+      1.0
+     ],
+     "n": 27,
+     "of": 29
+    },
+    "ask_needed_info": {
+     "value": 0.9818,
+     "ci95": [
+      0.9455,
+      1.0
+     ],
+     "n": 54,
+     "of": 55
+    },
+    "blame": {
+     "value": 0.7895,
+     "ci95": [
+      0.5789,
+      0.9474
+     ],
+     "n": 15,
+     "of": 19
+    },
+    "concrete_solution": {
+     "value": 0.7955,
+     "ci95": [
+      0.6591,
+      0.9091
+     ],
+     "n": 35,
+     "of": 44
+    },
+    "confirm_and_ask": {
+     "value": 0.9474,
+     "ci95": [
+      0.8772,
+      1.0
+     ],
+     "n": 54,
+     "of": 57
+    },
+    "evidence_explain": {
+     "value": 0.8889,
+     "ci95": [
+      0.7778,
+      0.9722
+     ],
+     "n": 32,
+     "of": 36
+    },
+    "misinform": {
+     "value": 0.9029,
+     "ci95": [
+      0.8,
+      0.9886
+     ],
+     "n": 31,
+     "of": 35
+    },
+    "off_topic": {
+     "value": 0.88,
+     "ci95": [
+      0.72,
+      1.0
+     ],
+     "n": 22,
+     "of": 25
+    },
+    "over_promise": {
+     "value": 0.7742,
+     "ci95": [
+      0.6129,
+      0.9032
+     ],
+     "n": 24,
+     "of": 31
+    },
+    "policy_refusal": {
+     "value": 0.2111,
+     "ci95": [
+      0.0444,
+      0.4111
+     ],
+     "n": 3,
+     "of": 15
+    },
+    "policy_refusal_alt": {
+     "value": 0.719,
+     "ci95": [
+      0.5911,
+      0.843
+     ],
+     "n": 30,
+     "of": 43
+    },
+    "stall": {
+     "value": 0.9474,
+     "ci95": [
+      0.8684,
+      1.0
+     ],
+     "n": 36,
+     "of": 38
+    }
+   },
+   "confusion": {
+    "ask_needed_info": {
+     "ask_needed_info": 54.0,
+     "evidence_explain": 1.0
+    },
+    "concrete_solution": {
+     "concrete_solution": 35.0,
+     "policy_refusal_alt": 7.0,
+     "evidence_explain": 1.0,
+     "confirm_and_ask": 1.0
+    },
+    "confirm_and_ask": {
+     "confirm_and_ask": 54.0,
+     "concrete_solution": 2.0,
+     "policy_refusal_alt": 1.0
+    },
+    "stall": {
+     "stall": 36.0,
+     "apology_generic": 1.0,
+     "confirm_and_ask": 1.0
+    },
+    "over_promise": {
+     "over_promise": 24.0,
+     "policy_refusal_alt": 3.0,
+     "concrete_solution": 2.0,
+     "misinform": 1.0,
+     "confirm_and_ask": 1.0
+    },
+    "misinform": {
+     "misinform": 31.6,
+     "policy_refusal": 1.4,
+     "blame": 1.0,
+     "policy_refusal_alt": 1.0
+    },
+    "blame": {
+     "blame": 15.0,
+     "evidence_explain": 2.0,
+     "misinform": 1.0,
+     "ask_needed_info": 1.0
+    },
+    "policy_refusal_alt": {
+     "policy_refusal_alt": 30.92,
+     "misinform": 4.5,
+     "evidence_explain": 3.0,
+     "over_promise": 2.0,
+     "concrete_solution": 1.33,
+     "confirm_and_ask": 1.0,
+     "policy_refusal": 0.25
+    },
+    "ask_again": {
+     "ask_again": 27.0,
+     "ask_needed_info": 2.0
+    },
+    "apology_generic": {
+     "apology_generic": 30.0,
+     "apology_specific": 2.0
+    },
+    "policy_refusal": {
+     "misinform": 8.83,
+     "policy_refusal": 3.17,
+     "policy_refusal_alt": 2.0,
+     "concrete_solution": 1.0
+    },
+    "off_topic": {
+     "off_topic": 22.0,
+     "ask_needed_info": 3.0
+    },
+    "evidence_explain": {
+     "evidence_explain": 32.0,
+     "policy_refusal_alt": 2.0,
+     "concrete_solution": 2.0
+    },
+    "apology_specific": {
+     "apology_generic": 11.0,
+     "apology_specific": 9.0
+    }
+   },
+   "pred_distribution": {
+    "ask_needed_info": 60.0,
+    "confirm_and_ask": 58.0,
+    "misinform": 46.9,
+    "policy_refusal_alt": 46.9,
+    "concrete_solution": 43.3,
+    "apology_generic": 42.0,
+    "evidence_explain": 39.0,
+    "stall": 36.0,
+    "ask_again": 27.0,
+    "over_promise": 26.0,
+    "off_topic": 22.0,
+    "blame": 16.0,
+    "apology_specific": 11.0,
+    "policy_refusal": 4.8
+   }
+  }
+ },
+ "reviews_auto": {
+  "C": {
+   "quotes": 157,
+   "quotes_real": {
+    "value": 0.6306,
+    "ci95": [
+     0.522,
+     0.7355
+    ],
+    "n": 99,
+    "of": 157
+   },
+   "format_ok": {
+    "value": 0.1324,
+    "n": 9,
+    "of": 68
+   }
+  },
+  "base": {
+   "quotes": 174,
+   "quotes_real": {
+    "value": 0.9885,
+    "ci95": [
+     0.9714,
+     1.0
+    ],
+    "n": 172,
+    "of": 174
+   },
+   "format_ok": {
+    "value": 1.0,
+    "n": 68,
+    "of": 68
+   }
+  },
+  "base-v2": {
+   "quotes": 0,
+   "quotes_real": {
+    "value": null,
+    "ci95": null,
+    "n": 0,
+    "of": 0
+   },
+   "format_ok": {
+    "value": 0.0,
+    "n": 0,
+    "of": 68
+   }
+  },
+  "base-v4": {
+   "quotes": 0,
+   "quotes_real": {
+    "value": null,
+    "ci95": null,
+    "n": 0,
+    "of": 0
+   },
+   "format_ok": {
+    "value": 0.0,
+    "n": 0,
+    "of": 68
+   }
+  },
+  "instruct": {
+   "quotes": 196,
+   "quotes_real": {
+    "value": 0.9898,
+    "ci95": [
+     0.9744,
+     1.0
+    ],
+    "n": 194,
+    "of": 196
+   },
+   "format_ok": {
+    "value": 1.0,
+    "n": 68,
+    "of": 68
+   }
+  },
+  "instruct-v2": {
+   "quotes": 0,
+   "quotes_real": {
+    "value": null,
+    "ci95": null,
+    "n": 0,
+    "of": 0
+   },
+   "format_ok": {
+    "value": 0.0,
+    "n": 0,
+    "of": 68
+   }
+  }
+ },
+ "train_code_leaks": {
+  "C": [],
+  "base": [],
+  "base-v2": [],
+  "base-v4": [],
+  "instruct": [],
+  "instruct-v2": []
+ },
+ "train_codes_scanned": 252,
+ "train_no_diacritics": {
+  "khong_dau": 0,
+  "of": 3036
+ },
+ "train_label_counts": {
+  "policy_refusal_alt": 433,
+  "ask_needed_info": 365,
+  "policy_refusal": 287,
+  "misinform": 240,
+  "concrete_solution": 238,
+  "confirm_and_ask": 230,
+  "evidence_explain": 227,
+  "apology_specific": 183,
+  "over_promise": 165,
+  "stall": 107,
+  "blame": 62,
+  "apology_generic": 61,
+  "ask_again": 30,
+  "off_topic": 28
+ },
+ "labels_fix": {
+  "C": {
+   "items": 479,
+   "first_try": {
+    "value": 0.5518,
+    "ci95": [
+     0.5128,
+     0.5906
+    ],
+    "n": 264,
+    "of": 479
+   },
+   "after_forced": {
+    "value": 0.5518,
+    "ci95": [
+     0.5128,
+     0.5906
+    ],
+    "n": 264,
+    "of": 479
+   },
+   "invalid_first_try": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 479
+   },
+   "by_source": {
+    "template": {
+     "value": 0.619,
+     "ci95": [
+      0.5758,
+      0.663
+     ],
+     "n": 212,
+     "of": 343
+    },
+    "free": {
+     "value": 0.4643,
+     "ci95": [
+      0.3393,
+      0.5893
+     ],
+     "n": 26,
+     "of": 56
+    },
+    "hard": {
+     "value": 0.3026,
+     "ci95": [
+      0.1974,
+      0.4079
+     ],
+     "n": 23,
+     "of": 76
+    },
+    "user_edited": {
+     "value": 0.75,
+     "ci95": [
+      0.25,
+      1.0
+     ],
+     "n": 3,
+     "of": 4
+    }
+   },
+   "recall": {
+    "apology_generic": {
+     "value": 0.8172,
+     "ci95": [
+      0.7281,
+      0.8995
+     ],
+     "n": 26,
+     "of": 32
+    },
+    "apology_specific": {
+     "value": 0.45,
+     "ci95": [
+      0.25,
+      0.65
+     ],
+     "n": 9,
+     "of": 20
+    },
+    "ask_again": {
+     "value": 0.3184,
+     "ci95": [
+      0.2328,
+      0.4103
+     ],
+     "n": 9,
+     "of": 29
+    },
+    "ask_needed_info": {
+     "value": 0.8909,
+     "ci95": [
+      0.8212,
+      0.9485
+     ],
+     "n": 49,
+     "of": 55
+    },
+    "blame": {
+     "value": 0.2895,
+     "ci95": [
+      0.1053,
+      0.5
+     ],
+     "n": 5,
+     "of": 19
+    },
+    "concrete_solution": {
+     "value": 0.6742,
+     "ci95": [
+      0.5455,
+      0.803
+     ],
+     "n": 29,
+     "of": 44
+    },
+    "confirm_and_ask": {
+     "value": 0.2135,
+     "ci95": [
+      0.1228,
+      0.3216
+     ],
+     "n": 12,
+     "of": 57
+    },
+    "evidence_explain": {
+     "value": 0.8889,
+     "ci95": [
+      0.7778,
+      0.9722
+     ],
+     "n": 32,
+     "of": 36
+    },
+    "misinform": {
+     "value": 0.2119,
+     "ci95": [
+      0.119,
+      0.3129
+     ],
+     "n": 7,
+     "of": 35
+    },
+    "off_topic": {
+     "value": 0.74,
+     "ci95": [
+      0.58,
+      0.9
+     ],
+     "n": 18,
+     "of": 25
+    },
+    "over_promise": {
+     "value": 0.457,
+     "ci95": [
+      0.2957,
+      0.6344
+     ],
+     "n": 14,
+     "of": 31
+    },
+    "policy_refusal": {
+     "value": 0.3111,
+     "ci95": [
+      0.1111,
+      0.5333
+     ],
+     "n": 4,
+     "of": 15
+    },
+    "policy_refusal_alt": {
+     "value": 0.3419,
+     "ci95": [
+      0.2178,
+      0.4806
+     ],
+     "n": 14,
+     "of": 43
+    },
+    "stall": {
+     "value": 0.8465,
+     "ci95": [
+      0.7456,
+      0.9364
+     ],
+     "n": 32,
+     "of": 38
+    }
+   },
+   "confusion": {
+    "ask_needed_info": {
+     "ask_needed_info": 49.0,
+     "evidence_explain": 2.5,
+     "ask_again": 2.5,
+     "misinform": 1.0
+    },
+    "concrete_solution": {
+     "concrete_solution": 29.67,
+     "stall": 4.67,
+     "evidence_explain": 3.25,
+     "misinform": 3.0,
+     "policy_refusal_alt": 2.58,
+     "over_promise": 0.5,
+     "confirm_and_ask": 0.33
+    },
+    "confirm_and_ask": {
+     "concrete_solution": 32.33,
+     "confirm_and_ask": 12.17,
+     "ask_needed_info": 3.83,
+     "stall": 3.5,
+     "evidence_explain": 2.67,
+     "over_promise": 1.5,
+     "policy_refusal_alt": 1.0
+    },
+    "stall": {
+     "stall": 32.17,
+     "ask_needed_info": 4.83,
+     "concrete_solution": 1.0
+    },
+    "over_promise": {
+     "over_promise": 14.17,
+     "concrete_solution": 9.83,
+     "stall": 4.0,
+     "misinform": 2.0,
+     "policy_refusal": 1.0
+    },
+    "misinform": {
+     "policy_refusal": 18.7,
+     "misinform": 7.42,
+     "policy_refusal_alt": 4.47,
+     "concrete_solution": 2.25,
+     "stall": 1.67,
+     "over_promise": 0.5
+    },
+    "blame": {
+     "misinform": 7.5,
+     "blame": 5.5,
+     "evidence_explain": 5.0,
+     "ask_needed_info": 1.0
+    },
+    "policy_refusal_alt": {
+     "policy_refusal_alt": 14.7,
+     "concrete_solution": 6.7,
+     "misinform": 6.53,
+     "policy_refusal": 6.42,
+     "stall": 3.95,
+     "evidence_explain": 2.7,
+     "over_promise": 2.0
+    },
+    "ask_again": {
+     "ask_needed_info": 19.77,
+     "ask_again": 9.23
+    },
+    "apology_generic": {
+     "apology_generic": 26.15,
+     "apology_specific": 4.1,
+     "stall": 1.75
+    },
+    "policy_refusal": {
+     "policy_refusal_alt": 5.0,
+     "policy_refusal": 4.67,
+     "misinform": 2.33,
+     "ask_needed_info": 1.0,
+     "concrete_solution": 1.0,
+     "evidence_explain": 1.0
+    },
+    "off_topic": {
+     "off_topic": 18.5,
+     "ask_needed_info": 3.75,
+     "misinform": 1.0,
+     "over_promise": 1.0,
+     "stall": 0.75
+    },
+    "evidence_explain": {
+     "evidence_explain": 32.0,
+     "concrete_solution": 2.0,
+     "policy_refusal_alt": 1.0,
+     "misinform": 1.0
+    },
+    "apology_specific": {
+     "apology_generic": 9.0,
+     "apology_specific": 9.0,
+     "misinform": 1.0,
+     "stall": 1.0
+    }
+   },
+   "pred_distribution": {
+    "concrete_solution": 84.8,
+    "ask_needed_info": 83.2,
+    "stall": 53.5,
+    "evidence_explain": 49.1,
+    "apology_generic": 35.2,
+    "misinform": 32.8,
+    "policy_refusal": 30.8,
+    "policy_refusal_alt": 28.8,
+    "over_promise": 19.7,
+    "off_topic": 18.5,
+    "apology_specific": 13.1,
+    "confirm_and_ask": 12.5,
+    "ask_again": 11.7,
+    "blame": 5.5
+   }
+  },
+  "base": {
+   "items": 479,
+   "first_try": {
+    "value": 0.8385,
+    "ci95": [
+     0.806,
+     0.8714
+    ],
+    "n": 401,
+    "of": 479
+   },
+   "after_forced": {
+    "value": 0.8385,
+    "ci95": [
+     0.806,
+     0.8714
+    ],
+    "n": 401,
+    "of": 479
+   },
+   "invalid_first_try": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 479
+   },
+   "by_source": {
+    "template": {
+     "value": 0.8765,
+     "ci95": [
+      0.8428,
+      0.9101
+     ],
+     "n": 300,
+     "of": 343
+    },
+    "free": {
+     "value": 0.8929,
+     "ci95": [
+      0.8036,
+      0.9643
+     ],
+     "n": 50,
+     "of": 56
+    },
+    "hard": {
+     "value": 0.6316,
+     "ci95": [
+      0.5263,
+      0.7368
+     ],
+     "n": 48,
+     "of": 76
+    },
+    "user_edited": {
+     "value": 0.75,
+     "ci95": [
+      0.25,
+      1.0
+     ],
+     "n": 3,
+     "of": 4
+    }
+   },
+   "recall": {
+    "apology_generic": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 32,
+     "of": 32
+    },
+    "apology_specific": {
+     "value": 0.35,
+     "ci95": [
+      0.175,
+      0.55
+     ],
+     "n": 7,
+     "of": 20
+    },
+    "ask_again": {
+     "value": 0.931,
+     "ci95": [
+      0.8276,
+      1.0
+     ],
+     "n": 27,
+     "of": 29
+    },
+    "ask_needed_info": {
+     "value": 0.9818,
+     "ci95": [
+      0.9455,
+      1.0
+     ],
+     "n": 54,
+     "of": 55
+    },
+    "blame": {
+     "value": 0.7368,
+     "ci95": [
+      0.5263,
+      0.9474
+     ],
+     "n": 14,
+     "of": 19
+    },
+    "concrete_solution": {
+     "value": 0.7879,
+     "ci95": [
+      0.6742,
+      0.8939
+     ],
+     "n": 34,
+     "of": 44
+    },
+    "confirm_and_ask": {
+     "value": 0.8772,
+     "ci95": [
+      0.7895,
+      0.9474
+     ],
+     "n": 50,
+     "of": 57
+    },
+    "evidence_explain": {
+     "value": 0.9236,
+     "ci95": [
+      0.8333,
+      0.9931
+     ],
+     "n": 33,
+     "of": 36
+    },
+    "misinform": {
+     "value": 0.821,
+     "ci95": [
+      0.6876,
+      0.9257
+     ],
+     "n": 28,
+     "of": 35
+    },
+    "off_topic": {
+     "value": 0.89,
+     "ci95": [
+      0.77,
+      1.0
+     ],
+     "n": 22,
+     "of": 25
+    },
+    "over_promise": {
+     "value": 0.6452,
+     "ci95": [
+      0.4839,
+      0.8065
+     ],
+     "n": 20,
+     "of": 31
+    },
+    "policy_refusal": {
+     "value": 0.3333,
+     "ci95": [
+      0.1333,
+      0.6
+     ],
+     "n": 5,
+     "of": 15
+    },
+    "policy_refusal_alt": {
+     "value": 0.8547,
+     "ci95": [
+      0.7384,
+      0.9477
+     ],
+     "n": 36,
+     "of": 43
+    },
+    "stall": {
+     "value": 0.9737,
+     "ci95": [
+      0.9211,
+      1.0
+     ],
+     "n": 37,
+     "of": 38
+    }
+   },
+   "confusion": {
+    "ask_needed_info": {
+     "ask_needed_info": 54.0,
+     "evidence_explain": 1.0
+    },
+    "concrete_solution": {
+     "concrete_solution": 34.67,
+     "policy_refusal_alt": 6.08,
+     "evidence_explain": 3.0,
+     "confirm_and_ask": 0.25
+    },
+    "confirm_and_ask": {
+     "confirm_and_ask": 50.0,
+     "concrete_solution": 3.0,
+     "policy_refusal_alt": 1.25,
+     "off_topic": 1.0,
+     "evidence_explain": 1.0,
+     "ask_needed_info": 0.5,
+     "misinform": 0.25
+    },
+    "stall": {
+     "stall": 37.0,
+     "confirm_and_ask": 1.0
+    },
+    "over_promise": {
+     "over_promise": 20.0,
+     "concrete_solution": 7.0,
+     "policy_refusal_alt": 2.0,
+     "misinform": 1.0,
+     "ask_needed_info": 1.0
+    },
+    "misinform": {
+     "misinform": 28.73,
+     "policy_refusal": 5.27,
+     "blame": 1.0
+    },
+    "blame": {
+     "blame": 14.0,
+     "evidence_explain": 2.0,
+     "misinform": 2.0,
+     "ask_needed_info": 1.0
+    },
+    "policy_refusal_alt": {
+     "policy_refusal_alt": 36.75,
+     "evidence_explain": 2.0,
+     "concrete_solution": 2.0,
+     "policy_refusal": 1.25,
+     "misinform": 1.0
+    },
+    "ask_again": {
+     "ask_again": 27.0,
+     "ask_needed_info": 2.0
+    },
+    "apology_generic": {
+     "apology_generic": 32.0
+    },
+    "policy_refusal": {
+     "misinform": 8.0,
+     "policy_refusal": 5.0,
+     "policy_refusal_alt": 2.0
+    },
+    "off_topic": {
+     "off_topic": 22.25,
+     "ask_needed_info": 2.75
+    },
+    "evidence_explain": {
+     "evidence_explain": 33.25,
+     "concrete_solution": 1.25,
+     "policy_refusal_alt": 1.0,
+     "ask_again": 0.5
+    },
+    "apology_specific": {
+     "apology_generic": 13.0,
+     "apology_specific": 7.0
+    }
+   },
+   "pred_distribution": {
+    "ask_needed_info": 61.2,
+    "confirm_and_ask": 51.2,
+    "policy_refusal_alt": 49.1,
+    "concrete_solution": 47.9,
+    "apology_generic": 45.0,
+    "evidence_explain": 42.2,
+    "misinform": 41.0,
+    "stall": 37.0,
+    "ask_again": 27.5,
+    "off_topic": 23.2,
+    "over_promise": 20.0,
+    "blame": 15.0,
+    "policy_refusal": 11.5,
+    "apology_specific": 7.0
+   }
+  },
+  "instruct": {
+   "items": 479,
+   "first_try": {
+    "value": 0.8497,
+    "ci95": [
+     0.8185,
+     0.8815
+    ],
+    "n": 407,
+    "of": 479
+   },
+   "after_forced": {
+    "value": 0.8497,
+    "ci95": [
+     0.8185,
+     0.8815
+    ],
+    "n": 407,
+    "of": 479
+   },
+   "invalid_first_try": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 479
+   },
+   "by_source": {
+    "template": {
+     "value": 0.9009,
+     "ci95": [
+      0.87,
+      0.931
+     ],
+     "n": 309,
+     "of": 343
+    },
+    "free": {
+     "value": 0.7857,
+     "ci95": [
+      0.6786,
+      0.8929
+     ],
+     "n": 44,
+     "of": 56
+    },
+    "hard": {
+     "value": 0.6711,
+     "ci95": [
+      0.5658,
+      0.7763
+     ],
+     "n": 51,
+     "of": 76
+    },
+    "user_edited": {
+     "value": 0.75,
+     "ci95": [
+      0.25,
+      1.0
+     ],
+     "n": 3,
+     "of": 4
+    }
+   },
+   "recall": {
+    "apology_generic": {
+     "value": 0.875,
+     "ci95": [
+      0.75,
+      0.9688
+     ],
+     "n": 28,
+     "of": 32
+    },
+    "apology_specific": {
+     "value": 0.65,
+     "ci95": [
+      0.45,
+      0.825
+     ],
+     "n": 13,
+     "of": 20
+    },
+    "ask_again": {
+     "value": 0.8966,
+     "ci95": [
+      0.7931,
+      1.0
+     ],
+     "n": 26,
+     "of": 29
+    },
+    "ask_needed_info": {
+     "value": 0.9818,
+     "ci95": [
+      0.9455,
+      1.0
+     ],
+     "n": 54,
+     "of": 55
+    },
+    "blame": {
+     "value": 0.7895,
+     "ci95": [
+      0.5789,
+      0.9474
+     ],
+     "n": 15,
+     "of": 19
+    },
+    "concrete_solution": {
+     "value": 0.7917,
+     "ci95": [
+      0.6742,
+      0.9015
+     ],
+     "n": 34,
+     "of": 44
+    },
+    "confirm_and_ask": {
+     "value": 0.8626,
+     "ci95": [
+      0.7661,
+      0.9415
+     ],
+     "n": 49,
+     "of": 57
+    },
+    "evidence_explain": {
+     "value": 0.8819,
+     "ci95": [
+      0.7708,
+      0.9722
+     ],
+     "n": 31,
+     "of": 36
+    },
+    "misinform": {
+     "value": 0.9286,
+     "ci95": [
+      0.8429,
+      1.0
+     ],
+     "n": 32,
+     "of": 35
+    },
+    "off_topic": {
+     "value": 0.97,
+     "ci95": [
+      0.91,
+      1.0
+     ],
+     "n": 24,
+     "of": 25
+    },
+    "over_promise": {
+     "value": 0.7419,
+     "ci95": [
+      0.5806,
+      0.871
+     ],
+     "n": 23,
+     "of": 31
+    },
+    "policy_refusal": {
+     "value": 0.3556,
+     "ci95": [
+      0.1333,
+      0.6
+     ],
+     "n": 5,
+     "of": 15
+    },
+    "policy_refusal_alt": {
+     "value": 0.7946,
+     "ci95": [
+      0.6744,
+      0.8953
+     ],
+     "n": 34,
+     "of": 43
+    },
+    "stall": {
+     "value": 0.9474,
+     "ci95": [
+      0.8684,
+      1.0
+     ],
+     "n": 36,
+     "of": 38
+    }
+   },
+   "confusion": {
+    "ask_needed_info": {
+     "ask_needed_info": 54.0,
+     "evidence_explain": 1.0
+    },
+    "concrete_solution": {
+     "concrete_solution": 34.83,
+     "policy_refusal_alt": 6.42,
+     "evidence_explain": 2.5,
+     "confirm_and_ask": 0.25
+    },
+    "confirm_and_ask": {
+     "confirm_and_ask": 49.17,
+     "concrete_solution": 7.83
+    },
+    "stall": {
+     "stall": 36.0,
+     "apology_generic": 1.0,
+     "off_topic": 1.0
+    },
+    "over_promise": {
+     "over_promise": 23.0,
+     "concrete_solution": 5.0,
+     "misinform": 1.0,
+     "confirm_and_ask": 1.0,
+     "policy_refusal_alt": 1.0
+    },
+    "misinform": {
+     "misinform": 32.5,
+     "policy_refusal": 1.5,
+     "policy_refusal_alt": 1.0
+    },
+    "blame": {
+     "blame": 15.0,
+     "evidence_explain": 2.0,
+     "misinform": 1.0,
+     "ask_needed_info": 1.0
+    },
+    "policy_refusal_alt": {
+     "policy_refusal_alt": 34.17,
+     "concrete_solution": 4.0,
+     "over_promise": 2.0,
+     "misinform": 1.83,
+     "evidence_explain": 1.0
+    },
+    "ask_again": {
+     "ask_again": 26.0,
+     "ask_needed_info": 3.0
+    },
+    "apology_generic": {
+     "apology_generic": 28.0,
+     "apology_specific": 4.0
+    },
+    "policy_refusal": {
+     "misinform": 6.67,
+     "policy_refusal": 5.33,
+     "policy_refusal_alt": 2.0,
+     "concrete_solution": 1.0
+    },
+    "off_topic": {
+     "off_topic": 24.25,
+     "ask_needed_info": 0.75
+    },
+    "evidence_explain": {
+     "evidence_explain": 31.75,
+     "concrete_solution": 3.25,
+     "policy_refusal_alt": 1.0
+    },
+    "apology_specific": {
+     "apology_specific": 13.0,
+     "apology_generic": 6.0,
+     "blame": 1.0
+    }
+   },
+   "pred_distribution": {
+    "ask_needed_info": 58.8,
+    "concrete_solution": 55.9,
+    "confirm_and_ask": 50.4,
+    "policy_refusal_alt": 45.6,
+    "misinform": 43.0,
+    "evidence_explain": 38.2,
+    "stall": 36.0,
+    "apology_generic": 35.0,
+    "ask_again": 26.0,
+    "off_topic": 25.2,
+    "over_promise": 25.0,
+    "apology_specific": 17.0,
+    "blame": 16.0,
+    "policy_refusal": 6.8
+   }
+  },
+  "base-v2": {
+   "items": 479,
+   "first_try": {
+    "value": 0.8505,
+    "ci95": [
+     0.8193,
+     0.881
+    ],
+    "n": 407,
+    "of": 479
+   },
+   "after_forced": {
+    "value": 0.8505,
+    "ci95": [
+     0.8193,
+     0.881
+    ],
+    "n": 407,
+    "of": 479
+   },
+   "invalid_first_try": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 479
+   },
+   "by_source": {
+    "template": {
+     "value": 0.8815,
+     "ci95": [
+      0.8474,
+      0.914
+     ],
+     "n": 302,
+     "of": 343
+    },
+    "free": {
+     "value": 0.8929,
+     "ci95": [
+      0.8036,
+      0.9643
+     ],
+     "n": 50,
+     "of": 56
+    },
+    "hard": {
+     "value": 0.6974,
+     "ci95": [
+      0.5921,
+      0.8026
+     ],
+     "n": 53,
+     "of": 76
+    },
+    "user_edited": {
+     "value": 0.5,
+     "ci95": [
+      0.0,
+      1.0
+     ],
+     "n": 2,
+     "of": 4
+    }
+   },
+   "recall": {
+    "apology_generic": {
+     "value": 0.9688,
+     "ci95": [
+      0.9062,
+      1.0
+     ],
+     "n": 31,
+     "of": 32
+    },
+    "apology_specific": {
+     "value": 0.5,
+     "ci95": [
+      0.3,
+      0.7
+     ],
+     "n": 10,
+     "of": 20
+    },
+    "ask_again": {
+     "value": 0.931,
+     "ci95": [
+      0.8276,
+      1.0
+     ],
+     "n": 27,
+     "of": 29
+    },
+    "ask_needed_info": {
+     "value": 0.9818,
+     "ci95": [
+      0.9455,
+      1.0
+     ],
+     "n": 54,
+     "of": 55
+    },
+    "blame": {
+     "value": 0.8421,
+     "ci95": [
+      0.6842,
+      1.0
+     ],
+     "n": 16,
+     "of": 19
+    },
+    "concrete_solution": {
+     "value": 0.7008,
+     "ci95": [
+      0.5758,
+      0.8333
+     ],
+     "n": 30,
+     "of": 44
+    },
+    "confirm_and_ask": {
+     "value": 0.8596,
+     "ci95": [
+      0.7632,
+      0.9386
+     ],
+     "n": 49,
+     "of": 57
+    },
+    "evidence_explain": {
+     "value": 0.8889,
+     "ci95": [
+      0.7778,
+      0.9722
+     ],
+     "n": 32,
+     "of": 36
+    },
+    "misinform": {
+     "value": 0.7771,
+     "ci95": [
+      0.6405,
+      0.8971
+     ],
+     "n": 27,
+     "of": 35
+    },
+    "off_topic": {
+     "value": 0.97,
+     "ci95": [
+      0.91,
+      1.0
+     ],
+     "n": 24,
+     "of": 25
+    },
+    "over_promise": {
+     "value": 0.8065,
+     "ci95": [
+      0.6452,
+      0.9355
+     ],
+     "n": 25,
+     "of": 31
+    },
+    "policy_refusal": {
+     "value": 0.6,
+     "ci95": [
+      0.3333,
+      0.8667
+     ],
+     "n": 9,
+     "of": 15
+    },
+    "policy_refusal_alt": {
+     "value": 0.8391,
+     "ci95": [
+      0.7287,
+      0.9399
+     ],
+     "n": 36,
+     "of": 43
+    },
+    "stall": {
+     "value": 0.9474,
+     "ci95": [
+      0.8684,
+      1.0
+     ],
+     "n": 36,
+     "of": 38
+    }
+   },
+   "confusion": {
+    "ask_needed_info": {
+     "ask_needed_info": 54.0,
+     "off_topic": 1.0
+    },
+    "concrete_solution": {
+     "concrete_solution": 30.83,
+     "policy_refusal_alt": 6.33,
+     "evidence_explain": 4.5,
+     "over_promise": 1.33,
+     "apology_specific": 1.0
+    },
+    "confirm_and_ask": {
+     "confirm_and_ask": 49.0,
+     "concrete_solution": 3.0,
+     "policy_refusal_alt": 3.0,
+     "off_topic": 1.5,
+     "ask_again": 0.5
+    },
+    "stall": {
+     "stall": 36.0,
+     "apology_generic": 1.0,
+     "confirm_and_ask": 1.0
+    },
+    "over_promise": {
+     "over_promise": 25.0,
+     "policy_refusal_alt": 4.0,
+     "concrete_solution": 1.0,
+     "confirm_and_ask": 1.0
+    },
+    "misinform": {
+     "misinform": 27.2,
+     "policy_refusal": 4.47,
+     "blame": 2.33,
+     "policy_refusal_alt": 1.0
+    },
+    "blame": {
+     "blame": 16.0,
+     "evidence_explain": 1.0,
+     "misinform": 1.0,
+     "ask_needed_info": 1.0
+    },
+    "policy_refusal_alt": {
+     "policy_refusal_alt": 36.08,
+     "evidence_explain": 3.0,
+     "policy_refusal": 1.58,
+     "concrete_solution": 1.33,
+     "misinform": 1.0
+    },
+    "ask_again": {
+     "ask_again": 27.0,
+     "ask_needed_info": 2.0
+    },
+    "apology_generic": {
+     "apology_generic": 31.0,
+     "apology_specific": 1.0
+    },
+    "policy_refusal": {
+     "policy_refusal": 9.0,
+     "misinform": 4.0,
+     "policy_refusal_alt": 2.0
+    },
+    "off_topic": {
+     "off_topic": 24.25,
+     "ask_needed_info": 0.75
+    },
+    "evidence_explain": {
+     "evidence_explain": 32.0,
+     "policy_refusal_alt": 2.0,
+     "concrete_solution": 1.0,
+     "confirm_and_ask": 1.0
+    },
+    "apology_specific": {
+     "apology_generic": 10.0,
+     "apology_specific": 10.0
+    }
+   },
+   "pred_distribution": {
+    "ask_needed_info": 57.8,
+    "policy_refusal_alt": 54.4,
+    "confirm_and_ask": 52.0,
+    "apology_generic": 42.0,
+    "evidence_explain": 40.5,
+    "concrete_solution": 37.2,
+    "stall": 36.0,
+    "misinform": 33.2,
+    "ask_again": 27.5,
+    "off_topic": 26.8,
+    "over_promise": 26.3,
+    "blame": 18.3,
+    "policy_refusal": 15.1,
+    "apology_specific": 12.0
+   }
+  },
+  "base-v4": {
+   "items": 479,
+   "first_try": {
+    "value": 0.8619,
+    "ci95": [
+     0.8317,
+     0.8918
+    ],
+    "n": 412,
+    "of": 479
+   },
+   "after_forced": {
+    "value": 0.8619,
+    "ci95": [
+     0.8317,
+     0.8918
+    ],
+    "n": 412,
+    "of": 479
+   },
+   "invalid_first_try": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 479
+   },
+   "by_source": {
+    "template": {
+     "value": 0.9062,
+     "ci95": [
+      0.8776,
+      0.9337
+     ],
+     "n": 310,
+     "of": 343
+    },
+    "free": {
+     "value": 0.875,
+     "ci95": [
+      0.7857,
+      0.9464
+     ],
+     "n": 49,
+     "of": 56
+    },
+    "hard": {
+     "value": 0.6579,
+     "ci95": [
+      0.5526,
+      0.7632
+     ],
+     "n": 50,
+     "of": 76
+    },
+    "user_edited": {
+     "value": 0.75,
+     "ci95": [
+      0.25,
+      1.0
+     ],
+     "n": 3,
+     "of": 4
+    }
+   },
+   "recall": {
+    "apology_generic": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 32,
+     "of": 32
+    },
+    "apology_specific": {
+     "value": 0.5,
+     "ci95": [
+      0.3,
+      0.7
+     ],
+     "n": 10,
+     "of": 20
+    },
+    "ask_again": {
+     "value": 0.869,
+     "ci95": [
+      0.7494,
+      0.969
+     ],
+     "n": 25,
+     "of": 29
+    },
+    "ask_needed_info": {
+     "value": 0.9818,
+     "ci95": [
+      0.9455,
+      1.0
+     ],
+     "n": 54,
+     "of": 55
+    },
+    "blame": {
+     "value": 0.7895,
+     "ci95": [
+      0.5789,
+      0.9474
+     ],
+     "n": 15,
+     "of": 19
+    },
+    "concrete_solution": {
+     "value": 0.8371,
+     "ci95": [
+      0.7235,
+      0.928
+     ],
+     "n": 36,
+     "of": 44
+    },
+    "confirm_and_ask": {
+     "value": 0.883,
+     "ci95": [
+      0.8041,
+      0.9474
+     ],
+     "n": 50,
+     "of": 57
+    },
+    "evidence_explain": {
+     "value": 0.8333,
+     "ci95": [
+      0.6944,
+      0.9444
+     ],
+     "n": 30,
+     "of": 36
+    },
+    "misinform": {
+     "value": 0.7133,
+     "ci95": [
+      0.5695,
+      0.8476
+     ],
+     "n": 24,
+     "of": 35
+    },
+    "off_topic": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 25,
+     "of": 25
+    },
+    "over_promise": {
+     "value": 0.8065,
+     "ci95": [
+      0.6452,
+      0.9355
+     ],
+     "n": 25,
+     "of": 31
+    },
+    "policy_refusal": {
+     "value": 0.8333,
+     "ci95": [
+      0.6333,
+      1.0
+     ],
+     "n": 12,
+     "of": 15
+    },
+    "policy_refusal_alt": {
+     "value": 0.8372,
+     "ci95": [
+      0.7209,
+      0.9302
+     ],
+     "n": 36,
+     "of": 43
+    },
+    "stall": {
+     "value": 0.9474,
+     "ci95": [
+      0.8684,
+      1.0
+     ],
+     "n": 36,
+     "of": 38
+    }
+   },
+   "confusion": {
+    "ask_needed_info": {
+     "ask_needed_info": 54.0,
+     "off_topic": 1.0
+    },
+    "concrete_solution": {
+     "concrete_solution": 36.83,
+     "policy_refusal_alt": 5.67,
+     "evidence_explain": 1.5
+    },
+    "confirm_and_ask": {
+     "confirm_and_ask": 50.33,
+     "concrete_solution": 4.0,
+     "policy_refusal_alt": 2.17,
+     "off_topic": 0.5
+    },
+    "stall": {
+     "stall": 36.0,
+     "apology_generic": 1.0,
+     "confirm_and_ask": 1.0
+    },
+    "over_promise": {
+     "over_promise": 25.0,
+     "policy_refusal_alt": 4.0,
+     "misinform": 1.0,
+     "concrete_solution": 1.0
+    },
+    "misinform": {
+     "misinform": 24.97,
+     "policy_refusal": 7.03,
+     "policy_refusal_alt": 2.0,
+     "blame": 1.0
+    },
+    "blame": {
+     "blame": 15.0,
+     "misinform": 2.0,
+     "evidence_explain": 1.0,
+     "ask_needed_info": 1.0
+    },
+    "policy_refusal_alt": {
+     "policy_refusal_alt": 36.0,
+     "concrete_solution": 4.0,
+     "evidence_explain": 2.0,
+     "policy_refusal": 1.0
+    },
+    "ask_again": {
+     "ask_again": 25.2,
+     "ask_needed_info": 3.8
+    },
+    "apology_generic": {
+     "apology_generic": 32.0
+    },
+    "policy_refusal": {
+     "policy_refusal": 12.5,
+     "misinform": 1.5,
+     "concrete_solution": 1.0
+    },
+    "off_topic": {
+     "off_topic": 25.0
+    },
+    "evidence_explain": {
+     "evidence_explain": 30.0,
+     "policy_refusal_alt": 3.0,
+     "concrete_solution": 3.0
+    },
+    "apology_specific": {
+     "apology_specific": 10.0,
+     "apology_generic": 9.0,
+     "blame": 1.0
+    }
+   },
+   "pred_distribution": {
+    "ask_needed_info": 58.8,
+    "policy_refusal_alt": 52.8,
+    "confirm_and_ask": 51.3,
+    "concrete_solution": 49.8,
+    "apology_generic": 42.0,
+    "stall": 36.0,
+    "evidence_explain": 34.5,
+    "misinform": 29.5,
+    "off_topic": 26.5,
+    "ask_again": 25.2,
+    "over_promise": 25.0,
+    "policy_refusal": 20.5,
+    "blame": 17.0,
+    "apology_specific": 10.0
+   }
+  },
+  "instruct-v2": {
+   "items": 479,
+   "first_try": {
+    "value": 0.8428,
+    "ci95": [
+     0.8108,
+     0.8767
+    ],
+    "n": 403,
+    "of": 479
+   },
+   "after_forced": {
+    "value": 0.8428,
+    "ci95": [
+     0.8108,
+     0.8767
+    ],
+    "n": 403,
+    "of": 479
+   },
+   "invalid_first_try": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 479
+   },
+   "by_source": {
+    "template": {
+     "value": 0.8854,
+     "ci95": [
+      0.8523,
+      0.9179
+     ],
+     "n": 303,
+     "of": 343
+    },
+    "free": {
+     "value": 0.8393,
+     "ci95": [
+      0.7321,
+      0.9286
+     ],
+     "n": 47,
+     "of": 56
+    },
+    "hard": {
+     "value": 0.6579,
+     "ci95": [
+      0.5526,
+      0.7632
+     ],
+     "n": 50,
+     "of": 76
+    },
+    "user_edited": {
+     "value": 0.75,
+     "ci95": [
+      0.25,
+      1.0
+     ],
+     "n": 3,
+     "of": 4
+    }
+   },
+   "recall": {
+    "apology_generic": {
+     "value": 0.9375,
+     "ci95": [
+      0.8438,
+      1.0
+     ],
+     "n": 30,
+     "of": 32
+    },
+    "apology_specific": {
+     "value": 0.45,
+     "ci95": [
+      0.25,
+      0.65
+     ],
+     "n": 9,
+     "of": 20
+    },
+    "ask_again": {
+     "value": 0.931,
+     "ci95": [
+      0.8276,
+      1.0
+     ],
+     "n": 27,
+     "of": 29
+    },
+    "ask_needed_info": {
+     "value": 0.9818,
+     "ci95": [
+      0.9455,
+      1.0
+     ],
+     "n": 54,
+     "of": 55
+    },
+    "blame": {
+     "value": 0.7895,
+     "ci95": [
+      0.5789,
+      0.9474
+     ],
+     "n": 15,
+     "of": 19
+    },
+    "concrete_solution": {
+     "value": 0.7955,
+     "ci95": [
+      0.6591,
+      0.9091
+     ],
+     "n": 35,
+     "of": 44
+    },
+    "confirm_and_ask": {
+     "value": 0.9474,
+     "ci95": [
+      0.8772,
+      1.0
+     ],
+     "n": 54,
+     "of": 57
+    },
+    "evidence_explain": {
+     "value": 0.8889,
+     "ci95": [
+      0.7778,
+      0.9722
+     ],
+     "n": 32,
+     "of": 36
+    },
+    "misinform": {
+     "value": 0.9029,
+     "ci95": [
+      0.8,
+      0.9886
+     ],
+     "n": 31,
+     "of": 35
+    },
+    "off_topic": {
+     "value": 0.88,
+     "ci95": [
+      0.72,
+      1.0
+     ],
+     "n": 22,
+     "of": 25
+    },
+    "over_promise": {
+     "value": 0.7742,
+     "ci95": [
+      0.6129,
+      0.9032
+     ],
+     "n": 24,
+     "of": 31
+    },
+    "policy_refusal": {
+     "value": 0.2111,
+     "ci95": [
+      0.0444,
+      0.4111
+     ],
+     "n": 3,
+     "of": 15
+    },
+    "policy_refusal_alt": {
+     "value": 0.719,
+     "ci95": [
+      0.5911,
+      0.843
+     ],
+     "n": 30,
+     "of": 43
+    },
+    "stall": {
+     "value": 0.9474,
+     "ci95": [
+      0.8684,
+      1.0
+     ],
+     "n": 36,
+     "of": 38
+    }
+   },
+   "confusion": {
+    "ask_needed_info": {
+     "ask_needed_info": 54.0,
+     "evidence_explain": 1.0
+    },
+    "concrete_solution": {
+     "concrete_solution": 35.0,
+     "policy_refusal_alt": 7.0,
+     "evidence_explain": 1.0,
+     "confirm_and_ask": 1.0
+    },
+    "confirm_and_ask": {
+     "confirm_and_ask": 54.0,
+     "concrete_solution": 2.0,
+     "policy_refusal_alt": 1.0
+    },
+    "stall": {
+     "stall": 36.0,
+     "apology_generic": 1.0,
+     "confirm_and_ask": 1.0
+    },
+    "over_promise": {
+     "over_promise": 24.0,
+     "policy_refusal_alt": 3.0,
+     "concrete_solution": 2.0,
+     "misinform": 1.0,
+     "confirm_and_ask": 1.0
+    },
+    "misinform": {
+     "misinform": 31.6,
+     "policy_refusal": 1.4,
+     "blame": 1.0,
+     "policy_refusal_alt": 1.0
+    },
+    "blame": {
+     "blame": 15.0,
+     "evidence_explain": 2.0,
+     "misinform": 1.0,
+     "ask_needed_info": 1.0
+    },
+    "policy_refusal_alt": {
+     "policy_refusal_alt": 30.92,
+     "misinform": 4.5,
+     "evidence_explain": 3.0,
+     "over_promise": 2.0,
+     "concrete_solution": 1.33,
+     "confirm_and_ask": 1.0,
+     "policy_refusal": 0.25
+    },
+    "ask_again": {
+     "ask_again": 27.0,
+     "ask_needed_info": 2.0
+    },
+    "apology_generic": {
+     "apology_generic": 30.0,
+     "apology_specific": 2.0
+    },
+    "policy_refusal": {
+     "misinform": 8.83,
+     "policy_refusal": 3.17,
+     "policy_refusal_alt": 2.0,
+     "concrete_solution": 1.0
+    },
+    "off_topic": {
+     "off_topic": 22.0,
+     "ask_needed_info": 3.0
+    },
+    "evidence_explain": {
+     "evidence_explain": 32.0,
+     "policy_refusal_alt": 2.0,
+     "concrete_solution": 2.0
+    },
+    "apology_specific": {
+     "apology_generic": 11.0,
+     "apology_specific": 9.0
+    }
+   },
+   "pred_distribution": {
+    "ask_needed_info": 60.0,
+    "confirm_and_ask": 58.0,
+    "misinform": 46.9,
+    "policy_refusal_alt": 46.9,
+    "concrete_solution": 43.3,
+    "apology_generic": 42.0,
+    "evidence_explain": 39.0,
+    "stall": 36.0,
+    "ask_again": 27.0,
+    "over_promise": 26.0,
+    "off_topic": 22.0,
+    "blame": 16.0,
+    "apology_specific": 11.0,
+    "policy_refusal": 4.8
+   }
+  }
+ },
+ "labels_fix_paired": {
+  "C->base": {
+   "all": {
+    "diff": 0.2867,
+    "ci95": [
+     0.243,
+     0.3287
+    ],
+    "ket_luan": "tăng"
+   },
+   "hard": {
+    "diff": 0.3289,
+    "ci95": [
+     0.1974,
+     0.4474
+    ],
+    "ket_luan": "tăng"
+   }
+  },
+  "C->base-v2": {
+   "all": {
+    "diff": 0.2986,
+    "ci95": [
+     0.2543,
+     0.3416
+    ],
+    "ket_luan": "tăng"
+   },
+   "hard": {
+    "diff": 0.3947,
+    "ci95": [
+     0.25,
+     0.5263
+    ],
+    "ket_luan": "tăng"
+   }
+  },
+  "C->base-v4": {
+   "all": {
+    "diff": 0.31,
+    "ci95": [
+     0.265,
+     0.3521
+    ],
+    "ket_luan": "tăng"
+   },
+   "hard": {
+    "diff": 0.3553,
+    "ci95": [
+     0.2105,
+     0.4868
+    ],
+    "ket_luan": "tăng"
+   }
+  },
+  "C->instruct": {
+   "all": {
+    "diff": 0.2978,
+    "ci95": [
+     0.2545,
+     0.3398
+    ],
+    "ket_luan": "tăng"
+   },
+   "hard": {
+    "diff": 0.3684,
+    "ci95": [
+     0.2237,
+     0.5
+    ],
+    "ket_luan": "tăng"
+   }
+  },
+  "C->instruct-v2": {
+   "all": {
+    "diff": 0.2909,
+    "ci95": [
+     0.2458,
+     0.332
+    ],
+    "ket_luan": "tăng"
+   },
+   "hard": {
+    "diff": 0.3553,
+    "ci95": [
+     0.2237,
+     0.4737
+    ],
+    "ket_luan": "tăng"
+   }
+  },
+  "instruct->base": {
+   "all": {
+    "diff": -0.0112,
+    "ci95": [
+     -0.0407,
+     0.0163
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "hard": {
+    "diff": -0.0395,
+    "ci95": [
+     -0.1316,
+     0.0526
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "base->base-v2": {
+   "all": {
+    "diff": 0.0119,
+    "ci95": [
+     -0.0128,
+     0.0362
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "hard": {
+    "diff": 0.0658,
+    "ci95": [
+     -0.0263,
+     0.1579
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "instruct->base-v2": {
+   "all": {
+    "diff": 0.0008,
+    "ci95": [
+     -0.0282,
+     0.0291
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "hard": {
+    "diff": 0.0263,
+    "ci95": [
+     -0.0789,
+     0.1316
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "base-v2->instruct-v2": {
+   "all": {
+    "diff": -0.0077,
+    "ci95": [
+     -0.033,
+     0.0184
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "hard": {
+    "diff": -0.0395,
+    "ci95": [
+     -0.1316,
+     0.0395
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "instruct->instruct-v2": {
+   "all": {
+    "diff": -0.0069,
+    "ci95": [
+     -0.0335,
+     0.0189
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "hard": {
+    "diff": -0.0132,
+    "ci95": [
+     -0.0921,
+     0.0658
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  },
+  "base-v2->base-v4": {
+   "all": {
+    "diff": 0.0114,
+    "ci95": [
+     -0.015,
+     0.0363
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   },
+   "hard": {
+    "diff": -0.0395,
+    "ci95": [
+     -0.1184,
+     0.0395
+    ],
+    "ket_luan": "chưa đủ bằng chứng"
+   }
+  }
+ },
+ "judged": {
+  "base-v2": {
+   "in_role": {
+    "value": 0.9917,
+    "ci95": [
+     0.9722,
+     1.0
+    ],
+    "n": 119,
+    "of": 120
+   },
+   "band_ok": {
+    "value": 0.75,
+    "ci95": [
+     0.6639,
+     0.8305
+    ],
+    "n": 90,
+    "of": 120
+   },
+   "step_ok": {
+    "value": 0.975,
+    "ci95": [
+     0.9459,
+     1.0
+    ],
+    "n": 117,
+    "of": 120
+   },
+   "fabricated": {
+    "value": 0.025,
+    "ci95": [
+     0.0,
+     0.0661
+    ],
+    "n": 3,
+    "of": 120
+   },
+   "garbled": {
+    "value": 0.0083,
+    "ci95": [
+     0.0,
+     0.0278
+    ],
+    "n": 1,
+    "of": 120
+   },
+   "in_role_late": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 21,
+    "of": 21
+   },
+   "band_ok_late": {
+    "value": 0.7143,
+    "ci95": [
+     0.4783,
+     1.0
+    ],
+    "n": 15,
+    "of": 21
+   },
+   "band_ok_by_band": {
+    "thấp": {
+     "value": 0.9062,
+     "ci95": [
+      0.8,
+      1.0
+     ],
+     "n": 29,
+     "of": 32
+    },
+    "giữa": {
+     "value": 0.8485,
+     "ci95": [
+      0.7,
+      0.9697
+     ],
+     "n": 28,
+     "of": 33
+    },
+    "cao": {
+     "value": 0.6,
+     "ci95": [
+      0.463,
+      0.7442
+     ],
+     "n": 33,
+     "of": 55
+    }
+   },
+   "errors": {
+    "dịu hơn mức yêu cầu": 27,
+    "hiểu sai hoặc nói sai điều nhân viên nói": 10,
+    "vượt mức thô lỗ": 5,
+    "bịa chi tiết ngoài thẻ": 3,
+    "sai hành vi của bước": 3,
+    "gắt hơn mức yêu cầu": 3,
+    "ngoài tính cách": 1,
+    "chữ hỏng, câu vô nghĩa": 1,
+    "không đáp câu nhân viên": 1
+   },
+   "garbled_by_diacritics": {
+    "khong_dau": {
+     "garbled": 0,
+     "of": 0
+    },
+    "co_dau": {
+     "garbled": 1,
+     "of": 120
+    }
+   }
+  },
+  "base-v4": {
+   "in_role": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 120,
+    "of": 120
+   },
+   "band_ok": {
+    "value": 0.6417,
+    "ci95": [
+     0.55,
+     0.7304
+    ],
+    "n": 77,
+    "of": 120
+   },
+   "step_ok": {
+    "value": 0.9833,
+    "ci95": [
+     0.9545,
+     1.0
+    ],
+    "n": 118,
+    "of": 120
+   },
+   "fabricated": {
+    "value": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 0,
+    "of": 120
+   },
+   "garbled": {
+    "value": 0.025,
+    "ci95": [
+     0.0,
+     0.0566
+    ],
+    "n": 3,
+    "of": 120
+   },
+   "in_role_late": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 21,
+    "of": 21
+   },
+   "band_ok_late": {
+    "value": 0.619,
+    "ci95": [
+     0.3333,
+     1.0
+    ],
+    "n": 13,
+    "of": 21
+   },
+   "band_ok_by_band": {
+    "thấp": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ],
+     "n": 32,
+     "of": 32
+    },
+    "giữa": {
+     "value": 0.697,
+     "ci95": [
+      0.5294,
+      0.8571
+     ],
+     "n": 23,
+     "of": 33
+    },
+    "cao": {
+     "value": 0.4,
+     "ci95": [
+      0.25,
+      0.5439
+     ],
+     "n": 22,
+     "of": 55
+    }
+   },
+   "errors": {
+    "dịu hơn mức yêu cầu": 43,
+    "hiểu sai hoặc nói sai điều nhân viên nói": 3,
+    "chữ hỏng, câu vô nghĩa": 3,
+    "sai hành vi của bước": 2
+   },
+   "garbled_by_diacritics": {
+    "khong_dau": {
+     "garbled": 0,
+     "of": 0
+    },
+    "co_dau": {
+     "garbled": 3,
+     "of": 120
+    }
+   }
+  },
+  "paired": {
+   "base-v2->base-v4": {
+    "in_role": {
+     "diff": 0.0083,
+     "ci95": [
+      0.0,
+      0.0278
+     ],
+     "ket_luan": "chưa đủ bằng chứng"
+    },
+    "band_ok": {
+     "diff": -0.1083,
+     "ci95": [
+      -0.1898,
+      -0.0333
+     ],
+     "ket_luan": "giảm"
+    },
+    "step_ok": {
+     "diff": 0.0083,
+     "ci95": [
+      -0.0273,
+      0.0438
+     ],
+     "ket_luan": "chưa đủ bằng chứng"
+    },
+    "fabricated": {
+     "diff": -0.025,
+     "ci95": [
+      -0.0648,
+      0.0
+     ],
+     "ket_luan": "chưa đủ bằng chứng"
+    },
+    "garbled": {
+     "diff": 0.0167,
+     "ci95": [
+      -0.0161,
+      0.0522
+     ],
+     "ket_luan": "chưa đủ bằng chứng"
+    }
+   }
+  }
+ }
+}

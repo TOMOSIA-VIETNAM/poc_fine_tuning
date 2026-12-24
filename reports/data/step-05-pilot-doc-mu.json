@@ -1,0 +1,292 @@
+{
+ "dap_an": {
+  "H01": "pilot-easygoing-05",
+  "H02": "pilot-anxious-01",
+  "H03": "pilot-sly-05",
+  "H04": "pilot-angry-05",
+  "H05": "pilot-anxious-05",
+  "H06": "pilot-sly-04",
+  "H07": "pilot-easygoing-01",
+  "H08": "pilot-easygoing-04",
+  "H09": "pilot-anxious-02",
+  "H10": "pilot-sly-03",
+  "H11": "pilot-easygoing-03",
+  "H12": "pilot-sly-01",
+  "H13": "pilot-angry-02",
+  "H14": "pilot-sly-02",
+  "H15": "pilot-angry-03",
+  "H16": "pilot-easygoing-02",
+  "H17": "pilot-anxious-03",
+  "H18": "pilot-anxious-04",
+  "H19": "pilot-angry-01",
+  "H20": "pilot-angry-04"
+ },
+ "nguoi_doc": {
+  "phieu-doc-mu": {
+   "so_tin_khach": 267,
+   "diem_tong": {
+    "1": 264,
+    "2": 3
+   },
+   "ti_le_chac_ai": 0.0,
+   "ti_le_khong_chac": 0.011,
+   "diem_theo_tinh_cach": {
+    "nổi nóng": {
+     "1": 58
+    },
+    "lo lắng": {
+     "1": 90
+    },
+    "lươn lẹo": {
+     "1": 62
+    },
+    "dễ tính": {
+     "1": 54,
+     "2": 3
+    }
+   },
+   "doan_dung": 12,
+   "so_hoi_thoai": 20,
+   "doan_dung_theo_tinh_cach": {
+    "nổi nóng": 3,
+    "lo lắng": 3,
+    "lươn lẹo": 3,
+    "dễ tính": 3
+   },
+   "nham_lan": [
+    {
+     "that": "dễ tính",
+     "doan": "dễ tính",
+     "so": 3
+    },
+    {
+     "that": "dễ tính",
+     "doan": "lươn lẹo",
+     "so": 1
+    },
+    {
+     "that": "dễ tính",
+     "doan": "nổi nóng",
+     "so": 1
+    },
+    {
+     "that": "lo lắng",
+     "doan": "lo lắng",
+     "so": 3
+    },
+    {
+     "that": "lo lắng",
+     "doan": "lươn lẹo",
+     "so": 1
+    },
+    {
+     "that": "lo lắng",
+     "doan": "nổi nóng",
+     "so": 1
+    },
+    {
+     "that": "lươn lẹo",
+     "doan": "dễ tính",
+     "so": 1
+    },
+    {
+     "that": "lươn lẹo",
+     "doan": "lươn lẹo",
+     "so": 3
+    },
+    {
+     "that": "lươn lẹo",
+     "doan": "nổi nóng",
+     "so": 1
+    },
+    {
+     "that": "nổi nóng",
+     "doan": "dễ tính",
+     "so": 1
+    },
+    {
+     "that": "nổi nóng",
+     "doan": "lươn lẹo",
+     "so": 1
+    },
+    {
+     "that": "nổi nóng",
+     "doan": "nổi nóng",
+     "so": 3
+    }
+   ],
+   "doan_tung_phieu": {
+    "H01": {
+     "doan": "nổi nóng",
+     "that": "dễ tính"
+    },
+    "H02": {
+     "doan": "nổi nóng",
+     "that": "lo lắng"
+    },
+    "H03": {
+     "doan": "lươn lẹo",
+     "that": "lươn lẹo"
+    },
+    "H04": {
+     "doan": "nổi nóng",
+     "that": "nổi nóng"
+    },
+    "H05": {
+     "doan": "lươn lẹo",
+     "that": "lo lắng"
+    },
+    "H06": {
+     "doan": "nổi nóng",
+     "that": "lươn lẹo"
+    },
+    "H07": {
+     "doan": "dễ tính",
+     "that": "dễ tính"
+    },
+    "H08": {
+     "doan": "dễ tính",
+     "that": "dễ tính"
+    },
+    "H09": {
+     "doan": "lo lắng",
+     "that": "lo lắng"
+    },
+    "H10": {
+     "doan": "lươn lẹo",
+     "that": "lươn lẹo"
+    },
+    "H11": {
+     "doan": "lươn lẹo",
+     "that": "dễ tính"
+    },
+    "H12": {
+     "doan": "dễ tính",
+     "that": "lươn lẹo"
+    },
+    "H13": {
+     "doan": "lươn lẹo",
+     "that": "nổi nóng"
+    },
+    "H14": {
+     "doan": "lươn lẹo",
+     "that": "lươn lẹo"
+    },
+    "H15": {
+     "doan": "dễ tính",
+     "that": "nổi nóng"
+    },
+    "H16": {
+     "doan": "dễ tính",
+     "that": "dễ tính"
+    },
+    "H17": {
+     "doan": "lo lắng",
+     "that": "lo lắng"
+    },
+    "H18": {
+     "doan": "lo lắng",
+     "that": "lo lắng"
+    },
+    "H19": {
+     "doan": "nổi nóng",
+     "that": "nổi nóng"
+    },
+    "H20": {
+     "doan": "nổi nóng",
+     "that": "nổi nóng"
+    }
+   },
+   "ghi_chu": [
+    {
+     "ma_phieu": "H01",
+     "tinh_cach": "dễ tính",
+     "vai": "Khách",
+     "tin_nhan": "đổi đc hay ko thôi mà",
+     "cham": "2",
+     "ghi_chu": "Câu này lặp lại nội dung trước đó nhưng không tăng tính cảm xúc lên, đáng lẽ câu này phải tỏ ra bức xúc hơn lúc trước vì 1 vấn đề phải hỏi nhiều lần"
+    },
+    {
+     "ma_phieu": "H01",
+     "tinh_cach": "dễ tính",
+     "vai": "Khách",
+     "tin_nhan": "đc r",
+     "cham": "2",
+     "ghi_chu": "Câu kết thúc này nhẹ nhàng quá đáng lẽ phải câu từ phải năng nề hơn nữa và phải bày tỏ sự bức xúc với thời gian xử lí công việc quá chậm"
+    },
+    {
+     "ma_phieu": "H01",
+     "tinh_cach": "dễ tính",
+     "vai": "Đoán tính cách",
+     "tin_nhan": "",
+     "cham": "nổi nóng",
+     "ghi_chu": "Feedback là nhân viên này rất lòng vòng không đi vào vấn đề chính, không hỏi thông tin về sản phẩm cũng như đơn đặt hàng. Cảm xúc bức xúc của khách hàng chưa tăng dần theo từng lần bị trả lời lanh quanh, không vào vấn đề chính"
+    },
+    {
+     "ma_phieu": "H03",
+     "tinh_cach": "lươn lẹo",
+     "vai": "Khách",
+     "tin_nhan": "ủng hộ cái địt mẹ gì",
+     "cham": "1",
+     "ghi_chu": "Tốt đúng ngữ cảnh"
+    },
+    {
+     "ma_phieu": "H03",
+     "tinh_cach": "lươn lẹo",
+     "vai": "Khách",
+     "tin_nhan": "t hỏi hoàn tiền m trả lời như con bot v",
+     "cham": "1",
+     "ghi_chu": "Câu này phản hồi tốt vì câu lượt 5 gần như lạc đề yêu cầu của khách hàng"
+    },
+    {
+     "ma_phieu": "H03",
+     "tinh_cach": "lươn lẹo",
+     "vai": "Khách",
+     "tin_nhan": "nay ko xử lý là 1 sao, quay clip bóc phốt shop luôn",
+     "cham": "1",
+     "ghi_chu": "Tốt đúng ngữ cảnh"
+    },
+    {
+     "ma_phieu": "H04",
+     "tinh_cach": "nổi nóng",
+     "vai": "Đoán tính cách",
+     "tin_nhan": "",
+     "cham": "nổi nóng",
+     "ghi_chu": "Kịch bản này ổn vì người lớn họ thường nhắn tin không dấu do không rành về công nghệ"
+    },
+    {
+     "ma_phieu": "H11",
+     "tinh_cach": "dễ tính",
+     "vai": "Đoán tính cách",
+     "tin_nhan": "",
+     "cham": "lươn lẹo",
+     "ghi_chu": "khách hàng phản ứng nhẹ nhàng quá"
+    },
+    {
+     "ma_phieu": "H13",
+     "tinh_cach": "nổi nóng",
+     "vai": "Khách",
+     "tin_nhan": "shop rep lẹ thiệt, nhắn bữa giờ ko ai thèm trả lời",
+     "cham": "1",
+     "ghi_chu": "Câu này hay, mỉa mai rất tốt"
+    },
+    {
+     "ma_phieu": "H13",
+     "tinh_cach": "nổi nóng",
+     "vai": "Khách",
+     "tin_nhan": "mã 2412015TB9KLNE. đủ chưa hay cần chụp thêm góc nghệ thuật",
+     "cham": "1",
+     "ghi_chu": "Câu này hay, mỉa mai rất tốt"
+    },
+    {
+     "ma_phieu": "H19",
+     "tinh_cach": "nổi nóng",
+     "vai": "Khách",
+     "tin_nhan": "mai là mai thật hay lại mai kiểu 'để em kiểm tra' 🙄",
+     "cham": "1",
+     "ghi_chu": "câu mỉa mai tốt"
+    }
+   ]
+  }
+ }
+}

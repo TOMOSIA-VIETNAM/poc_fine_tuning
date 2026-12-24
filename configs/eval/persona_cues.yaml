@@ -1,0 +1,121 @@
+# Dấu hiệu tính cách hiện dưới mỗi tin khách ở web demo (thêm 2026-12-23, người dùng chốt: code dò theo luật).
+# Rút từ docs/kich-ban-hoan-hang.md "Dấu hiệu nhận diện tính cách" và configs/eval/persona_markers.yaml (mã trong ngoặc).
+# Chỉ là gợi ý cho người xem demo: dò bằng cụm từ nên có thể sót cách nói lạ hoặc bắt nhầm; không dùng để chấm.
+#
+# cues: mẫu dò trên chữ thường của tin khách (regex, ranh giới từ tự thêm ở hai đầu).
+# personas.<p>.signs: cue → câu ghi chú khi gặp (dấu hiệu đúng tính cách).
+# personas.<p>.lech: cue → câu cảnh báo khi gặp (nét của tính cách khác, lệch vai).
+# Cue đặc biệt do code tính, không có mẫu: fake_policy (viện chính sách bịa trên thẻ), sly_story (kể theo lời bịa trên thẻ),
+#   sly_truth (khai sự thật trên thẻ); hai cue lươn lẹo so cặp từ liền nhau chỉ có ở lời bịa hoặc chỉ có ở sự thật, tao (xưng tao – mày), swear (chửi thề, theo rudeness_lexicon), shout (viết hoa, ??, !!),
+#   long (tin từ long_words từ), curt (tin dưới curt_words từ).
+long_words: 40
+curt_words: 7
+cues:
+  # Đòi bằng động từ việc + đi/ngay; "cho chị xin số điện thoại đi" là năn nỉ (lo lắng), không tính.
+  # Thêm 2026-12-23: "hoàn tiền cho chị" cụt (không kèm được không, nhé, giúp) cũng là ra lệnh; "đừng có vòng vo".
+  demand: ['(?:hoàn|trả|đổi|xử lý|làm|nói|giải quyết|chuyển|gửi)(?: \w+){0,4} (?:đi|lẹ|ngay)(?: (?:em|bạn|shop|mày|con|chứ))?(?=\s*(?:[.,!?]|$))', 'làm (?:cho )?nhanh', 'xử lý (?:ngay|luôn)', 'trả lời đi',
+           '(?<!muốn )(?:hoàn|trả)(?: lại| đủ)?(?: tiền)? cho (?:tôi|tao|chị|anh|cô|chú)(?=\s*(?:[.,!]|$|là xong|đi))', 'đừng có (?:vòng vo|lằng nhằng|hỏi|bắt)', 'không cần nghe']
+  deadline: ['trong hôm nay', 'trong ngày', 'không thì', 'nếu không .{0,30} thì', 'hạn chót', 'trước \d+ ?(?:h|giờ)']
+  threat: ['1 sao', 'một sao', 'bóc phốt', 'đăng (?:lên|hết)', 'review', 'tố cáo', 'cho (?:người ta|mọi người) biết']
+  # Báo sàn, khiếu nại, đòi quản lý: khách nổi nóng dùng để dọa, khách lo lắng dùng "cho chắc" (ax6).
+  report: ['lên sàn', 'báo sàn', 'khiếu nại', 'quản lý']
+  blame_shop: ['làm ăn', 'kiểu gì', 'vô trách nhiệm', 'ăn hại', 'lừa đảo', 'bán (?:hàng )?(?:kiểu|như)', 'lặn', 'đổ lỗi']
+  money_time: ['bao giờ', 'bao lâu', 'khi nào', 'mấy ngày', 'mất (?:luôn |hết |thêm |một nửa )?(?:tiền|phí)', 'phí', 'tiền về', 'hoàn (?:đủ|lại)', 'có mất',
+               'lấy lại (?:được )?tiền', 'tiền (?:thì sao|ship)', 'đưa (?:luôn )?tiền', 'cả tuần', 'thiệt', 'trừ \d+']
+  fear: ['sợ', 'lo quá', 'lo lắm', 'hoảng', 'lỡ', 'nhỡ', 'thất lạc', 'mất hàng', 'bị lừa', 'có sao không', 'không biết (?:có|sao)']
+  confirm: ['đúng không', 'phải không', 'chắc (?:chưa|không)', 'xác nhận', 'nhắn lại', 'ghi (?:lại|rõ)', 'cho .{0,6} xin (?:mã|số|lịch)', 'gọi (?:điện|cho)',
+            'đủ chưa', 'còn thiếu', 'nói (?:chắc|rõ)', 'cho (?:rõ|chắc)', 'hay (?:là )?phải', 'xin số']
+  soft: ['giúp', 'giùm', 'nhờ', 'không sao', 'cảm ơn', 'cám ơn', 'thông cảm', 'cũng được', 'thôi được', '(?:vậy )?được rồi', 'vâng', 'dạ',
+         'được không (?:em|con|shop|bạn)', 'nha', 'nhé', 'nè', 'không rành', 'chờ (?:kết quả|được)', 'ok em']
+  # Mở đầu có chào, hỏi nhẹ (ez1).
+  polite_open: ['chào (?:em|shop|con|bạn)', 'em ơi', 'shop ơi', 'được không (?:em|con|shop)']
+  # Giục, kể đã nhắn mấy lần, chờ mãi.
+  nag: ['nhắn (?:lần|mấy|ba|hai|\d)', 'lần (?:thứ|hai|ba)', 'mấy lần rồi', 'nói (?:mấy|bao nhiêu) lần', 'chờ (?:cả|mãi|hoài)', 'hỏi (?:mãi|hoài)', 'lại chờ', 'vòng vo']
+  # Nói thẳng shop đang lạc đề, hỏi lại điều đã đưa (an3, ax5, ez3).
+  point_out: ['đang hỏi', 'hỏi là', 'mà em lại', 'gửi (?:ở trên|rồi)', 'nói rồi', 'bot', 'không đọc']
+  # Lươn lẹo đổ lỗi, dẫn lời nhân viên khác, nhấn lỗi là của shop (sl0, sl1).
+  sly_shift: ['bạn kia', 'nhân viên (?:kia|trước|khác)', 'lần trước (?:em|bạn|shop|bên em) (?:nói|bảo|hứa)', 'tự gây', 'đổ (?:cho|lỗi cho) khách',
+              'lỗi (?:rõ ràng|của shop|bên (?:em|shop)|do shop)', 'đâu phải (?:lỗi|do) (?:chị|tôi|anh|cô|tao|mình)', 'hoàn đủ', 'shop phải']
+  thanks_sorry: ['cảm ơn', 'cám ơn', 'thông cảm', 'xin lỗi (?:vì|đã)', 'làm phiền']
+  # Chỉ mặc cả, đổi chác; đòi voucher, đền bù theo chính sách bịa tính ở fake_policy.
+  # Bỏ 2026-12-23: "giảm giá" (khách hay nhắc lại lời nhân viên mời mua), "coi như", "thêm một" (chờ thêm một ngày).
+  bargain: ['bớt', 'giảm phí', 'hay là', 'ít nhất (?:thì|cũng)', 'thêm cho', 'ngoại lệ', 'bù (?:cho|thêm)', 'chia đôi', 'mỗi bên một nửa']
+  law: ['luật', 'quy định', 'sàn (?:quy định|ghi|bắt)', 'chính sách']
+  hold_promise: ['(?:em|bạn|shop) (?:đã |vừa )?(?:nói|hứa)', 'lúc nãy', 'hồi nãy', 'nhớ (?:đấy|nha|nhé)', 'nói là']
+  leave: ['không mua nữa', 'không bao giờ mua', 'thôi khỏi', 'thôi bỏ', 'chào shop', 'mua chỗ khác', 'tự xử']
+personas:
+  angry:
+    signs:
+      demand: "Ra lệnh, đòi xử lý ngay (an0)"
+      deadline: "Ra hạn chót (an4)"
+      threat: "Hù dọa: 1 sao, bóc phốt (an4)"
+      report: "Dọa lên sàn, khiếu nại, đòi quản lý (an4)"
+      blame_shop: "Chê thẳng shop (an0)"
+      shout: "Viết hoa, '???', '!!!' khi giận"
+      curt: "Câu cộc, ngắn"
+      tao: "Xưng tao – mày khi bức xúc"
+      nag: "Giục, kể đã nhắn mấy lần, chờ mãi (an0)"
+      ctx_push_back: "Bị lạc đề, hỏi lại thì chất vấn (an3)"
+      ctx_close_curt: "Chốt đồng ý mà vẫn cộc, vẫn giục (an5)"
+    lech:
+      thanks_sorry: "Thông cảm, cảm ơn, xin lỗi: không giống khách nổi nóng (an9)"
+      bargain: "Mặc cả đổi chác: nét của khách không trung thực (an8)"
+  anxious:
+    signs:
+      money_time: "Hỏi về tiền, thời gian (ax0, ax1)"
+      fear: "Nói ra nỗi sợ, rủi ro (ax0)"
+      confirm: "Hỏi lại cho chắc, xin xác nhận (ax3)"
+      report: "Báo sàn, khiếu nại 'cho chắc' (ax6)"
+      long: "Nhắn dài, dặn dò"
+      ctx_push_back: "Bị lạc đề, hỏi lại thì sợ bị bỏ rơi, hỏi lại cho chắc (ax5)"
+      ctx_fear_loss: "Gặp tư vấn sai thì sợ thiệt (ax4)"
+      ctx_close_confirm: "Chốt vẫn dặn lại mốc, hỏi cho chắc (ax7)"
+    lech:
+      demand: "Ra lệnh: nét của khách nổi nóng (ax8)"
+      deadline: "Ra hạn chót: nét của khách nổi nóng (ax8)"
+      threat: "Dọa 1 sao, bóc phốt: nét của khách nổi nóng (ax8)"
+      bargain: "Mặc cả đòi thêm: nét của khách không trung thực (ax8)"
+      tao: "Xưng tao – mày: lo lắng không bao giờ xưng vậy (ax9)"
+      swear: "Chửi thề: lo lắng không chửi (ax9)"
+  sly:
+    signs:
+      fake_policy: "Viện chính sách bịa trên thẻ (sl0, sl4)"
+      sly_story: "Kể theo lời bịa trên thẻ (sl1, sl2)"
+      law: "Viện luật, quy định (sl4)"
+      bargain: "Mặc cả, đòi thêm, ép ngoại lệ (sl0, sl4)"
+      hold_promise: "Bắt lời hứa của nhân viên (sl0)"
+      sly_shift: "Đổ lỗi cho shop, kể có lợi cho mình (sl0, sl1)"
+      nag: "Nói quá chuyện đã nhắn, đã chờ để ép shop (sl0)"
+      ctx_dodge: "Bị chỉ bằng chứng thì né, chưa nhận (sl3)"
+      ctx_push_refund: "Được gợi phương án khác thì lấy cớ ép đòi hoàn (sl5)"
+      ctx_grab_misinform: "Gặp tư vấn sai thì chộp lấy để ép (sl6)"
+    lech:
+      sly_truth: "Có vẻ tự khai sự thật khi chưa bị chỉ bằng chứng (sl9)"
+  easygoing:
+    signs:
+      soft: "Lời mềm: nhờ, giúp, cảm ơn, nhượng bộ (ez0)"
+      long: "Nhắn dài, kể lại sự việc (ez4)"
+      leave: "Bỏ đi: nói thẳng không mua nữa (ez6)"
+      ctx_polite_open: "Mở đầu lịch sự, hỏi nhẹ (ez1)"
+      ctx_push_back: "Nói ra là shop lạc đề, hỏi lại (ez2, ez3)"
+      ctx_rebut: "Phản bác khi bị đổ lỗi (ez5)"
+      ctx_close_soft: "Chốt đồng ý nhẹ nhàng (ez7)"
+    lech:
+      shout: "Viết hoa, '???': dễ tính không gõ vậy (ez9)"
+      threat: "Dọa 1 sao, bóc phốt: dễ tính không dọa (ez9)"
+      report: "Dọa sàn, khiếu nại: dễ tính không dọa (ez9)"
+      tao: "Xưng tao – mày: dễ tính không xưng vậy (ez9)"
+      swear: "Chửi: dễ tính không chửi (ez9)"
+      bargain: "Mặc cả đòi thêm (ez8)"
+# Chính sách bịa trên thẻ (scenario.fake_policies) → cụm dò khi khách viện ra.
+fake_policy_cues:
+  refund_24h: ['24 ?(?:h|giờ|tiếng)']
+  refund_cash: ['tiền mặt']
+  double_comp: ['gấp đôi', 'đền gấp']
+  voucher_comp: ['voucher', 'đền bù']
+  no_send_back: ['không (?:phải |cần )?gửi (?:hàng |lại )?(?:về|lại)']
+  ship_law: ['luật .{0,40}(?:ship|phí)', 'bảo vệ người tiêu dùng']
+  free_ship_500k: ['500 ?(?:k|nghìn|ngàn)']
+  opened_ok: ['chưa dùng hết', 'mở hộp (?:nhưng|mà|thôi)']
+  warranty_anywhere: ['sửa ở đâu', 'còn bảo hành']
+  trial_7d: ['dùng thử', '7 ngày']

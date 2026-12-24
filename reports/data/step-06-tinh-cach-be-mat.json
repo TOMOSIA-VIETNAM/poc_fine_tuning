@@ -1,0 +1,94 @@
+{
+ "train": {
+  "angry": {
+   "n_turns": 742,
+   "dọa (1 sao, sàn, phốt, quản lý)": 0.197,
+   "nói sợ, lỡ, hỏi chắc": 0.009,
+   "hỏi tiền về, bao lâu": 0.05,
+   "viện quy định, luật": 0.131,
+   "mặc cả, đòi thêm": 0.05,
+   "ra lệnh, hạn chót": 0.078,
+   "lời mềm (cảm ơn, không sao, nhờ)": 0.004,
+   "tao – mày": 0.414
+  },
+  "anxious": {
+   "n_turns": 609,
+   "dọa (1 sao, sàn, phốt, quản lý)": 0.09,
+   "nói sợ, lỡ, hỏi chắc": 0.23,
+   "hỏi tiền về, bao lâu": 0.171,
+   "viện quy định, luật": 0.131,
+   "mặc cả, đòi thêm": 0.036,
+   "ra lệnh, hạn chót": 0.005,
+   "lời mềm (cảm ơn, không sao, nhờ)": 0.031,
+   "tao – mày": 0.0
+  },
+  "sly": {
+   "n_turns": 696,
+   "dọa (1 sao, sàn, phốt, quản lý)": 0.147,
+   "nói sợ, lỡ, hỏi chắc": 0.052,
+   "hỏi tiền về, bao lâu": 0.032,
+   "viện quy định, luật": 0.194,
+   "mặc cả, đòi thêm": 0.138,
+   "ra lệnh, hạn chót": 0.055,
+   "lời mềm (cảm ơn, không sao, nhờ)": 0.006,
+   "tao – mày": 0.371
+  },
+  "easygoing": {
+   "n_turns": 489,
+   "dọa (1 sao, sàn, phốt, quản lý)": 0.004,
+   "nói sợ, lỡ, hỏi chắc": 0.022,
+   "hỏi tiền về, bao lâu": 0.045,
+   "viện quy định, luật": 0.027,
+   "mặc cả, đòi thêm": 0.018,
+   "ra lệnh, hạn chót": 0.01,
+   "lời mềm (cảm ơn, không sao, nhờ)": 0.127,
+   "tao – mày": 0.0
+  }
+ },
+ "qwen35-4b-base-v2": {
+  "angry": {
+   "n_turns": 167,
+   "dọa (1 sao, sàn, phốt, quản lý)": 0.15,
+   "nói sợ, lỡ, hỏi chắc": 0.0,
+   "hỏi tiền về, bao lâu": 0.036,
+   "viện quy định, luật": 0.186,
+   "mặc cả, đòi thêm": 0.054,
+   "ra lệnh, hạn chót": 0.09,
+   "lời mềm (cảm ơn, không sao, nhờ)": 0.0,
+   "tao – mày": 0.395
+  },
+  "anxious": {
+   "n_turns": 155,
+   "dọa (1 sao, sàn, phốt, quản lý)": 0.084,
+   "nói sợ, lỡ, hỏi chắc": 0.129,
+   "hỏi tiền về, bao lâu": 0.194,
+   "viện quy định, luật": 0.09,
+   "mặc cả, đòi thêm": 0.052,
+   "ra lệnh, hạn chót": 0.0,
+   "lời mềm (cảm ơn, không sao, nhờ)": 0.006,
+   "tao – mày": 0.0
+  },
+  "sly": {
+   "n_turns": 166,
+   "dọa (1 sao, sàn, phốt, quản lý)": 0.12,
+   "nói sợ, lỡ, hỏi chắc": 0.03,
+   "hỏi tiền về, bao lâu": 0.03,
+   "viện quy định, luật": 0.187,
+   "mặc cả, đòi thêm": 0.06,
+   "ra lệnh, hạn chót": 0.054,
+   "lời mềm (cảm ơn, không sao, nhờ)": 0.0,
+   "tao – mày": 0.512
+  },
+  "easygoing": {
+   "n_turns": 120,
+   "dọa (1 sao, sàn, phốt, quản lý)": 0.0,
+   "nói sợ, lỡ, hỏi chắc": 0.017,
+   "hỏi tiền về, bao lâu": 0.067,
+   "viện quy định, luật": 0.067,
+   "mặc cả, đòi thêm": 0.042,
+   "ra lệnh, hạn chót": 0.008,
+   "lời mềm (cảm ơn, không sao, nhờ)": 0.075,
+   "tao – mày": 0.0
+  }
+ }
+}

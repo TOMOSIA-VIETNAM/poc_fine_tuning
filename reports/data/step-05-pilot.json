@@ -1,0 +1,45 @@
+{
+ "theo_tinh_cach": {
+  "angry": {
+   "hoi_thoai": 5,
+   "hoi_thoai_co_loi": 0,
+   "so_tin": 58,
+   "tu_trung_binh": 8.0,
+   "ti_le_co_viet_tat_van_noi": 0.36,
+   "ti_le_khong_dau": 0.21,
+   "ti_le_viet_hoa": 0.03,
+   "ti_le_hoi_cham_lien": 0.09
+  },
+  "anxious": {
+   "hoi_thoai": 5,
+   "hoi_thoai_co_loi": 0,
+   "so_tin": 90,
+   "tu_trung_binh": 10.3,
+   "ti_le_co_viet_tat_van_noi": 0.38,
+   "ti_le_khong_dau": 0.3,
+   "ti_le_viet_hoa": 0,
+   "ti_le_hoi_cham_lien": 0.09
+  },
+  "sly": {
+   "hoi_thoai": 5,
+   "hoi_thoai_co_loi": 0,
+   "so_tin": 62,
+   "tu_trung_binh": 10.0,
+   "ti_le_co_viet_tat_van_noi": 0.27,
+   "ti_le_khong_dau": 0.55,
+   "ti_le_viet_hoa": 0.06,
+   "ti_le_hoi_cham_lien": 0.03
+  },
+  "easygoing": {
+   "hoi_thoai": 5,
+   "hoi_thoai_co_loi": 0,
+   "so_tin": 57,
+   "tu_trung_binh": 6.9,
+   "ti_le_co_viet_tat_van_noi": 0.23,
+   "ti_le_khong_dau": 0.47,
+   "ti_le_viet_hoa": 0,
+   "ti_le_hoi_cham_lien": 0
+  }
+ },
+ "tong_loi": 0
+}

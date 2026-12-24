@@ -1,0 +1,37 @@
+{
+ "conversations": 1,
+ "customer_messages": 15,
+ "origin": {
+  "edited": 9,
+  "kept": 6
+ },
+ "origin_pct": {
+  "edited": 60.0,
+  "kept": 40.0
+ },
+ "drafts_offered": 15,
+ "drafts_deleted": 0,
+ "words_mean": {
+  "kept": 8,
+  "edited": 15.9
+ },
+ "tao_may_messages": 0,
+ "tao_may_first_turn": [],
+ "staff_edited": 0,
+ "notes_filled": 0,
+ "per_conversation": [
+  {
+   "conversation_id": "roleplay-01",
+   "persona": "sly",
+   "speech_style": "mia",
+   "rudeness": 1,
+   "end": "B5ok",
+   "edited": 9,
+   "kept": 6,
+   "draft_deleted": 0,
+   "staff_edited": 0,
+   "note": "",
+   "customer_xung_selected": "mình – shop"
+  }
+ ]
+}
