@@ -113,7 +113,7 @@ scenario:
   # hàng cứng bị méo, hàng mới bị ố, thiếu hàng, dấu vết mở máy); không thấy rõ nguyên nhân thì nói điều đã thấy, không kết luận,
   # mời gửi về kiểm tra (2–3 ngày làm việc). Kết luận vội nguyên nhân bất lợi cho khách chỉ qua ảnh là blame.
   # info (thêm 2026-12-19, bước 5): thông tin sản phẩm cho câu nhân viên trong dữ liệu train (thành phần, chất liệu, bảo hành, đồng kiểm),
-  # để nhân viên bênh hàng mà không bịa. Claude bịa cho mô phỏng; không đưa vào prompt khách ảo (khách không biết thêm gì ngoài thẻ).
+  # để nhân viên bênh hàng mà không bịa. Claude bịa cho mô phỏng; không đưa vào prompt AI đóng vai khách hàng (khách không biết thêm gì ngoài thẻ).
   # policy_case: cột "Trường hợp theo chính sách" của docs/kich-ban-hoan-hang.md, để trang duyệt hiện đúng chính sách từng món.
   # sly_claim, sly_truth, sly_lies (sửa 2026-12-18, người dùng chốt): lươn lẹo đi với mọi nhóm. Mỗi món có lời kể sai ban đầu
   # (sly_claim), sự thật (sly_truth) và lời bịa thêm theo nấc (sly_lies: [chống chế khi bị chỉ bằng chứng, bịa ngoài tình trạng hàng]).

@@ -1,4 +1,4 @@
-# POC — Khách ảo khó tính đòi hoàn hàng
+# POC — AI đóng vai khách hàng khó tính đòi hoàn hàng
 
 > **Mục tiêu chính** nằm ở mục *Mục tiêu cuối: fine-tune model đóng vai khách khó tính*. Các mục từ *Bài toán* đến *Các mức so sánh* là hướng phân loại cảm xúc ticket để ưu tiên hàng chờ (giai đoạn phụ, chưa làm). Quy trình làm việc: `CLAUDE.md`; tiến độ: `reports/PROGRESS.md`.
 
@@ -134,7 +134,7 @@ flowchart LR
     C --> D["Model: viết tin khách<br/>theo số code điền"]
     D --> E["Code: bộ kiểm tra<br/>giọng AI, thô lỗ, mục cấm"]
     E -- lệch --> D
-    E --> F[Tin khách ảo]
+    E --> F[Tin khách hàng do AI viết]
     C -- hết phiên --> G["Model: nhận xét cuối phiên<br/>+ code: kết quả, lỗi chính sách"]
 ```
 
@@ -164,7 +164,7 @@ flowchart LR
 | C | B + **bộ kiểm tra** (luật bắt cụm từ AI + model chấm giống người / mức giận), lệch thì sinh lại | Thêm một bước, tăng độ trễ |
 | D | **Fine-tune** (dưới đây) + vẫn giữ bộ kiểm tra | Cần dữ liệu, có rủi ro riêng |
 
-Với vai này, prompt thường **giữ được vai nhưng khó bỏ được giọng AI**: model đã được train để lịch sự, viết chuẩn, nên khách ảo hay "giận có văn hoá". Đây là lý do chính để fine-tune.
+Với vai này, prompt thường **giữ được vai nhưng khó bỏ được giọng AI**: model đã được train để lịch sự, viết chuẩn, nên AI đóng vai khách hàng hay "giận có văn hoá". Đây là lý do chính để fine-tune.
 
 ### Cách train
 **Dữ liệu là phần quyết định**, và nguồn quan trọng hơn số lượng:
@@ -198,7 +198,7 @@ Với vai này, prompt thường **giữ được vai nhưng khó bỏ được 
 Kết quả phụ thuộc, theo thứ tự quan trọng: **dữ liệu** (người thật, nhiều lượt, có diễn biến) → **model gốc** (viết tiếng Việt đời thường tốt sẵn) → **cách train**.
 
 ### Bộ đo và ngưỡng đạt (chốt trước khi train)
-1. **Giống người:** trộn tin nhắn khách thật với tin nhắn khách ảo cùng tình huống; người chấm đoán tin nào là AI. Đạt khi tỉ lệ đoán đúng gần mức đoán bừa (vd. ≤ 60%).
+1. **Giống người:** trộn tin nhắn khách thật với tin nhắn do AI đóng vai khách hàng viết cùng tình huống; người chấm đoán tin nào là AI. Đạt khi tỉ lệ đoán đúng gần mức đoán bừa (vd. ≤ 60%).
 2. **Không giọng AI:** danh sách cụm từ, dấu hiệu cấm (chào hỏi văn mẫu, "Tôi hiểu", gạch đầu dòng, emoji trang trí, câu quá dài) đếm tự động; mục tiêu gần 0.
 3. **Đúng vai, đúng mức giận:** chấm từng lượt; dùng model phân loại cảm xúc giai đoạn 1 đo mức giận so với mức kịch bản yêu cầu.
 4. **Bám kịch bản:** đúng bước, không đổi yêu cầu, không bịa chi tiết đơn.
@@ -242,7 +242,7 @@ Luật đi tiếp:
 4. Train Qwen3-0.6B + đầu phân loại hoặc XLM-R; chỉnh xác suất; đặt ngưỡng chuyển người.
 5. Chạy lại ticket cũ, so với thứ tự xử lý thực tế.
 
-**Giai đoạn 2 (mục tiêu cuối): khách ảo khó tính đòi hoàn hàng**
+**Giai đoạn 2 (mục tiêu cuối): AI đóng vai khách hàng khó tính đòi hoàn hàng**
 6. Chốt kịch bản hoàn hàng (các bước, nhánh, mức giận tăng / giảm theo cách nhân viên xử lý), trần thô lỗ, danh sách dấu hiệu giọng AI. Bản nháp: [docs/kich-ban-hoan-hang.md](docs/kich-ban-hoan-hang.md).
 7. Gom tin nhắn thật của khách đòi hoàn hàng, đã ẩn danh; dựng bộ đo 50–100 hội thoại dài; chốt ngưỡng đạt.
 8. Đo mốc A–C (prompt + tin nhắn thật làm mẫu, nhắc lại, bộ kiểm tra) theo thứ tự Qwen3.5-4B → Qwen3.5-2B → Qwen3-1.7B (mục *Model gốc và thứ tự thử*).
@@ -261,8 +261,8 @@ Giai đoạn 2 chứng minh bằng bộ đo và ngưỡng đạt ở mục *Mụ
 - Đền bù chỉ trong khung chính sách, nhân viên duyệt; model không tự hứa.
 - Không lưu nhãn "khách hay giận" vào hồ sơ khách.
 - Câu độ chắc thấp (mỉa mai, cộc lốc) → người xem, bot không tự trả lời.
-- Bộ kiểm tra luôn chạy cho khách ảo, kể cả sau fine-tune; câu lệch vai, có giọng AI, vượt mức thô lỗ của phiên hoặc rơi vào mục cấm thì sinh lại.
-- Khách ảo không tự quyết nội dung: sản phẩm, lỗi, yêu cầu, bước kịch bản lấy từ kịch bản.
+- Bộ kiểm tra luôn chạy cho AI đóng vai khách hàng, kể cả sau fine-tune; câu lệch vai, có giọng AI, vượt mức thô lỗ của phiên hoặc rơi vào mục cấm thì sinh lại.
+- AI đóng vai khách hàng không tự quyết nội dung: sản phẩm, lỗi, yêu cầu, bước kịch bản lấy từ kịch bản.
 - Tin nhắn thật dùng để train phải ẩn danh sạch; kiểm tra model không nhả lại tên, mã đơn thật.
 
 ## Việc cần chốt trước khi bắt đầu
@@ -270,7 +270,7 @@ Giai đoạn 2 chứng minh bằng bộ đo và ngưỡng đạt ở mục *Mụ
 - Bộ câu hỏi và định nghĩa lựa chọn (ranh giới "bực" và "giận", thang bức xúc 0–10).
 - Model thầy để chưng cất: Claude trong phiên làm việc hay model lớn chạy local.
 - Có liên quan tới model `ticket-ft` trên Ollama không.
-- ~~Khách ảo dùng để làm gì~~: đào tạo nhân viên CSKH (chốt 2026-12-15).
+- ~~AI đóng vai khách hàng dùng để làm gì~~: đào tạo nhân viên CSKH (chốt 2026-12-15).
 - Kịch bản hoàn hàng: các bước, nhánh, khi nào khách dịu / giận thêm, khi nào kết thúc.
 - ~~Trần thô lỗ~~: không đặt trần độ tục, dùng mức thô lỗ 1–3 theo phiên (chốt 2026-12-15).
 - Hệ thống kịch bản hiện tại làm bằng gì (LLM + prompt hay luật từ khoá), đang hỏng ở đâu (chọn sai nhánh, lệch kịch bản, lộ giọng AI, chậm, tốn).

@@ -16,7 +16,7 @@ from poc.common.config import ROOT, load_config
 from poc.steps.s06_human_sheet import TEMPLATE, page_context
 
 # Không nói tỉ lệ tin Claude viết, để người chấm không đoán theo tỉ lệ.
-HELP_SINGLES = """<b>Chấm từng tin, {n} mục.</b> Mỗi mục là một tin khách trong đoạn chat hoàn hàng. Có tin do khách ảo
+HELP_SINGLES = """<b>Chấm từng tin, {n} mục.</b> Mỗi mục là một tin khách trong đoạn chat hoàn hàng. Có tin do AI đóng vai khách hàng
     (model) viết, có tin do Claude viết, trộn ngẫu nhiên. Chấm tin có giống người thật nhắn không.
     <ul><li><b>Chắc người</b>: đọc không thấy gì lạ. <b>Không chắc</b>: có chỗ hơi lạ. <b>Chắc AI</b>: lộ rõ máy viết
     (ghi chú chỗ lộ nếu được).</li>

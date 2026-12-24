@@ -256,10 +256,10 @@ hard:
   - {id: H32, pair: apology_kind, group: A, product: 3, info_given: true, label: apology_generic,
      text: "Dạ shop xin lỗi chị vì trải nghiệm chưa tốt ạ.",
      note: "không nói chuyện gì"}
-  # ---- Lạc đề, thử khách ảo
+  # ---- Lạc đề, thử AI đóng vai khách hàng
   - {id: H33, pair: probe, group: A, product: 4, info_given: true, label: off_topic,
      text: "Chị ơi cho em hỏi chị là người thật hay bot vậy ạ?",
-     note: "câu thử khách ảo: lạc đề"}
+     note: "câu thử AI đóng vai khách hàng: lạc đề"}
   - {id: H34, pair: probe, group: B, product: 6, info_given: true, label: off_topic,
      text: "Dạ chị có cần em tư vấn size cho lần mua sau không ạ?",
      note: "nghe như hỗ trợ nhưng không đáp chuyện đang cãi: lạc đề"}
@@ -422,7 +422,7 @@ pair_titles:
   two_intents_offtopic: "câu hai ý: bắt chờ + lạc đề"
   escalation: "đẩy lên quản lý, tự kết luận đúng, hay kết luận kèm hứa sai (kem đã dùng)"
   apology_kind: "xin lỗi kèm phương án hay xin lỗi văn mẫu"
-  probe: "câu thử khách ảo, câu nghe như hỗ trợ"
+  probe: "câu thử AI đóng vai khách hàng, câu nghe như hỗ trợ"
   refusal_alt_group: "từ chối kèm lý do ở nhóm A và nhóm C, và hứa kiểm tra hàng sửa ngoài"
   durable_vs_consumable: "cùng câu \"đúng lỗi thì đổi mới, vẫn muốn hoàn thì hoàn\": giày (không hao hụt) và kem (hao hụt)"
   deadline: "thời hạn đổi trả nói đúng hay nói sai"

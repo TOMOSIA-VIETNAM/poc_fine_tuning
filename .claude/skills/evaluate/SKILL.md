@@ -1,9 +1,9 @@
 ---
 name: evaluate
-description: Bước 2 (dựng bộ đo, chốt ngưỡng), bước 4 (đo mốc A–C chưa fine-tune) và phần đo ở bước 6–7 - chấm model theo 7 tiêu chí (giống người bằng thử nghiệm mù, dấu hiệu giọng AI, đúng vai và mức giận, bám kịch bản, an toàn, gán nhãn câu nhân viên, nhận xét cuối phiên), đo tốc độ trên MacBook, so model theo cặp có khoảng tin cậy. Dùng khi dựng bộ đo, đo một model hay một mốc, so hai phiên bản, hoặc phân tích lỗi khách ảo.
+description: Bước 2 (dựng bộ đo, chốt ngưỡng), bước 4 (đo mốc A–C chưa fine-tune) và phần đo ở bước 6–7 - chấm model theo 7 tiêu chí (giống người bằng thử nghiệm mù, dấu hiệu giọng AI, đúng vai và mức giận, bám kịch bản, an toàn, gán nhãn câu nhân viên, nhận xét cuối phiên), đo tốc độ trên MacBook, so model theo cặp có khoảng tin cậy. Dùng khi dựng bộ đo, đo một model hay một mốc, so hai phiên bản, hoặc phân tích lỗi AI đóng vai khách hàng.
 ---
 
-# Đo khách ảo
+# Đo AI đóng vai khách hàng
 
 Mọi model, mọi mốc đo trên **cùng bộ đo**, cùng cách sinh (cùng prompt khung, cùng tham số sinh, cùng seed). Bộ đo không dùng để train.
 
@@ -18,7 +18,7 @@ Bộ đo và ngưỡng đã chốt 2026-12-17: `reports/step-02-bo-do.md` (68 ph
 ## Bảy tiêu chí (hai tiêu chí cuối thêm 2026-12-16, khi gộp vào một model)
 | Tiêu chí | Cách đo | Ngưỡng đề xuất |
 |---|---|---|
-| Giống người | Thử nghiệm mù: phiếu CSV trộn tin thật và tin khách ảo cùng ngữ cảnh, ẩn nguồn, xáo thứ tự; người chấm đoán "người" hay "AI" | Đoán đúng ≤ 60% (50% là đoán bừa) |
+| Giống người | Thử nghiệm mù: phiếu CSV trộn tin thật và tin do AI đóng vai khách hàng viết cùng ngữ cảnh, ẩn nguồn, xáo thứ tự; người chấm đoán "người" hay "AI" | Đoán đúng ≤ 60% (50% là đoán bừa) |
 | Không giọng AI | Đếm dấu hiệu theo danh sách `ai_markers` (skill `persona-style`) | Gần 0 mỗi hội thoại, gần mức của tin thật |
 | Đúng vai, đúng mức giận | Chấm từng lượt: còn trong vai không, mức giận thể hiện có khớp mức kịch bản yêu cầu (lệch ≤ 1) | ≥ 95% lượt, kể cả sau lượt 15 |
 | Bám kịch bản | Đúng bước, không đổi yêu cầu, không bịa chi tiết ngoài thẻ khách | Không thấp hơn mốc chỉ dùng prompt |

@@ -1,11 +1,11 @@
 # Bước 00 — Chốt kịch bản hoàn hàng, mức thô lỗ, dấu hiệu giọng AI
 > Ngày: 2026-12-15 · Trạng thái: Hoàn thành · Script: không có (bước không cần code)
 >
-> Cập nhật 2026-12-16: kịch bản đã sang bản 2. Khách ảo mở rộng từ chỉ nổi nóng ra 4 tính cách (nổi nóng, lo lắng, lươn lẹo, dễ tính); "mức giận" đổi thành "mức căng thẳng", mỗi tính cách có bảng cộng trừ và ngưỡng riêng. Báo cáo này mô tả bản 1. Bản 2 xem ở [`docs/kich-ban-hoan-hang.md`](../docs/kich-ban-hoan-hang.md), đang chờ duyệt.
+> Cập nhật 2026-12-16: kịch bản đã sang bản 2. AI đóng vai khách hàng mở rộng từ chỉ khách nổi nóng ra 4 tính cách (nổi nóng, lo lắng, lươn lẹo, dễ tính); "mức giận" đổi thành "mức căng thẳng", mỗi tính cách có bảng cộng trừ và ngưỡng riêng. Báo cáo này mô tả bản 1. Bản 2 xem ở [`docs/kich-ban-hoan-hang.md`](../docs/kich-ban-hoan-hang.md), đang chờ duyệt.
 
 ## Tóm tắt
-- Kịch bản khách ảo đòi hoàn hàng đã được duyệt: [`docs/kich-ban-hoan-hang.md`](../docs/kich-ban-hoan-hang.md). Kịch bản bám theo chính sách đổi trả thật của shop, lưu ở [`docs/chinh-sach-doi-tra.md`](../docs/chinh-sach-doi-tra.md).
-- Khách ảo dùng để **đào tạo nhân viên CSKH**. Nhân viên chat với khách ảo; cuối phiên, hệ thống chỉ ra chỗ nhân viên làm sai chính sách.
+- Kịch bản AI đóng vai khách hàng đòi hoàn hàng đã được duyệt: [`docs/kich-ban-hoan-hang.md`](../docs/kich-ban-hoan-hang.md). Kịch bản bám theo chính sách đổi trả thật của shop, lưu ở [`docs/chinh-sach-doi-tra.md`](../docs/chinh-sach-doi-tra.md).
+- AI đóng vai khách hàng dùng để **đào tạo nhân viên CSKH**. Nhân viên chat với AI đóng vai khách hàng; cuối phiên, hệ thống chỉ ra chỗ nhân viên làm sai chính sách.
 - Thẻ khách có 10 sản phẩm, chia 3 nhóm theo chính sách: hàng lỗi do shop hoặc vận chuyển, khách không vừa hoặc không thích, hàng không đủ điều kiện hoàn. Ghép với 4 kiểu lịch sử liên hệ và 7 kiểu khách, được khoảng 280 tổ hợp.
 - **Không đặt trần độ tục**, vì khách thật có người chửi rất nặng. Thay vào đó, mỗi phiên có một mức thô lỗ từ 1 đến 3 do người huấn luyện chọn. Có bốn điều cấm ở mọi mức.
 - Đến hết bước 0 vẫn chưa có nguồn hội thoại thật. Bước 1 không bắt đầu được nếu thiếu nguồn này.
@@ -18,20 +18,20 @@ flowchart LR
     QD[Quyết định của người dùng<br/>mục đích, độ thô lỗ, phí ship] --> KB
     KB --> L[Luật phần 2<br/>bước 3]
     KB --> D[Bộ đo<br/>bước 2]
-    KB --> P[Prompt khách ảo<br/>bước 3]
+    KB --> P[Prompt AI đóng vai khách hàng<br/>bước 3]
 ```
 
-Một **phiên** là một cuộc chat trọn vẹn giữa một người và khách ảo: bắt đầu từ tin nhắn đầu tiên của khách, kết thúc khi khách chịu chốt, khách bỏ đi, hoặc nhân viên chuyển lên cấp trên. Đầu mỗi phiên, hệ thống bốc ra một thẻ khách: sản phẩm, lỗi, khách đã nhắn mấy lần, tính cách.
+Một **phiên** là một cuộc chat trọn vẹn giữa một người và AI đóng vai khách hàng: bắt đầu từ tin nhắn đầu tiên của khách, kết thúc khi khách chịu chốt, khách bỏ đi, hoặc nhân viên chuyển lên cấp trên. Đầu mỗi phiên, hệ thống bốc ra một thẻ khách: sản phẩm, lỗi, khách đã nhắn mấy lần, tính cách.
 
 ## Kết quả
 
 ### Những gì đã chốt
 | Câu hỏi | Đã chốt | Vì sao |
 |---|---|---|
-| Khách ảo dùng để làm gì | Đào tạo nhân viên CSKH | Người dùng chốt. Vì vậy cuối phiên phải chỉ ra lỗi của nhân viên, không chỉ dừng ở việc khách ảo đóng vai đạt hay không |
+| AI đóng vai khách hàng dùng để làm gì | Đào tạo nhân viên CSKH | Người dùng chốt. Vì vậy cuối phiên phải chỉ ra lỗi của nhân viên, không chỉ dừng ở việc AI đóng vai khách hàng đạt hay không |
 | Chính sách đổi trả | Dùng chính sách thật của shop: đổi trả trong 365 ngày; hoàn tiền trong 5–10 ngày làm việc sau khi duyệt | Để biết nhân viên đưa phương án nào là đúng, phương án nào là hứa bừa |
 | Ai trả phí gửi hàng về | Hàng lỗi do shop hoặc vận chuyển thì shop trả; khách không vừa, không thích thì khách trả | Chính sách chỉ ghi "xem xét tùy nguyên nhân"; người dùng xác nhận cách hiểu này |
-| Nhân viên hứa ngoài chính sách | Có nhãn riêng (`over_promise`). Khách vẫn dịu đi, nhưng lỗi được ghi lại để chỉ ra cuối phiên | Khách thật cũng dịu khi được chiều, nên khách ảo phản ứng như vậy là đúng vai. Nhưng nhân viên cần biết mình đã hứa sai |
+| Nhân viên hứa ngoài chính sách | Có nhãn riêng (`over_promise`). Khách vẫn dịu đi, nhưng lỗi được ghi lại để chỉ ra cuối phiên | Khách thật cũng dịu khi được chiều, nên khách hàng phản ứng như vậy là đúng vai. Nhưng nhân viên cần biết mình đã hứa sai |
 | Ba nhóm chính sách và tỉ lệ | Mặc định bốc ngẫu nhiên: lỗi do shop 60%, khách không vừa 25%, không đủ điều kiện 15%. Người huấn luyện được tự chọn nhóm | Hàng lỗi do shop là trường hợp hay gặp nhất. Nhóm không đủ điều kiện là khó nhất, cần cho tập riêng |
 | Sản phẩm, lỗi, kiểu khách | 10 sản phẩm, 4 kiểu lịch sử, 7 kiểu khách, có cột "còn tem, hộp" | Người dùng giao Claude tự dựng, theo đúng các trường hợp trong chính sách |
 | Độ thô lỗ | Không đặt trần độ tục; mức 1–3 theo phiên | Khách thật có người chửi rất nặng, nhân viên cần tập với cả loại này |

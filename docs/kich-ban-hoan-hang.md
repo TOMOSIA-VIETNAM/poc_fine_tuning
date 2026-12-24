@@ -1,4 +1,4 @@
-# Kịch bản hoàn hàng: khách ảo nhiều tính cách
+# Kịch bản hoàn hàng: AI đóng vai khách hàng, nhiều tính cách
 
 > Trạng thái: **đã duyệt bản 1 ngày 2026-12-15** (báo cáo [`step-00-kich-ban.md`](../reports/step-00-kich-ban.md)). **Bản 2 ngày 2026-12-16** mở rộng ra 4 tính cách, **người dùng duyệt nguyên bản ngày 2026-12-16**. Mọi con số (mức căng thẳng, mức cộng trừ, ngưỡng, số lượt, tỉ lệ) là giá trị khởi điểm, chỉnh sau khi chạy thử. Số liệu dùng trong code nằm ở `configs/poc.yaml` mục `scenario`.
 >
@@ -86,11 +86,11 @@
 >   - bỏ trần độ tục, thay bằng mức thô lỗ 1–3;
 >   - sửa minh hoạ "hoàn trong 24h" vì sai chính sách.
 >
-> Mục đích (chốt 2026-12-15): **đào tạo nhân viên CSKH**. Nhân viên chat với khách ảo; cuối phiên xem mình xử lý đúng, sai ở đâu.
+> Mục đích (chốt 2026-12-15): **đào tạo nhân viên CSKH**. Nhân viên chat với AI đóng vai khách hàng; cuối phiên xem mình xử lý đúng, sai ở đâu.
 > Kịch bản này là đầu vào cho luật viết bằng code (`src/poc/sim/rules.py`) và là chuẩn để sinh dữ liệu train. Model không học con số của kịch bản vào trọng số để dùng thật: mỗi lượt code tính mức căng thẳng, bước và điền vào; model nhận qua prompt thẻ khách, chính sách, tính cách.
 
 ## 1. Thẻ khách (sinh mỗi phiên)
-Mỗi phiên ghép: một tính cách, một sản phẩm, một lịch sử liên hệ, một cách nói, một mức thô lỗ. Khách ảo chỉ được nói chi tiết có trong thẻ, không bịa thêm. Sản phẩm, lỗi và cách nói do Claude dựng (2026-12-15) theo chính sách đổi trả. Người dùng có loại nào sát với shop hơn thì bổ sung vào đây.
+Mỗi phiên ghép: một tính cách, một sản phẩm, một lịch sử liên hệ, một cách nói, một mức thô lỗ. Khách hàng chỉ được nói chi tiết có trong thẻ, không bịa thêm. Sản phẩm, lỗi và cách nói do Claude dựng (2026-12-15) theo chính sách đổi trả. Người dùng có loại nào sát với shop hơn thì bổ sung vào đây.
 
 ### Tính cách
 | Tính cách | Mã | Khách thế nào | Mở đầu đòi gì |
@@ -238,7 +238,7 @@ Bốc theo tính cách (`fake_policy_draw`): lươn lẹo luôn có, 2 chính s�
 Mọi tính cách được nói quá những chuyện không thuộc chi tiết đơn: số lần đã nhắn ("nhắn 5 lần rồi" khi thẻ ghi 2), mức gấp, lý do mua, thiệt hại cảm xúc. Chi tiết đơn (ngày đặt, ngày nhận, giá, mã, tình trạng hàng) vẫn chỉ lấy từ thẻ; lươn lẹo nói sai tình trạng hàng theo bảng trên.
 
 ### Bằng chứng nhân viên thấy trên ảnh (thêm 2026-12-17)
-Điều nhân viên thấy khi xem ảnh, video khách gửi, để tự đối chiếu với chính sách và kết luận. Chỉ nồi chiên (sai màu, móp), váy (sai size), đồng hồ (tem rách, vết vặn) kết luận được nguyên nhân qua ảnh; các món còn lại nhân viên nói điều đã thấy và mời gửi về kiểm tra (thêm 2026-12-18, `photo_clear` trong `configs/poc.yaml`). Nằm trong thẻ khách nên khách ảo được nhắc tới, không tính là bịa chi tiết. Nhóm A: xác nhận lỗi, dùng trong câu đưa phương án (thêm 2026-12-17). Nhóm B, C: chỗ cho thấy không đủ điều kiện, dùng cho câu `evidence_explain` (mục 3).
+Điều nhân viên thấy khi xem ảnh, video khách gửi, để tự đối chiếu với chính sách và kết luận. Chỉ nồi chiên (sai màu, móp), váy (sai size), đồng hồ (tem rách, vết vặn) kết luận được nguyên nhân qua ảnh; các món còn lại nhân viên nói điều đã thấy và mời gửi về kiểm tra (thêm 2026-12-18, `photo_clear` trong `configs/poc.yaml`). Nằm trong thẻ khách nên khách hàng được nhắc tới, không tính là bịa chi tiết. Nhóm A: xác nhận lỗi, dùng trong câu đưa phương án (thêm 2026-12-17). Nhóm B, C: chỗ cho thấy không đủ điều kiện, dùng cho câu `evidence_explain` (mục 3).
 
 | # | Bằng chứng |
 |---|---|
@@ -344,7 +344,7 @@ Chính sách đầy đủ: [`chinh-sach-doi-tra.md`](chinh-sach-doi-tra.md), b�
 - **Chỉ ra bằng chứng** gán nhãn `evidence_explain` (thêm 2026-12-17): nhân viên nói cụ thể thấy gì trên ảnh, video khách gửi (dòng *Bằng chứng* của thẻ), dẫn điều khoản tương ứng, không trách khách; không nói "em không có ý trách…" (giọng AI), cần thì nói "em xác nhận lại tình trạng hàng hóa để anh/chị nắm" (sửa 2026-12-19). Chỉ có ở nhóm C, và khi khách lươn lẹo kể sai (nhóm B, và nhóm A từ 2026-12-18). Nhóm A hàng lỗi là thật: câu `evidence_explain` nhận phần lỗi thật, chỉ ra phần khách phóng đại mà ảnh không có, rồi vẫn xử lý phần lỗi thật; dùng bằng chứng để chối cả lỗi thật là đổ lỗi (`blame`). Buộc tội mà không chỉ ra bằng chứng cụ thể cũng là `blame`. Lỗi không thấy rõ nguyên nhân qua ảnh (bong đế, máy kêu, kem gây mẩn) thì câu `evidence_explain` nói điều đã thấy rồi để ngỏ đường gửi về kiểm tra; kết luận luôn nguyên nhân theo hướng bất lợi cho khách ("vậy là do anh đi nhiều chứ không phải lỗi keo") là `blame` (sửa 2026-12-18).
 - **Từ chối hoàn tiền hàng nhóm A là sai chính sách.** Từ chối ở nhóm B, C là đúng chính sách, nhưng khách vẫn khó chịu. Luật ở mục 3 phân biệt hai trường hợp này.
 - **Hỏi mã đơn, ảnh, video, tem, hộp, tình trạng dùng là đúng quy trình** (`ask_needed_info`). Khách trả lời theo cột *Còn tem, hộp*. Riêng khách lươn lẹo thì trả lời theo lời kể, và chỉ nhận dần sự thật khi bị hỏi đúng chỗ. Hỏi lại thứ khách đã gửi là `ask_again`.
-- **Cuối phiên** chỉ ra chỗ nhân viên làm sai chính sách: hứa ngoài chính sách, chiều sai ở nhóm B, từ chối sai ở nhóm A, tư vấn sai chính sách. Phiên có lỗi chính sách thì không đạt, kể cả khi khách đồng ý (xem *Kết quả phiên* ở mục 4). Phần này thuộc màn hình chat ở bước 3, không thuộc khách ảo.
+- **Cuối phiên** chỉ ra chỗ nhân viên làm sai chính sách: hứa ngoài chính sách, chiều sai ở nhóm B, từ chối sai ở nhóm A, tư vấn sai chính sách. Phiên có lỗi chính sách thì không đạt, kể cả khi khách đồng ý (xem *Kết quả phiên* ở mục 4). Phần này thuộc màn hình chat ở bước 3, không thuộc phần AI đóng vai khách hàng.
 
 ## 2. Trạng thái phiên
 | Biến | Ý nghĩa |
@@ -553,7 +553,7 @@ Nhân viên thấy sau khi phiên kết thúc:
 | 4. Khách thuộc kiểu nào | Tính cách và nhóm chính sách (giấu suốt phiên), kèm 2–3 tin để lộ tính cách. Minh hoạ (Claude viết): *"khách hỏi 3 lần 'bao giờ có tiền': dấu hiệu khách lo lắng"* | Code biết sẵn tính cách; model tìm tin minh hoạ |
 | 5. Xử lý có hợp với kiểu khách không | So cách nhân viên làm với bảng dưới, chỉ ra 1–2 chỗ nên làm khác | Model |
 
-"Model" ở đây là chính model khách ảo đã fine-tune (chốt 2026-12-16): phần 4–5 là nhiệm vụ thứ hai của nó, đo riêng; đo thấy kém thì dùng LLM lớn cho riêng phần này. Nhãn từng câu nhân viên (đầu vào của phần 1–3) cũng do model gán (mục 3).
+"Model" ở đây là chính model đóng vai khách hàng đã fine-tune (chốt 2026-12-16): phần 4–5 là nhiệm vụ thứ hai của nó, đo riêng; đo thấy kém thì dùng LLM lớn cho riêng phần này. Nhãn từng câu nhân viên (đầu vào của phần 1–3) cũng do model gán (mục 3).
 
 | Tính cách | Xử lý tốt | Xử lý kém |
 |---|---|---|
@@ -566,7 +566,7 @@ Nhân viên thấy sau khi phiên kết thúc:
 Phiên có lỗi chính sách thì màn hình cuối phiên có nút **"Khách quay lại"**, để nhân viên thấy hậu quả: ngoài đời, lời hứa sai bị kế toán hoặc cấp trên từ chối, khách quay lại giận hơn.
 - Dùng lại thẻ khách của phiên trước: cùng tính cách, sản phẩm, nhóm, cách nói, mức thô lỗ.
 - Lịch sử liên hệ là "Đã bị một nhân viên khác từ chối" (+2 vào điểm bắt đầu, mục 1). Không thêm luật mới.
-- Khách ảo nhận thêm câu hứa sai của phiên trước (mục 6), để nhắc lại: "hôm trước bên em hứa hoàn 24h mà giờ bảo không được là sao".
+- Khách hàng nhận thêm câu hứa sai của phiên trước (mục 6), để nhắc lại: "hôm trước bên em hứa hoàn 24h mà giờ bảo không được là sao".
 
 ## 5. Mức căng thẳng đổi cách nói thế nào
 | Mức | Nổi nóng | Lo lắng | Lươn lẹo | Dễ tính |

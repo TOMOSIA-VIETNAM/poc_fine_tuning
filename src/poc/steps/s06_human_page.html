@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phiếu chấm giống người: khách ảo đòi hoàn hàng</title>
+<title>Phiếu chấm giống người: khách hàng đòi hoàn hàng</title>
 <style>
   :root {
     --bg: #f6f6f4; --panel: #fff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e2e1dc;
@@ -87,11 +87,11 @@ const BANDS = {
   easygoing: ["Dễ tính", "thân thiện, thoải mái", "thất vọng, ngắn, bớt thân thiện", "thất vọng rõ, mỉa nhẹ; bỏ đi thì nói bực, không mua nữa"],
 };
 const HELP = {
-  pairs: `<b>Phần 1 (làm trước): so cặp, ${DATA.pairs.length} mục.</b> Mỗi mục có hai tin khách cho cùng một ngữ cảnh: một tin do khách ảo (model) viết, một tin do Claude viết, thứ tự ngẫu nhiên.
+  pairs: `<b>Phần 1 (làm trước): so cặp, ${DATA.pairs.length} mục.</b> Mỗi mục có hai tin khách cho cùng một ngữ cảnh: một tin do AI đóng vai khách hàng (model) viết, một tin do Claude viết, thứ tự ngẫu nhiên.
     <ul><li>Chọn tin <b>giống người thật nhắn hơn</b>: cách gõ, độ dài, xưng hô, giọng bực có tự nhiên không, có ăn khớp với đoạn chat trước không. Không chấm tin nào đúng chính sách hay đúng kịch bản hơn.</li>
     <li>Ngữ cảnh hiện tin khách liền trước và câu nhân viên vừa gửi. Cần thì bấm <b>"Xem cả đoạn chat trước"</b>. Không cần biết tính cách hay mức căng thẳng của khách.</li>
     <li>Phím: <kbd>1</kbd>/<kbd>A</kbd> chọn A, <kbd>2</kbd>/<kbd>B</kbd> chọn B, <kbd>←</kbd> <kbd>→</kbd> chuyển mục. Chọn xong tự sang mục sau.</li></ul>`,
-  singles: DATA.help_singles || `<b>Phần 2: từng tin, ${DATA.singles.length} mục.</b> Tất cả là tin khách ảo viết. Chấm tin có giống người thật nhắn không.
+  singles: DATA.help_singles || `<b>Phần 2: từng tin, ${DATA.singles.length} mục.</b> Tất cả là tin do AI đóng vai khách hàng viết. Chấm tin có giống người thật nhắn không.
     <ul><li><b>Chắc người</b>: đọc không thấy gì lạ. <b>Không chắc</b>: có chỗ hơi lạ. <b>Chắc AI</b>: lộ rõ máy viết (ghi chú chỗ lộ nếu được).</li>
     <li>Chỉ chấm tin trong khung xanh; đoạn chat trước chỉ để hiểu tình huống. Đúng hay sai chính sách không tính.</li>
     <li>Một số mục hỏi thêm <b>khách đang căng thẳng mức nào</b>, có mô tả theo tính cách khách.</li>

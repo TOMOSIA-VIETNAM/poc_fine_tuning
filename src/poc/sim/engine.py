@@ -1,4 +1,4 @@
-"""Một phiên khách ảo: model gán nhãn câu nhân viên → luật tính căng thẳng, bước → model viết tin khách
+"""Một phiên AI đóng vai khách hàng: model gán nhãn câu nhân viên → luật tính căng thẳng, bước → model viết tin khách
 → bộ kiểm tra (sinh lại tối đa N lần) → hết phiên thì luật tính kết quả, model viết nhận xét.
 
 Dùng chung cho màn hình chat (src/poc/sim/app.py) và script chạy bộ đo (bước 3–4).

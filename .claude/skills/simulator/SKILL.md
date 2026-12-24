@@ -1,9 +1,9 @@
 ---
 name: simulator
-description: Bước 3 (dựng khung chạy) và bước 8 (ghép model đã fine-tune, cho nhân viên dùng thử) - nối model (gán nhãn trong phần ẩn, viết tin khách, nhận xét cuối phiên), luật kịch bản, bộ kiểm tra thành một vòng hội thoại, màn hình chat Gradio, ghi log phiên. Dùng khi dựng hoặc sửa khung chạy, đổi cách gọi khách ảo (prompt hay model fine-tune), hoặc chuẩn bị buổi dùng thử.
+description: Bước 3 (dựng khung chạy) và bước 8 (ghép model đã fine-tune, cho nhân viên dùng thử) - nối model (gán nhãn trong phần ẩn, viết tin khách, nhận xét cuối phiên), luật kịch bản, bộ kiểm tra thành một vòng hội thoại, màn hình chat Gradio, ghi log phiên. Dùng khi dựng hoặc sửa khung chạy, đổi cách gọi AI đóng vai khách hàng (prompt hay model fine-tune), hoặc chuẩn bị buổi dùng thử.
 ---
 
-# Khung chạy khách ảo
+# Khung chạy AI đóng vai khách hàng
 
 ## Một lượt (chốt 2026-12-16: một model, code chen giữa)
 1. Nhân viên gửi câu → **model** viết phần ẩn `<think>nhãn: <nhãn>` rồi dừng (stop sau nhãn).
@@ -28,7 +28,7 @@ Tra tài liệu hiện hành (Context7) về chat template có `<think>` của Q
 - Ghi chú rõ trên màn hình: đây là khách mô phỏng.
 
 ## Log phiên
-`outputs/sessions/<session_id>.jsonl`: từng lượt với nhãn, trạng thái trước/sau, câu khách ảo, cờ bộ kiểm tra, độ trễ. Báo cho người dùng thử biết phiên được ghi lại để đánh giá. Log dùng được làm dữ liệu đo cả hội thoại (skill `evaluate`), không dùng làm bộ đo đã chốt.
+`outputs/sessions/<session_id>.jsonl`: từng lượt với nhãn, trạng thái trước/sau, câu AI đóng vai khách hàng viết, cờ bộ kiểm tra, độ trễ. Báo cho người dùng thử biết phiên được ghi lại để đánh giá. Log dùng được làm dữ liệu đo cả hội thoại (skill `evaluate`), không dùng làm bộ đo đã chốt.
 
 ## Bước 8: dùng thử
 Vài nhân viên dùng thử theo các chiến lược xử lý khác nhau; thu phản hồi bằng phiếu ngắn (khách có giống thật không, chỗ nào lộ là AI, khó ở đâu). Báo cáo: số phiên, độ trễ, tỉ lệ sinh lại, phản hồi, khuyến nghị đi tiếp hay dừng.

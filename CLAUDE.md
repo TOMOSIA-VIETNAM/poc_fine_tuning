@@ -1,9 +1,9 @@
-# POC — Khách ảo đòi hoàn hàng nhiều tính cách
+# POC — AI đóng vai khách hàng đòi hoàn hàng nhiều tính cách
 
 Kế hoạch đầy đủ, lý do các lựa chọn: `README.md`. Kịch bản: `docs/kich-ban-hoan-hang.md`, chính sách đổi trả: `docs/chinh-sach-doi-tra.md`. Trạng thái từng bước: `reports/PROGRESS.md`.
 
 ## Mục tiêu
-Fine-tune một model nhỏ đóng vai **khách hàng đòi hoàn hàng, với 4 tính cách: nổi nóng, lo lắng, lươn lẹo, dễ tính** (mở rộng 2026-12-16, trước đó chỉ có khách nổi nóng; danh mục: `docs/tinh-cach-khach.md`). Người nói chuyện với nó là nhân viên CSKH. Khách ảo phải giữ vai suốt hội thoại dài, phản ứng theo cách nhân viên xử lý, và **viết như người thật nhắn tin, không có giọng AI**.
+Fine-tune một model nhỏ đóng vai **khách hàng đòi hoàn hàng, với 4 tính cách: nổi nóng, lo lắng, lươn lẹo, dễ tính** (mở rộng 2026-12-16, trước đó chỉ có khách nổi nóng; danh mục: `docs/tinh-cach-khach.md`). Người nói chuyện với nó là nhân viên CSKH. AI đóng vai khách hàng phải giữ vai suốt hội thoại dài, phản ứng theo cách nhân viên xử lý, và **viết như người thật nhắn tin, không có giọng AI**.
 
 ## Phạm vi (chốt 2026-12-15, sửa 2026-12-16)
 - **Chỉ làm bản chat bằng chữ.** Giọng nói để sau, làm POC riêng.

@@ -1,4 +1,4 @@
-# Bản giao việc: viết hội thoại train cho khách ảo đòi hoàn hàng (bước 5)
+# Bản giao việc: viết hội thoại train cho AI đóng vai khách hàng đòi hoàn hàng (bước 5)
 
 Bạn viết lời cho một lô hội thoại chat tiếng Việt giữa **một khách đòi đổi trả, hoàn tiền** và **nhân viên CSKH của một shop online**. Lô này là dữ liệu train cho một model nhỏ đóng vai khách. Nhân viên CSKH thật sẽ chat với model đó để tập xử lý khách. Dữ liệu chỉ dùng nội bộ.
 

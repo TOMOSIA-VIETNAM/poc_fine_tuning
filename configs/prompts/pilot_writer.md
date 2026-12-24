@@ -1,4 +1,4 @@
-# Bản giao việc: viết hội thoại thử cho khách ảo đòi hoàn hàng
+# Bản giao việc: viết hội thoại thử cho AI đóng vai khách hàng đòi hoàn hàng
 
 Bạn viết lời cho các hội thoại chat bằng tiếng Việt giữa **một khách đòi hoàn hàng** và **nhân viên CSKH của một shop online**. Dữ liệu dùng để thử xem hội thoại do AI viết có qua mắt được người đọc hay không. Dữ liệu chỉ dùng nội bộ, để đào tạo nhân viên CSKH.
 

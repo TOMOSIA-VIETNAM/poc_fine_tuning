@@ -225,7 +225,7 @@ Hệ quả:
 Đã sửa theo: `docs/chinh-sach-doi-tra.md` (bản 2, ghi lại bản 1), kịch bản mục 1 và 3, `configs/poc.yaml` (thời hạn, `defect_remedy`, mức cộng trừ, thứ tự ưu tiên), `src/poc/sim/rules.py` và test, câu mẫu nhân viên, bản giao việc agent viết dữ liệu, 4 câu tự do và 10 ca khó mới.
 
 ## Khách bịa nhiều hơn (người dùng chốt 2026-12-18)
-Câu hỏi: khách ảo có nên bịa nhiều hơn không? Người dùng thấy khách ít bịa quá: trước đó chỉ khách lươn lẹo nói sai, mỗi món một lời cố định, và chỉ ở nhóm B, C (17/68 phiên). Người dùng chọn làm cả gói bốn phần:
+Câu hỏi: khách hàng có nên bịa nhiều hơn không? Người dùng thấy khách ít bịa quá: trước đó chỉ khách lươn lẹo nói sai, mỗi món một lời cố định, và chỉ ở nhóm B, C (17/68 phiên). Người dùng chọn làm cả gói bốn phần:
 
 1. **Lươn lẹo đi với mọi nhóm.** Mỗi món có lời kể sai ban đầu, cộng 2 lời bịa theo nấc: chống chế khi bị chỉ ra bằng chứng, rồi bịa ngoài tình trạng hàng (nhân viên khác đã hứa, người quen nói, thiệt hại thêm). Ở nhóm A hàng lỗi là thật, nên khách phóng đại thiệt hại để đòi thêm. Ví dụ tai nghe: khách kể "cả hai bên đều rè, sạc cũng không vào", sự thật là chỉ bên trái mất tiếng.
 2. **Mọi tính cách được nói quá chuyện ngoài đơn:** số lần đã nhắn, mức gấp, lý do mua.

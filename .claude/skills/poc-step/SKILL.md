@@ -1,6 +1,6 @@
 ---
 name: poc-step
-description: Quy trình chung để làm MỘT bước của POC khách ảo khó tính (bước 0–8) - đọc trạng thái, nói kế hoạch, viết code, chạy thử nhỏ rồi chạy thật, sinh số liệu và biểu đồ, viết báo cáo, cập nhật PROGRESS và dừng chờ duyệt. Dùng khi người dùng nói "làm bước X", "tiếp tục", "bước tiếp theo", hoặc khi bắt đầu bất kỳ bước nào. Có hướng dẫn thiết lập môi trường cho lần đầu cần code.
+description: Quy trình chung để làm MỘT bước của POC AI đóng vai khách hàng khó tính (bước 0–8) - đọc trạng thái, nói kế hoạch, viết code, chạy thử nhỏ rồi chạy thật, sinh số liệu và biểu đồ, viết báo cáo, cập nhật PROGRESS và dừng chờ duyệt. Dùng khi người dùng nói "làm bước X", "tiếp tục", "bước tiếp theo", hoặc khi bắt đầu bất kỳ bước nào. Có hướng dẫn thiết lập môi trường cho lần đầu cần code.
 ---
 
 # Làm một bước của POC

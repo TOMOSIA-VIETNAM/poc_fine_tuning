@@ -3,7 +3,7 @@ name: build-dataset
 description: Bước 5 (dữ liệu SFT) và dữ liệu DPO ở bước 7 - đổi hội thoại thật sang dạng đảo vai (tin nhân viên là đầu vào, tin khách là đầu ra), gắn trạng thái kịch bản từng lượt, bổ sung tình huống còn thiếu do người viết lại, dựng cặp chosen/rejected chống giọng AI, kiểm tra token và trùng với bộ đo. Dùng khi làm bước 5, bước 7, hoặc khi đổi định dạng dữ liệu train.
 ---
 
-# Dữ liệu train khách ảo
+# Dữ liệu train AI đóng vai khách hàng
 
 Input: `data/processed/{train,val}.jsonl` (skill `real-data`). Không dùng phần bộ đo.
 

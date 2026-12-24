@@ -92,7 +92,7 @@ Người dùng đồng ý cả 5 khuyến nghị ngày 2026-12-17; điểm 5 s�
 1. **Khi nào khách được xưng tao – mày.** Câu hỏi: giữ luật cũ (căng thẳng từ 8) hay nới. Chốt: nới. Thô lỗ 3 thì được từ đầu phiên, thô lỗ 2 thì từ căng thẳng 6, khách dễ tính không bao giờ. Lý do: đúng cách người dùng tự xưng ở 02 và 03.
 2. **Khách dễ tính khi bị đổ lỗi hoặc bắt chờ.** Chốt: thêm vào dấu hiệu bắt buộc "phản bác khi bị đổ lỗi, phê bình thẳng nhưng lịch sự, hỏi chờ bao lâu"; không nhận lỗi về mình. Vẫn không chửi, không dọa, không viết hoa, không xưng tao – mày.
 3. **Mỉa mai.** Chốt: khuôn "cảm ơn shop nha… tuyệt vời" tối đa một lần mỗi hội thoại, ưu tiên câu hỏi vặn. Cho phép khách giận nhắn một tin dài liền mạch.
-4. **Mốc người thật.** Câu hỏi: đóng thêm hội thoại tắt câu mẫu hay bỏ mốc này. Chốt: người dùng đóng thêm 2 hội thoại tắt câu mẫu trên khung mới. Lý do: không có mốc này thì không biết khách ảo cách chữ người thật bao xa.
+4. **Mốc người thật.** Câu hỏi: đóng thêm hội thoại tắt câu mẫu hay bỏ mốc này. Chốt: người dùng đóng thêm 2 hội thoại tắt câu mẫu trên khung mới. Lý do: không có mốc này thì không biết AI đóng vai khách hàng cách chữ người thật bao xa.
 5. **Tên thương hiệu thật.** Chốt (người dùng sửa khuyến nghị): không dùng tên thật ở đâu cả, kể cả bộ đo, để tránh dính bản quyền. Thay bằng tên bịa: "điện máy Vạn Khải", "điện máy Lam Hà Phát". Ngày 2026-12-17 Claude tìm trên web hai tên này, không thấy cửa hàng nào trùng. Tin của người dùng đã đổi "điện máy xanh" thành "điện máy Vạn Khải" trong `data/interim/`; bản gốc lưu ở `data/raw/roleplay/roleplay_goc.jsonl`.
 
 ## Hai hội thoại đóng thêm (2026-12-17, khung mới)

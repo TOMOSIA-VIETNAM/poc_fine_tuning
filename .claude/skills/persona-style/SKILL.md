@@ -1,11 +1,11 @@
 ---
 name: persona-style
-description: Chuẩn văn phong của khách ảo khó tính - giống người nhắn tin thật vs giọng AI, danh sách dấu hiệu giọng AI để đếm tự động, trần thô lỗ, cách viết hoặc viết lại tin nhắn khách. Dùng khi viết prompt cho khách ảo, khi Claude viết hoặc viết lại dữ liệu hội thoại, khi chấm một câu có giống người không, hoặc khi sửa danh sách dấu hiệu giọng AI.
+description: Chuẩn văn phong của AI đóng vai khách hàng khó tính - giống người nhắn tin thật vs giọng AI, danh sách dấu hiệu giọng AI để đếm tự động, trần thô lỗ, cách viết hoặc viết lại tin nhắn khách. Dùng khi viết prompt cho AI đóng vai khách hàng, khi Claude viết hoặc viết lại dữ liệu hội thoại, khi chấm một câu có giống người không, hoặc khi sửa danh sách dấu hiệu giọng AI.
 ---
 
-# Văn phong khách ảo
+# Văn phong AI đóng vai khách hàng
 
-Mục tiêu: người đọc không phân biệt được tin khách ảo với tin khách thật.
+Mục tiêu: người đọc không phân biệt được tin do AI đóng vai khách hàng viết với tin khách thật.
 
 **Sửa lớn 2026-12-23.** Người dùng chấm 150 lượt của model bước 6 (base-v2). Chỉ 10% cặp chọn tin model là giống người hơn, 87% tin model bị chấm "chắc AI". Người dùng chê cả tin Claude viết. Lỗi chính đến từ bản hướng dẫn cũ: nó đẩy về câu cộc, viết tắt, nén ý. Claude viết dữ liệu theo đó, model học rồi nén tiếp tới mức mất nghĩa. Bản dưới rút từ khoảng 60 câu người dùng viết lại ([`reports/step-06-giong-nguoi.md`](../../../reports/step-06-giong-nguoi.md)). Những câu viết lại đó nằm trên ngữ cảnh của bộ đo, nên **không chép vào dữ liệu train**, kể cả chép gần giống.
 

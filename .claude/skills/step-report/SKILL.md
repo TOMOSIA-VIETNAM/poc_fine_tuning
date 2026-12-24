@@ -1,6 +1,6 @@
 ---
 name: step-report
-description: Mẫu và tiêu chuẩn viết báo cáo cho từng bước của POC khách ảo (reports/step-XX-*.md) và báo cáo tổng kết bước 8 - cấu trúc mục, cách chọn biểu đồ và sơ đồ, cách viết phân tích, cách đưa ví dụ tin nhắn. Dùng khi kết thúc một bước, khi viết hoặc sửa báo cáo, hoặc khi người dùng hỏi kết quả một bước.
+description: Mẫu và tiêu chuẩn viết báo cáo cho từng bước của POC AI đóng vai khách hàng (reports/step-XX-*.md) và báo cáo tổng kết bước 8 - cấu trúc mục, cách chọn biểu đồ và sơ đồ, cách viết phân tích, cách đưa ví dụ tin nhắn. Dùng khi kết thúc một bước, khi viết hoặc sửa báo cáo, hoặc khi người dùng hỏi kết quả một bước.
 ---
 
 # Báo cáo bước
@@ -22,7 +22,7 @@ Sơ đồ Mermaid: input → xử lý → output (ghi số lượng trên mũi t
 Bảng số liệu chính + biểu đồ, mỗi biểu đồ có một câu nói nó cho thấy điều gì.
 
 ## Ví dụ
-2–4 đoạn hội thoại ngắn: tin khách thật (đã ẩn danh) và tin khách ảo cùng ngữ cảnh, đánh dấu chỗ lộ giọng AI hoặc chỗ làm tốt.
+2–4 đoạn hội thoại ngắn: tin khách thật (đã ẩn danh) và tin do AI đóng vai khách hàng viết cùng ngữ cảnh, đánh dấu chỗ lộ giọng AI hoặc chỗ làm tốt.
 
 ## Phân tích & đánh giá
 - Điểm đạt kỳ vọng (so với ngưỡng đã chốt)

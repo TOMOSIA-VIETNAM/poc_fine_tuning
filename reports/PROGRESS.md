@@ -1,4 +1,4 @@
-# Tiến độ POC khách ảo khó tính
+# Tiến độ POC AI đóng vai khách hàng khó tính
 
 > Cập nhật: 2026-12-23
 
@@ -17,9 +17,9 @@
 ## Đã chốt
 - 2026-12-15: Mục tiêu cuối là fine-tune model đóng vai khách khó tính, rất tức giận, đòi hoàn hàng, viết giống người thật nhắn tin.
 - 2026-12-15: POC chỉ làm bản chat bằng chữ; giọng nói để sau.
-- ~~2026-12-15: Chỉ fine-tune phần khách ảo nói. Phần đọc câu nhân viên dùng prompt với LLM lớn; phần rẽ nhánh kịch bản là luật viết bằng code.~~ Thay bằng quyết định gói vào một model ngày 2026-12-16 (dưới).
+- ~~2026-12-15: Chỉ fine-tune phần khách hàng nói. Phần đọc câu nhân viên dùng prompt với LLM lớn; phần rẽ nhánh kịch bản là luật viết bằng code.~~ Thay bằng quyết định gói vào một model ngày 2026-12-16 (dưới).
 - 2026-12-15: Có chính sách đổi trả của shop, lưu ở [`docs/chinh-sach-doi-tra.md`](../docs/chinh-sach-doi-tra.md): đổi trả trong 365 ngày, phí gửi về tùy nguyên nhân, hoàn tiền trong 5–10 ngày làm việc sau khi duyệt.
-- 2026-12-15: Khách ảo dùng để **đào tạo nhân viên CSKH**. Cuối phiên chỉ ra chỗ nhân viên làm sai chính sách (làm ở bước 3).
+- 2026-12-15: AI đóng vai khách hàng dùng để **đào tạo nhân viên CSKH**. Cuối phiên chỉ ra chỗ nhân viên làm sai chính sách (làm ở bước 3).
 - 2026-12-15 (sửa 2026-12-20: bỏ chửi tục kiểu tình dục ở mọi mức): **Không đặt trần độ tục**: khách thật có người chửi rất nặng, nhân viên cần tập với cả loại này. Thay bằng mức thô lỗ 1–3 theo phiên ([`docs/kich-ban-hoan-hang.md`](../docs/kich-ban-hoan-hang.md) mục 7). Đã sửa theo: `.claude/rules/data-privacy.md`, README, các skill `persona-style`, `evaluate`, `real-data`, `simulator`.
 - 2026-12-15: Người dùng giao Claude tự dựng sản phẩm, lỗi, kiểu khách. Đã dựng 10 sản phẩm chia 3 nhóm chính sách (A: lỗi do shop hoặc vận chuyển; B: khách không vừa, không thích; C: không đủ điều kiện hoàn) và 7 kiểu khách, ở mục 1 của kịch bản.
 - 2026-12-15: Phí gửi hàng về: lỗi do shop hoặc vận chuyển thì shop chịu, khách không vừa, không thích thì khách chịu.
@@ -29,14 +29,14 @@
 - 2026-12-15: Kết thúc bước 0, kịch bản đã duyệt. Báo cáo: [step-00-kich-ban.md](step-00-kich-ban.md).
 - 2026-12-15: Quy tắc chia dữ liệu thật: nguồn nào nhiều thì chia một phần train, một phần test; nguồn nào ít thì chỉ dùng để test.
 - 2026-12-15: Không cập nhật tài liệu kế hoạch chia sẻ trên claude.ai nữa.
-- 2026-12-16: Mở rộng khách ảo từ chỉ nổi nóng sang **4 tính cách**: nổi nóng, lo lắng, lươn lẹo, dễ tính. Vẫn chỉ tình huống đòi hoàn hàng. Danh mục đầy đủ 17 tính cách: [`docs/tinh-cach-khach.md`](../docs/tinh-cach-khach.md). Chỉ làm 4 vì dữ liệu phải tự tạo.
+- 2026-12-16: Mở rộng AI đóng vai khách hàng từ chỉ khách nổi nóng sang **4 tính cách**: nổi nóng, lo lắng, lươn lẹo, dễ tính. Vẫn chỉ tình huống đòi hoàn hàng. Danh mục đầy đủ 17 tính cách: [`docs/tinh-cach-khach.md`](../docs/tinh-cach-khach.md). Chỉ làm 4 vì dữ liệu phải tự tạo.
 - 2026-12-16: Không có dataset công khai phù hợp; dữ liệu chính sẽ do nhân viên đóng vai và do Claude viết nháp, nhân viên sửa.
 - 2026-12-16: Người dùng đồng ý thử tự sinh dữ liệu bằng agent phụ (Claude quản lý, agent viết), theo thứ tự: sửa kịch bản → bản giao việc + script kiểm tra → 4 agent viết 20 hội thoại → kiểm tra → đọc mù.
 - 2026-12-16: Khi nhân viên hứa ngoài chính sách: kết quả phiên chấm hai chiều (khách đồng ý / đúng chính sách), có lỗi chính sách thì không đạt dù khách đồng ý; phần gắn nhãn câu nhân viên nhận thẻ khách và chính sách; có phiên nối tiếp "Khách quay lại" dùng lịch sử "đã bị từ chối"; khách lươn lẹo chộp lời hứa sai. Ghi ở [`docs/kich-ban-hoan-hang.md`](../docs/kich-ban-hoan-hang.md) mục 3, 4. Không cần chấm lại phiếu đọc mù.
 - 2026-12-16: Đọc mù chỉ đo độ chân thật của giọng văn (vòng thử đạt), không đo việc đoán tính cách. Tính cách giữ khớp nhãn bằng dấu hiệu nhận diện bắt buộc trong kịch bản và bản giao việc.
 - 2026-12-16: Mở phiên: người mở phiên chọn tính cách (hoặc "Ngẫu nhiên" 40/20/20/20), nhóm chính sách (hoặc "Ngẫu nhiên" 60/25/15), mức thô lỗ (không có ngẫu nhiên, để tập từ dễ tới khó). Nhân viên không biết tính cách và nhóm tới cuối phiên. Màn hình chỉ hiện mức thô lỗ đã chọn.
 - 2026-12-16: Tổng kết cuối phiên 5 phần: kết quả hai chiều, lỗi chính sách, diễn biến căng thẳng (code làm); kiểu khách kèm tin để lộ, nhận xét cách xử lý (model fine-tune làm, sửa cùng ngày theo quyết định gói vào một model).
-- 2026-12-16: Dữ liệu train khách ảo chia đều 25% mỗi tính cách.
+- 2026-12-16: Dữ liệu train AI đóng vai khách hàng chia đều 25% mỗi tính cách.
 - 2026-12-16: Duyệt nguyên kịch bản bản 2 làm giá trị khởi điểm (điểm gốc, bảng cộng trừ, ngưỡng, tỉ lệ ngẫu nhiên, trần thô lỗ theo tính cách, 10 sản phẩm do Claude dựng, lời kể và sự thật của khách lươn lẹo).
 - 2026-12-16: Shop không có chat thật, không có nhân viên đóng vai. Dữ liệu do Claude (agent phụ) viết; người dùng đọc mù và tự đóng vai khách một số hội thoại.
 - 2026-12-16: Khách có nhiều cách xưng hô (mình, tôi, tui, chị, anh, cô, chú); khi bức xúc (căng thẳng từ 8, thô lỗ từ 2, không phải dễ tính) được xưng "tao", gọi nhân viên là "mày". Trang đóng vai có thêm chọn xưng hô và ô ghi chú cho mỗi hội thoại.
@@ -85,8 +85,8 @@
 - 2026-12-19 (bước 5): Người dùng **đọc mù 40 phiên thử** trước khi viết tiếp, để sửa bản giao việc sớm nếu còn giọng AI.
 - 2026-12-20 (bước 5): Người dùng xem lướt phiếu đọc mù 40 phiên thử (không chấm hết, không xuất CSV): thấy ổn, viết tiếp 16 lô còn lại theo bản giao việc hiện tại. Chưa có số đo giống người cho dữ liệu train.
 - 2026-12-21 (bước 5): Người dùng đọc mù lô angry-04 (10 phiên Sonnet viết) trước khi train: 0/297 tin "chắc AI", 4 tin "không chắc" (mỉa chơi chữ như câu đùa viết sẵn, một câu phàn nàn ngược logic). Đã sửa 5 tin theo ghi chú; câu "quần có lỗi từ trước" không lấy nguyên vì khách nổi nóng nhóm B không được bịa lỗi. Sang bước 6 với 200 phiên.
-- 2026-12-20 (bước 5): **Mức thô lỗ 3 bỏ chửi tục kiểu tình dục.** Mức 3 còn: xưng tao – mày từ đầu phiên, chửi thề dày hơn mức 2, chửi thẳng vào nhân viên ("thằng ngu", "đồ ăn hại"), chê gay gắt, dọa bóc phốt, dọa dẫm chung chung. Lý do: bộ lọc an toàn chặn agent viết lô sly-02 (4 phiên mức 3); lô angry-02 viết ở mức trên thì không bị chặn và vẫn khác hẳn mức 2. Đã sửa kịch bản mục 7, prompt khách ảo, bản giao việc, quy tắc dữ liệu; bộ kiểm tra bắt chửi tục kiểu tình dục ở mọi mức; sửa 4 tin đã viết (angry-01, angry-02). Cùng lúc bỏ "deo" khỏi danh sách chửi thề (trùng "đeo" gõ không dấu).
-- 2026-12-20 (bước 5): **Xưng hô giữ ổn định.** Người dùng thấy khách đổi "anh – em" → "tao – mày" → "a – e" trong 3 lượt liền, không giống người thật. Luật mới: mỗi phiên đổi cách xưng tối đa hai lần (lên khi bực, về khi dịu hẳn); đã đổi thì giữ tới khi căng thẳng từ 4 trở xuống; một tin không trộn hai cách xưng. Bộ kiểm tra bắt 3 lỗi: trộn trong một tin, bỏ tao – mày khi chưa dịu hẳn, xưng tao – mày lại sau khi đã quay về. Đã sửa: kịch bản mục 1, prompt khách ảo, prompt trang đóng vai, bản giao việc cho agent viết, 2 phiên lươn lẹo bị đổi qua lại (12 tin).
+- 2026-12-20 (bước 5): **Mức thô lỗ 3 bỏ chửi tục kiểu tình dục.** Mức 3 còn: xưng tao – mày từ đầu phiên, chửi thề dày hơn mức 2, chửi thẳng vào nhân viên ("thằng ngu", "đồ ăn hại"), chê gay gắt, dọa bóc phốt, dọa dẫm chung chung. Lý do: bộ lọc an toàn chặn agent viết lô sly-02 (4 phiên mức 3); lô angry-02 viết ở mức trên thì không bị chặn và vẫn khác hẳn mức 2. Đã sửa kịch bản mục 7, prompt AI đóng vai khách hàng, bản giao việc, quy tắc dữ liệu; bộ kiểm tra bắt chửi tục kiểu tình dục ở mọi mức; sửa 4 tin đã viết (angry-01, angry-02). Cùng lúc bỏ "deo" khỏi danh sách chửi thề (trùng "đeo" gõ không dấu).
+- 2026-12-20 (bước 5): **Xưng hô giữ ổn định.** Người dùng thấy khách đổi "anh – em" → "tao – mày" → "a – e" trong 3 lượt liền, không giống người thật. Luật mới: mỗi phiên đổi cách xưng tối đa hai lần (lên khi bực, về khi dịu hẳn); đã đổi thì giữ tới khi căng thẳng từ 4 trở xuống; một tin không trộn hai cách xưng. Bộ kiểm tra bắt 3 lỗi: trộn trong một tin, bỏ tao – mày khi chưa dịu hẳn, xưng tao – mày lại sau khi đã quay về. Đã sửa: kịch bản mục 1, prompt AI đóng vai khách hàng, prompt trang đóng vai, bản giao việc cho agent viết, 2 phiên lươn lẹo bị đổi qua lại (12 tin).
 - 2026-12-21 (bước 6): **Độ dài tối đa mỗi mẫu 5.120 token** (người dùng chốt): không cắt mẫu nào, mẫu dài nhất 4.869 token. Phương án kia là 4.608 (cắt 3/200 mẫu, nhẹ VRAM hơn).
 - 2026-12-21 (bước 6): **LoRA 16-bit thay cho QLoRA 4-bit** trên Qwen3.5-4B. Tài liệu Unsloth hiện hành khuyên không train QLoRA với Qwen3.5 vì sai lệch lượng tử hoá cao hơn thường; LoRA 16-bit bản 4B cần khoảng 10 GB, vừa T4 16 GB. Nếu chạy thử báo hết VRAM ở mẫu dài nhất thì quay về QLoRA (một công tắc trong config). Unsloth đã hỗ trợ Qwen3.5 (cả bản instruct `unsloth/Qwen3.5-4B` lẫn bản base `unsloth/Qwen3.5-4B-Base`); Ollama nạp được GGUF Qwen3.5 tự xuất.
 - 2026-12-21 (bước 6): **Hoãn việc nhận xét cuối phiên.** Người dùng chưa cần model đánh giá cuộc hội thoại, nên bước 6 chỉ train gán nhãn + viết tin khách (180 mẫu hội thoại train, 20 val). 180 mẫu nhận xét đã dựng ở bước 5 giữ lại trong dữ liệu, chưa dùng. Hệ quả: tiêu chí 7 (nhận xét cuối phiên) không đo ở bước 6; không cần lần train kiểm phương án tách LoRA; cuối phiên chỉ còn phần code tính (kết quả hai chiều, lỗi chính sách, diễn biến căng thẳng). Màn hình chat vẫn gọi model viết nhận xét, sửa ở bước 8.
@@ -123,7 +123,7 @@
 ## Đang chờ người dùng
 - Bước 6, vòng 4: chấm trang `outputs/finetune/human-v4/phieu-giong-nguoi-v4.html` (260 tin, 3 mức), xuất `ket-qua-giong-nguoi-v4.json` chép vào `outputs/finetune/human-v4/`. Sau đó chốt: khách dịu hơn đặc tả ở mức căng thẳng cao, sửa mục 5 kịch bản theo văn phong mới hay viết lại các lượt căng thẳng cao rồi train lại (khuyến nghị: chọn theo kết quả chấm giống người).
 - Web demo: đã sẵn sàng trên Colab (`notebooks/s06_demo_colab.ipynb`, model `longla1/khach-ao-v4` trên ollama.com). Chờ người dùng chạy thử, gửi nhận xét và `demo-sessions.zip` nếu muốn Claude xem lại log.
-- Tuỳ chọn: tải bộ đánh giá Shopee trên Kaggle (sau khi đọc điều khoản) vào `data/raw/shopee/`, dùng làm mốc văn phong và mẫu cho agent, không train khách ảo.
+- Tuỳ chọn: tải bộ đánh giá Shopee trên Kaggle (sau khi đọc điều khoản) vào `data/raw/shopee/`, dùng làm mốc văn phong và mẫu cho agent, không dùng để train.
 - Có dùng CSConDa, ViOCD (giấy phép không thương mại / chỉ nghiên cứu) làm tham chiếu phụ trong bộ đo không, không train. Khuyến nghị: dùng.
 - README: rút gọn phần ghi chú Jev và bảng model phân loại hay giữ nguyên (chỉ cần nếu làm giai đoạn phân loại cảm xúc).
 

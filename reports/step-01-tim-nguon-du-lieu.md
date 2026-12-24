@@ -56,11 +56,11 @@ Nội dung giống khách thật: kể lỗi cụ thể, mỉa, kể cả chuy�
 **Kết luận chính:** dữ liệu POC cần không có sẵn ngoài công khai. Lý do dễ hiểu: chat giữa khách và shop là dữ liệu riêng của từng shop, hiếm khi được công bố. JDDC cũng phải có JD.com đứng ra mới công bố được.
 
 **Ảnh hưởng nếu chỉ dựa vào dataset công khai:**
-- **Thử nghiệm mù ở bước 2 không làm đúng được.** Thử nghiệm cần tin khách thật và tin khách ảo trong cùng ngữ cảnh, tức cùng hội thoại đòi hoàn hàng, mà không nguồn công khai nào có loại tin đó.
+- **Thử nghiệm mù ở bước 2 không làm đúng được.** Thử nghiệm cần tin khách thật và tin do AI đóng vai khách hàng viết trong cùng ngữ cảnh, tức cùng hội thoại đòi hoàn hàng, mà không nguồn công khai nào có loại tin đó.
 - **Không có mốc văn phong thật trong ngữ cảnh đòi hoàn hàng.** Bước 2 và 4 cần biết khách thật hay viết tắt, bỏ dấu, viết hoa ra sao. CSConDa chỉ cho mốc tạm, vì là khách hỏi về phần mềm, không phải khách đang giận.
 - **Mức thô lỗ 3 không có ví dụ thật.** Nguồn công khai có chửi nặng (ViHSD) thì không phải bối cảnh mua bán.
 
-**Rủi ro pháp lý:** ba nguồn có điều khoản chỉ dùng cho nghiên cứu hoặc không thương mại: CSConDa, ViOCD và bản ViHSD có giấy phép CC BY-NC-SA. Khách ảo dùng để đào tạo nhân viên nội bộ của công ty, nên có thể bị xem là dùng cho mục đích thương mại. Vì vậy chỉ nên dùng các nguồn này trong bộ đo của POC, không train, và cần người dùng xác nhận.
+**Rủi ro pháp lý:** ba nguồn có điều khoản chỉ dùng cho nghiên cứu hoặc không thương mại: CSConDa, ViOCD và bản ViHSD có giấy phép CC BY-NC-SA. AI đóng vai khách hàng dùng để đào tạo nhân viên nội bộ của công ty, nên có thể bị xem là dùng cho mục đích thương mại. Vì vậy chỉ nên dùng các nguồn này trong bộ đo của POC, không train, và cần người dùng xác nhận.
 
 ## Quyết định cần chốt
 **1. Lấy hội thoại đòi hoàn hàng thật cho bộ đo từ đâu.**
@@ -68,7 +68,7 @@ Nội dung giống khách thật: kể lỗi cụ thể, mỉa, kể cả chuy�
 - **Nhân viên đóng vai:** CSKH đóng vai khách, nhập vai theo thẻ khách của kịch bản và chat với nhau. Dữ liệu do người thật gõ nên không có giọng AI, có thể có đủ mức thô lỗ 3. Nhưng đây không phải khách thật, ghi nguồn là `synthetic_rewritten`.
 - **Mua dữ liệu FutureBeeAI:** nhiều, nhiều lượt, có đổi trả. Tốn tiền, và cũng chỉ là người đóng vai.
 
-**Khuyến nghị:** hỏi trước xem shop có lịch sử chat thật không. Nếu có, lấy làm bộ đo và áp dụng quy tắc "nhiều thì chia, ít thì chỉ test". Nếu không có, chọn cách nhân viên đóng vai, vì rẻ và sát với cách nhân viên sẽ dùng khách ảo khi tập. Dữ liệu đóng vai có thể vừa làm bộ đo vừa làm dữ liệu train, nhưng phải tách người viết giữa hai tập để model không học thuộc giọng của người trong bộ đo.
+**Khuyến nghị:** hỏi trước xem shop có lịch sử chat thật không. Nếu có, lấy làm bộ đo và áp dụng quy tắc "nhiều thì chia, ít thì chỉ test". Nếu không có, chọn cách nhân viên đóng vai, vì rẻ và sát với cách nhân viên sẽ dùng AI đóng vai khách hàng khi tập. Dữ liệu đóng vai có thể vừa làm bộ đo vừa làm dữ liệu train, nhưng phải tách người viết giữa hai tập để model không học thuộc giọng của người trong bộ đo.
 
 **2. Có dùng CSConDa và ViOCD làm tham chiếu phụ trong bộ đo không.** Có hai lựa chọn:
 - **Dùng:** có thêm mốc văn phong và loại lỗi từ khách thật, không tốn gì. Rủi ro là điều khoản không thương mại.

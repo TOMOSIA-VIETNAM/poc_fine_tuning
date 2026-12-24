@@ -1,9 +1,9 @@
 ---
 name: train-lora
-description: Bước 6 (SFT) và bước 7 (DPO) - fine-tune khách ảo bằng LoRA/QLoRA với Unsloth + TRL trên Colab/Kaggle T4, so bản base và instruct, thứ tự Qwen3.5-4B → Qwen3.5-2B → Qwen3-1.7B, theo dõi loss, lưu adapter, xuất GGUF để chạy trên MacBook. Dùng khi làm bước 6–7, chỉnh siêu tham số, train lại, hoặc chuẩn bị notebook train.
+description: Bước 6 (SFT) và bước 7 (DPO) - fine-tune AI đóng vai khách hàng bằng LoRA/QLoRA với Unsloth + TRL trên Colab/Kaggle T4, so bản base và instruct, thứ tự Qwen3.5-4B → Qwen3.5-2B → Qwen3-1.7B, theo dõi loss, lưu adapter, xuất GGUF để chạy trên MacBook. Dùng khi làm bước 6–7, chỉnh siêu tham số, train lại, hoặc chuẩn bị notebook train.
 ---
 
-# Fine-tune khách ảo
+# Fine-tune AI đóng vai khách hàng
 
 Máy local không có GPU → train trong `notebooks/` (Kaggle hoặc Colab, T4 16 GB). Notebook mỏng, gọi `src/poc/steps/s06_train.py`.
 
